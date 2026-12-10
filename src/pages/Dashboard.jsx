@@ -34,7 +34,7 @@ export default function Dashboard() {
 
     const { session, getDisplayName } = useAuth();
     const { showToast } = useToast();
-    const [data, update] = useDashData(session?.email);
+    const [data, update] = useDashData(session?.id, session?.email, (msg) => showToast(msg, "error"));
     const [monthKey, setMonthKey] = useState(getCurrentMonthKey);
 
     // Which pop-up is open: null | {type:"budget"} | {type:"fixedCost", cost} | {type:"manager"} | {type:"expense", id}

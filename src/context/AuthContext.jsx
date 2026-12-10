@@ -1,109 +1,186 @@
-import { createContext, useContext, useState } from "react";
-import { SESSION_KEY, getUsers, readSession, saveUsers, toSession, wait, writeJSON } from "../utils/storage.js";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { supabase } from "../lib/supabase.js";
 
 const AuthContext = createContext(null);
 
 /*==========================================
-  AUTH & SESSION
-  Accounts live in localStorage (frontend-only project).
-  signIn / signUp / updateProfile return Promises, the
-  same way a real API call would, so pages use async/await.
+  AUTH & SESSION (Supabase)
+  Supabase Auth checks passwords (stored hashed on the server).
+  Name, username, college etc. live in the "profiles" table.
+  The functions keep the same names and shapes as the old
+  localStorage version, so the pages barely changed.
 ==========================================*/
 
-export function AuthProvider({ children }) {
-    const [session, setSessionState] = useState(readSession);
-
-    const saveSession = (user) => {
-        const next = toSession(user);
-        writeJSON(SESSION_KEY, next);
-        setSessionState(next);
+/** Database row (snake_case) -> the shape the UI uses (camelCase). */
+function rowToAccount(row) {
+    return {
+        id: row.id,
+        email: row.email,
+        name: row.name || "",
+        username: row.username || "",
+        displayPreference: row.display_preference || "name",
+        phone: row.phone || "",
+        pincode: row.pincode || "",
+        college: row.college || "",
+        studentClass: row.student_class || "",
     };
+}
+
+/** If the profile row can't be read, fall back to what was sent at sign-up. */
+function userToAccount(user) {
+    const m = user.user_metadata || {};
+    return rowToAccount({ id: user.id, email: user.email, ...m, student_class: m.studentClass });
+}
+
+function toSession(account) {
+    return {
+        id: account.id,
+        name: account.name,
+        username: account.username || "",
+        displayPreference: account.displayPreference || "name",
+        email: account.email,
+    };
+}
+
+/** Turn Supabase error text into something a student understands. */
+function friendlyAuthError(error) {
+    const msg = (error?.message || "").toLowerCase();
+    if (msg.includes("invalid login")) return "Username/email or password is incorrect";
+    if (msg.includes("email not confirmed")) return "Please confirm your email first (check your inbox)";
+    if (msg.includes("rate limit") || msg.includes("too many")) return "Too many attempts. Please wait a minute and try again";
+    if (msg.includes("fetch")) return "Can't reach the server. Check your internet connection";
+    return error?.message || "Something went wrong. Please try again";
+}
+
+export function AuthProvider({ children }) {
+    const [authUser, setAuthUser] = useState(null); // Supabase user, or null
+    const [account, setAccount] = useState(null); // profile row (camelCase)
+    const [initialized, setInitialized] = useState(false);
+
+    // Restore the saved login on page load, then follow logins/logouts
+    // (including ones in other tabs).
+    useEffect(() => {
+        supabase.auth.getSession().then(({ data }) => {
+            setAuthUser(data.session?.user ?? null);
+            setInitialized(true);
+        });
+        const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+            setAuthUser(s?.user ?? null);
+        });
+        return () => sub.subscription.unsubscribe();
+    }, []);
+
+    const loadProfile = useCallback(async (user) => {
+        const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+        const next = !error && data ? rowToAccount(data) : userToAccount(user);
+        setAccount(next);
+        return next;
+    }, []);
+
+    // Load the profile whenever a different user logs in.
+    const userId = authUser?.id;
+    useEffect(() => {
+        if (!authUser) {
+            setAccount(null);
+            return;
+        }
+        if (account?.id !== authUser.id) loadProfile(authUser);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [userId]);
+
+    // "ready" = we know whether someone is logged in AND have their profile.
+    const ready = initialized && (!authUser || account?.id === authUser.id);
+    const session = ready && account ? toSession(account) : null;
 
     const logout = () => {
-        localStorage.removeItem(SESSION_KEY);
-        setSessionState(null);
+        setAccount(null);
+        setAuthUser(null);
+        supabase.auth.signOut();
     };
 
-    const usernameIsTaken = (username, exceptEmail = null) => {
-        const normalized = username.trim().toLowerCase();
-        if (!normalized) return false;
-        return getUsers().some(
-            (u) => u.email !== exceptEmail && (u.username || "").trim().toLowerCase() === normalized
-        );
-    };
-
-    /** Resolves with the user, or rejects with an Error. */
+    /** Resolves with the user, or rejects with an Error. Accepts email or username. */
     const signIn = async (identifier, password) => {
-        await wait(500); // pretend we are talking to a server
-        const normalized = identifier.trim().toLowerCase();
-        const user = getUsers().find(
-            (u) =>
-                (u.email || "").toLowerCase() === normalized ||
-                (u.username || "").toLowerCase() === normalized
-        );
-        if (!user || user.password !== password) {
-            throw new Error("Username/email or password is incorrect");
+        let email = identifier.trim().toLowerCase();
+        if (!email.includes("@")) {
+            const { data, error } = await supabase.rpc("email_for_username", { p_username: email });
+            if (error) throw new Error(friendlyAuthError(error));
+            if (!data) throw new Error("Username/email or password is incorrect");
+            email = data;
         }
-        saveSession(user);
-        return user;
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw new Error(friendlyAuthError(error));
+        setAuthUser(data.user);
+        return toSession(await loadProfile(data.user));
     };
 
     /** Resolves with the new user, or rejects with { field, message }. */
-    const signUp = (newUser) =>
-        new Promise((resolve, reject) => {
-            setTimeout(() => {
-                const users = getUsers();
-                if (users.some((u) => u.email === newUser.email)) {
-                    reject({ field: "email", message: "An account with this email already exists" });
-                    return;
-                }
-                if (usernameIsTaken(newUser.username)) {
-                    reject({ field: "username", message: "That username is already taken" });
-                    return;
-                }
-                saveUsers([...users, newUser]);
-                saveSession(newUser);
-                resolve(newUser);
-            }, 500);
+    const signUp = async (newUser) => {
+        if (newUser.username && !(await isUsernameAvailable(newUser.username))) {
+            throw { field: "username", message: "That username is already taken" };
+        }
+        const { password, email, ...details } = newUser;
+        const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: { data: details, emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
         });
+        if (error) {
+            const msg = error.message.toLowerCase();
+            if (msg.includes("already registered") || msg.includes("already exists")) {
+                throw { field: "email", message: "An account with this email already exists" };
+            }
+            if (msg.includes("password")) throw { field: "password", message: error.message };
+            throw { field: "email", message: friendlyAuthError(error) };
+        }
+        if (!data.session) {
+            // Email confirmation is switched on in Supabase.
+            throw { field: "email", message: "Account created! Check your inbox to confirm your email, then sign in" };
+        }
+        setAuthUser(data.user);
+        return toSession(await loadProfile(data.user));
+    };
 
-    const getAccount = () => (session ? getUsers().find((u) => u.email === session.email) || null : null);
+    const getAccount = () => account;
 
     const updateProfile = async (fields) => {
-        const users = getUsers();
-        const updated = users.map((u) => (u.email === session.email ? { ...u, ...fields } : u));
-        saveUsers(updated);
-        const user = updated.find((u) => u.email === session.email);
-        saveSession(user);
-        return user;
+        const row = {
+            name: fields.name,
+            username: fields.username ? fields.username.trim() : null,
+            display_preference: fields.displayPreference,
+            phone: fields.phone,
+            pincode: fields.pincode,
+            college: fields.college,
+            student_class: fields.studentClass,
+        };
+        const { data, error } = await supabase.from("profiles").update(row).eq("id", account.id).select().single();
+        if (error) {
+            if (error.code === "23505") throw new Error("That username is already taken");
+            throw new Error(friendlyAuthError(error));
+        }
+        const next = rowToAccount(data);
+        setAccount(next);
+        return toSession(next);
     };
 
     /** Name shown in the dashboard greeting, honouring the display preference. */
     const getDisplayName = () => {
         if (!session) return "";
-        const account = getAccount() || {};
-        const username = session.username || account.username || "";
-        const preference = session.displayPreference || account.displayPreference || "name";
-        return preference === "username" && username ? username : session.name || account.name || "";
+        return session.displayPreference === "username" && session.username ? session.username : session.name;
     };
 
     /** Name shown in the navbar avatar button (username first, like the original). */
-    const getMenuName = () => {
-        if (!session) return "";
-        const account = getAccount() || {};
-        return session.username || account.username || getDisplayName();
-    };
+    const getMenuName = () => (session ? session.username || getDisplayName() : "");
 
     return (
         <AuthContext.Provider
             value={{
                 session,
+                ready,
                 signIn,
                 signUp,
                 logout,
                 updateProfile,
                 getAccount,
-                usernameIsTaken,
                 getDisplayName,
                 getMenuName,
             }}
@@ -115,4 +192,38 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
     return useContext(AuthContext);
+}
+
+/** Asks the server whether a username is free (true/false). */
+export async function isUsernameAvailable(username, exceptId = null) {
+    const { data, error } = await supabase.rpc("username_available", {
+        p_username: username.trim(),
+        p_except: exceptId,
+    });
+    return error ? true : Boolean(data); // if the check fails, let the database decide on save
+}
+
+/**
+ * Live "is this username taken?" check while typing.
+ * Waits 400ms after the last keystroke before asking the server.
+ */
+export function useUsernameTaken(username, exceptId = null) {
+    const [result, setResult] = useState({ name: "", taken: false });
+    const trimmed = (username || "").trim();
+
+    useEffect(() => {
+        if (!trimmed) return;
+        let cancelled = false;
+        const timer = setTimeout(async () => {
+            const available = await isUsernameAvailable(trimmed, exceptId);
+            if (!cancelled) setResult({ name: trimmed.toLowerCase(), taken: !available });
+        }, 400);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [trimmed, exceptId]);
+
+    // Only report "taken" for the name currently typed.
+    return Boolean(trimmed) && result.name === trimmed.toLowerCase() && result.taken;
 }
