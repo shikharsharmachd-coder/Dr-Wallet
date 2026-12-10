@@ -133,3 +133,16 @@
         grid-template-columns:1fr;
     }
 }
+
+/* "Forgot password?" link under the sign-in password field */
+.forgot-link{
+    display:inline-block;
+    margin-top:6px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--color-primary);
+}
+
+.forgot-link:hover{
+    text-decoration:underline;
+}
