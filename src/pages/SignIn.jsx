@@ -117,6 +117,7 @@ export default function SignIn() {
                                 className={errors.password ? "input-error" : ""}
                             />
                             <span className="error-text">{errors.password}</span>
+                            <Link to="/forgot-password" className="forgot-link">Forgot password?</Link>
                         </div>
 
                         <div className="form-group">

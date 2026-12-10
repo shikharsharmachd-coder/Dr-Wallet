@@ -141,6 +141,36 @@ export function AuthProvider({ children }) {
         return toSession(await loadProfile(data.user));
     };
 
+    /** Emails a reset link. The link opens /reset-password on this same site. */
+    const sendPasswordReset = async (email) => {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+            redirectTo: window.location.origin + import.meta.env.BASE_URL + "reset-password",
+        });
+        if (error) throw new Error(friendlyAuthError(error));
+    };
+
+    /** Sets a new password for whoever is logged in (used after a reset link). */
+    const setNewPassword = async (newPassword) => {
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) {
+            if ((error.message || "").toLowerCase().includes("different from the old")) {
+                throw new Error("New password must be different from your old one");
+            }
+            throw new Error(friendlyAuthError(error));
+        }
+    };
+
+    /** Change password from the profile menu: checks the current one first. */
+    const changePassword = async (currentPassword, newPassword) => {
+        const { error } = await supabase.auth.signInWithPassword({ email: account.email, password: currentPassword });
+        if (error) throw { field: "current", message: "Current password is incorrect" };
+        try {
+            await setNewPassword(newPassword);
+        } catch (err) {
+            throw { field: "next", message: err.message };
+        }
+    };
+
     const getAccount = () => account;
 
     const updateProfile = async (fields) => {
@@ -181,6 +211,9 @@ export function AuthProvider({ children }) {
                 signUp,
                 logout,
                 updateProfile,
+                sendPasswordReset,
+                setNewPassword,
+                changePassword,
                 getAccount,
                 getDisplayName,
                 getMenuName,
