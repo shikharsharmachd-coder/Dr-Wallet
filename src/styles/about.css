@@ -346,6 +346,14 @@
 
 @media(max-width:640px){
 
+    .about-hero{
+        padding-top:100px;
+    }
+
+    .story, .how-it-works, .values, .creator{
+        padding:60px 20px;
+    }
+
     .about-hero h1{
         font-size:36px;
     }

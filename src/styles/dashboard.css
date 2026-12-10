@@ -1304,3 +1304,103 @@
         min-width:0;
     }
 }
+
+/*==========================================
+  PHONE DASHBOARD (≤768px)
+  Order on phones: greeting → budget → ADD EXPENSE → transactions
+  → fixed costs → chart. The add form is the main thing people do,
+  so it sits right under the budget instead of 2–3 screens down.
+==========================================*/
+
+@media(max-width:768px){
+
+    .dash-main{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .dash-main > *{
+        width:100%;
+    }
+
+    /* Let the budget and fixed-cost cards be ordered separately */
+    .dash-overview-grid{display:contents;}
+
+    .dash-head{order:0;}
+    #budgetContainer{order:1;margin-bottom:18px;}
+    .dash-quickadd-section{order:2;}
+    .dash-ledger-section{order:3;}
+    #fixedCostsContainer{order:4;margin-bottom:24px;}
+    .dash-chart-section{order:5;}
+}
+
+@media(max-width:640px){
+
+    /* The slim top bar is ~60px tall */
+    .dash-main{padding:82px 14px 40px;}
+    .dash-section{margin-bottom:18px;}
+    .dash-head{margin-bottom:14px;}
+    .dash-head h1{font-size:26px;}
+    .dash-head p{font-size:14px;margin-top:2px;}
+
+    /* Budget card: same four numbers, half the height */
+    .budget-card{padding:18px 16px;}
+    .budget-top h3{font-size:18px;}
+    .budget-edit-btn{padding:8px 12px;font-size:13px;}
+    .stat-grid{gap:10px;}
+    .stat-box{padding:12px 10px;border-radius:14px;}
+    .stat-box span{font-size:10.5px;letter-spacing:.2px;margin-bottom:4px;}
+    .stat-box b{font-size:18px;}
+
+    /* Quick add */
+    .quickadd-card{padding:18px 16px;}
+
+    /* Transactions: one clean row per expense, nothing wraps */
+    .ledger-card-lg{padding:18px 14px;}
+    .ledger-item-row{gap:10px;padding:12px 0;}
+    .ledger-item-icon,
+    .ledger-item-emoji{width:34px;height:34px;flex-shrink:0;}
+    .ledger-item-info b{
+        font-size:14px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+    .ledger-item-meta{gap:6px;flex-wrap:nowrap;min-width:0;}
+    .ledger-item-meta span{white-space:nowrap;}
+    .ledger-item-meta .cat-pill{
+        max-width:112px;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        padding:2px 7px;
+        font-size:10.5px;
+    }
+    .ledger-item-amount{font-size:13.5px;white-space:nowrap;}
+    .ledger-row-actions{gap:0;}
+    .ledger-edit-btn,
+    .ledger-delete-btn{
+        width:30px;
+        height:34px;
+        border:none;
+        font-size:12px;
+    }
+
+    /* Month summary above the list: compact 2×2 */
+    .monthly-report{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+    .monthly-report-stat{padding:10px 12px;gap:4px;border-radius:14px;}
+    .monthly-report-stat span{font-size:11px;}
+    .monthly-report-stat strong{font-size:16px;}
+    .monthly-insight{margin:-4px 0 16px;padding:12px 14px;gap:10px;}
+    .monthly-insight strong{font-size:13.5px;}
+
+    /* Filters: search on its own line, category + sort side by side */
+    .ledger-filters{grid-template-columns:1fr 1fr;gap:8px;}
+    .ledger-filters > input[type="search"],
+    .ledger-filters > .ledger-advanced-filters,
+    .clear-filters-btn{grid-column:1 / -1;}
+    .ledger-filters > select{grid-column:auto;min-width:0;font-size:13.5px;}
+    .ledger-toolbar-actions{gap:8px;}
+    .ledger-toolbar-actions label{width:100%;}
+
+    .fixed-cost-card{padding:18px 16px;}
+}

@@ -227,7 +227,7 @@ export default function Dashboard() {
                 </section>
 
                 {/* ========== 3D FLIP CHART ========== */}
-                <section className="dash-section chart-dashboard-grid">
+                <section className="dash-section chart-dashboard-grid dash-chart-section">
                     <aside className="student-side-note student-side-note-left" aria-label="A student budget reminder">
                         <span className="side-note-orbit orbit-one"><i className="fa-solid fa-mug-hot"></i></span>
                         <span className="side-note-orbit orbit-two"><i className="fa-solid fa-book-open"></i></span>
@@ -250,13 +250,13 @@ export default function Dashboard() {
                 </section>
 
                 {/* ========== QUICK ADD ========== */}
-                <section className="dash-section">
+                <section className="dash-section dash-quickadd-section">
                     <QuickAdd onAdd={addExpense} />
                     <HotTopics expenses={data.expenses} onAdd={addExpense} />
                 </section>
 
                 {/* ========== LEDGER ========== */}
-                <section className="dash-section">
+                <section className="dash-section dash-ledger-section">
                     <Ledger
                         data={data}
                         monthKey={monthKey}

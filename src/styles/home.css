@@ -661,4 +661,28 @@
     .features-grid{
         grid-template-columns:1fr;
     }
+
+    /* Slim phone top bar: less empty space above the hero */
+    .hero{
+        padding:96px 20px 60px;
+        min-height:0;
+    }
+
+    .hero-left h1{
+        font-size:36px;
+    }
+
+    .about, .features, .tracker{
+        padding:64px 20px;
+    }
+
+    .feature-card{
+        padding:24px 22px;
+    }
+
+    .about-content h2,
+    .tracker-content h2{
+        font-size:28px;
+        margin:10px 0 14px;
+    }
 }
