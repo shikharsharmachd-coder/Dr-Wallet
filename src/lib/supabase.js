@@ -8,8 +8,14 @@ import { createClient } from "@supabase/supabase-js";
   in supabase/migrations/001_init.sql.
 ==========================================*/
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// Public project settings. Safe to ship in the website: the publishable key
+// only identifies the project, and the database rules decide what anyone
+// can read or write. Env vars (.env.local / Vercel) override these if set.
+const DEFAULT_URL = "https://jrvkadlfggzqnznyhwsi.supabase.co";
+const DEFAULT_KEY = "sb_publishable_smCIttvQRW_GzG8EP6Elmw_qZ3DXgP6";
+
+const url = import.meta.env.VITE_SUPABASE_URL || DEFAULT_URL;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || DEFAULT_KEY;
 
 /** False when the build was made without the Supabase settings (e.g. missing Vercel env vars). */
 export const isSupabaseConfigured = Boolean(url && anonKey && !anonKey.startsWith("PASTE_"));
