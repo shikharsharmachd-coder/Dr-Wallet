@@ -94,12 +94,9 @@ function diffById(prev, next) {
 async function pushChanges(prev, next) {
     const jobs = [];
 
-    if (JSON.stringify(prev.budget) !== JSON.stringify(next.budget)) {
-        jobs.push(
-            next.budget
-                ? supabase.from("budgets").upsert({ amount: Number(next.budget.amount), set_at: next.budget.setAt })
-                : supabase.from("budgets").delete().not("user_id", "is", null)
-        );
+    // A budget can be set or edited, never removed (the database refuses deletes too).
+    if (next.budget && JSON.stringify(prev.budget) !== JSON.stringify(next.budget)) {
+        jobs.push(supabase.from("budgets").upsert({ amount: Number(next.budget.amount), set_at: next.budget.setAt }));
     }
 
     const ex = diffById(prev.expenses, next.expenses);
