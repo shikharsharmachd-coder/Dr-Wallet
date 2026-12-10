@@ -16,7 +16,7 @@ import { AuthProvider } from "./context/AuthContext.jsx";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
-        {/* basename = "/Dr-Wallet/" on GitHub Pages, "/" locally */}
+        {/* basename = "/Dr-Wallet/" on GitHub Pages, "/" on Vercel and locally */}
         <BrowserRouter basename={import.meta.env.BASE_URL}>
             <ThemeProvider>
                 <ToastProvider>
