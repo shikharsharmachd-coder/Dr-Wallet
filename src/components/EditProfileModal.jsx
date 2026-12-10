@@ -1,11 +1,11 @@
 import { useState } from "react";
 import Modal from "./Modal.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth, useUsernameTaken } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { PHONE_RE, PINCODE_RE, USERNAME_RE } from "../utils/validators.js";
 
 export default function EditProfileModal({ onClose }) {
-    const { session, getAccount, usernameIsTaken, updateProfile } = useAuth();
+    const { session, getAccount, updateProfile } = useAuth();
     const { showToast } = useToast();
     const user = getAccount() || {};
 
@@ -22,7 +22,7 @@ export default function EditProfileModal({ onClose }) {
 
     const enteredUsername = form.username.trim();
     const hasUsername = Boolean(enteredUsername || user.username);
-    const liveUsernameTaken = usernameIsTaken(enteredUsername, session.email);
+    const liveUsernameTaken = useUsernameTaken(enteredUsername, session.id);
 
     const update = (field) => (e) => {
         const value = e.target.value;
@@ -51,15 +51,21 @@ export default function EditProfileModal({ onClose }) {
         setErrors(nextErrors);
         if (Object.keys(nextErrors).length) return;
 
-        await updateProfile({
-            name: form.name.trim(),
-            username: enteredUsername || user.username || "",
-            displayPreference: form.displayPreference,
-            phone: form.phone.trim(),
-            pincode: form.pincode.trim(),
-            college: form.college.trim(),
-            studentClass: form.studentClass.trim(),
-        });
+        try {
+            await updateProfile({
+                name: form.name.trim(),
+                username: enteredUsername || user.username || "",
+                displayPreference: form.displayPreference,
+                phone: form.phone.trim(),
+                pincode: form.pincode.trim(),
+                college: form.college.trim(),
+                studentClass: form.studentClass.trim(),
+            });
+        } catch (err) {
+            setErrors({ username: err.message });
+            showToast(err.message, "error");
+            return;
+        }
 
         close();
         showToast("Profile updated successfully", "success");

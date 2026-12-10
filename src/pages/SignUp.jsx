@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Layout from "../components/Layout.jsx";
 import Captcha from "../components/Captcha.jsx";
 import PasswordField from "../components/PasswordField.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth, useUsernameTaken } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { usePageStyles, usePageTitle } from "../hooks/usePageStyles.js";
 import { captchaMatches, generateCaptcha } from "../utils/captcha.js";
@@ -31,7 +31,7 @@ export default function SignUp() {
     usePageStyles(formsCss, signupCss, responsiveCss);
     usePageTitle("Sign Up | Dr. Wallet");
 
-    const { signUp, usernameIsTaken } = useAuth();
+    const { signUp } = useAuth();
     const { showToast } = useToast();
     const navigate = useNavigate();
 
@@ -40,6 +40,7 @@ export default function SignUp() {
     const [captchaInput, setCaptchaInput] = useState("");
     const [errors, setErrors] = useState({});
     const [submitting, setSubmitting] = useState(false);
+    const usernameTaken = useUsernameTaken(form.username); // asks the server as you type
 
     // One ref per field, so we can focus the first one with a problem.
     const refs = useRef({});
@@ -55,13 +56,8 @@ export default function SignUp() {
         const value = e.target.value;
         setForm((f) => ({ ...f, [field]: value }));
 
-        // Live "username taken" check while typing.
-        if (field === "username") {
-            setErrors((errs) => ({
-                ...errs,
-                username: value.trim() && usernameIsTaken(value) ? "That username is already taken" : "",
-            }));
-        }
+        // Clear the old message while typing; the live check below shows "taken".
+        if (field === "username") setErrors((errs) => ({ ...errs, username: "" }));
     };
 
     const refreshCaptcha = () => {
@@ -76,7 +72,7 @@ export default function SignUp() {
 
         if (name.length < 3 || !NAME_RE.test(name)) errs.name = "Please enter your full name";
         if (!USERNAME_RE.test(username)) errs.username = "Use 3–30 letters, numbers, or underscores";
-        else if (usernameIsTaken(username)) errs.username = "That username is already taken";
+        else if (usernameTaken) errs.username = "That username is already taken";
         if (!EMAIL_RE.test(form.email.trim())) errs.email = "Enter a valid email address";
         if (!PHONE_RE.test(form.phone.trim())) errs.phone = "Enter a valid 10-digit mobile number";
         if (!PINCODE_RE.test(form.pincode.trim())) errs.pincode = "Enter a valid 6-digit pincode";
@@ -172,7 +168,7 @@ export default function SignUp() {
                                     aria-describedby="usernameError"
                                     {...field("username")}
                                 />
-                                <span className="error-text" id="usernameError" aria-live="polite">{errors.username}</span>
+                                <span className="error-text" id="usernameError" aria-live="polite">{errors.username || (usernameTaken ? "That username is already taken" : "")}</span>
                             </div>
 
                             <div className="form-group full">
