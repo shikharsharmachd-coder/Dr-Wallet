@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { supabase } from "../lib/supabase.js";
+import { isSupabaseConfigured, supabase } from "../lib/supabase.js";
 
 const AuthContext = createContext(null);
 
@@ -44,6 +44,7 @@ function toSession(account) {
 
 /** Turn Supabase error text into something a student understands. */
 function friendlyAuthError(error) {
+    if (!isSupabaseConfigured) return "This copy of the site isn't connected to the database (missing Supabase settings)";
     const msg = (error?.message || "").toLowerCase();
     if (msg.includes("invalid login")) return "Username/email or password is incorrect";
     if (msg.includes("email not confirmed")) return "Please confirm your email first (check your inbox)";
