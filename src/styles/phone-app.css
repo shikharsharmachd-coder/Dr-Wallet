@@ -48,6 +48,12 @@
     font-weight:800;
     font-size:20px;
     letter-spacing:-.3px;
+    color:var(--color-ink);
+    text-decoration:none;
+}
+
+.pa-logo:active{
+    opacity:.7;
 }
 
 .pa-logo i{

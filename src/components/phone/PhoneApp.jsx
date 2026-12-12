@@ -474,6 +474,7 @@ function ProfileTab({ stats, fixedCount, onEditBudget, onManageFixed, onExportMo
 
             <div className="pa-group-label">More</div>
             <div className="pa-card pa-rows">
+                <Row icon="fa-globe" label="Dr. Wallet home page" to="/home" />
                 <Row icon="fa-circle-info" label="About Dr. Wallet" to="/about" />
                 <Row icon="fa-headset" label="Help & contact" to="/contact" />
                 <Row icon="fa-right-from-bracket" label="Log out" onClick={handleLogout} danger />
@@ -610,7 +611,7 @@ export default function PhoneApp(props) {
     return (
         <div className="pa-app">
             <header className="pa-topbar">
-                <span className="pa-logo"><i className="fa-solid fa-wallet"></i> Dr. Wallet</span>
+                <Link to="/home" className="pa-logo" aria-label="Dr. Wallet home page"><i className="fa-solid fa-wallet"></i> Dr. Wallet</Link>
                 <div className="pa-top-actions">
                     <button type="button" className="pa-icon-btn" onClick={toggleTheme} aria-label="Switch light or dark mode">
                         <i className={`fa-solid ${theme === "dark" ? "fa-sun" : "fa-moon"}`}></i>
