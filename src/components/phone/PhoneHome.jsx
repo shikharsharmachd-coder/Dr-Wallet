@@ -118,7 +118,7 @@ export default function PhoneHome() {
                 <span className="ph-blob ph-blob-2"></span>
                 <span className="ph-blob ph-blob-3"></span>
 
-                <span className="ph-badge"><i className="fa-solid fa-graduation-cap"></i> Made for hostel life</span>
+                <span className="ph-badge"><i className="fa-solid fa-graduation-cap"></i> Made for students</span>
                 <h1>
                     Know where every <span className="ph-grad">rupee</span> goes.
                 </h1>

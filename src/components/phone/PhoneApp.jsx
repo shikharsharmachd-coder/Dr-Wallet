@@ -100,6 +100,21 @@ function SpendRow({ e, onOpen }) {
 
 /* ---------------- HOME TAB ---------------- */
 
+/** A greeting that fits the time of day, picked fresh each visit. */
+const GREETINGS = [
+    { from: 5, to: 12, icon: "fa-sun", lines: ["Good morning", "Rise and shine", "Morning", "Fresh start today"] },
+    { from: 12, to: 17, icon: "fa-cloud-sun", lines: ["Good afternoon", "Hey there", "Hope the day's going well", "Afternoon check-in"] },
+    { from: 17, to: 22, icon: "fa-cloud-moon", lines: ["Good evening", "Welcome back", "Evening", "How was the day"] },
+    { from: 22, to: 29, icon: "fa-moon", lines: ["Up late", "Night owl mode", "Still awake", "Late-night check-in"] },
+];
+
+function pickGreeting() {
+    const now = new Date();
+    const h = now.getHours() < 5 ? now.getHours() + 24 : now.getHours();
+    const slot = GREETINGS.find((g) => h >= g.from && h < g.to) || GREETINGS[0];
+    return { icon: slot.icon, text: slot.lines[Math.floor(Math.random() * slot.lines.length)] };
+}
+
 function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudget, onManageFixed, onAddFixed, onTogglePaid, onOpenSpend, goTo }) {
     const picks = getQuickPicks(data.expenses);
     const monthKey = getCurrentMonthKey();
@@ -109,13 +124,25 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
     const unpaid = data.fixedCosts.filter((c) => c.paidMonth !== monthKey).sort((a, b) => a.dueDay - b.dueDay);
     const spentPct = stats.budget > 0 ? Math.min(100, ((stats.totalSpent + stats.fixedCosts) / stats.budget) * 100) : 0;
     const level = spentPct >= 100 ? "over" : spentPct >= 80 ? "warn" : "ok";
-    const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+    const [greeting] = useState(pickGreeting);
+    const todayKey = formatDateInput(new Date());
+    const todaySpends = monthExpenses.filter((e) => formatDateInput(e.date) === todayKey);
+    const todayTotal = sumAmounts(todaySpends);
+    const dayName = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" });
 
     return (
         <div className="pa-tab">
             <div className="pa-greet">
-                <h1>Hi, {greetingName}</h1>
-                <p>{today}</p>
+                <span className="pa-greet-icon" aria-hidden="true"><i className={`fa-solid ${greeting.icon}`}></i></span>
+                <div>
+                    <h1>{greeting.text}, {greetingName}</h1>
+                    <p>
+                        {dayName} ·{" "}
+                        {todayTotal > 0
+                            ? `₹${inr(todayTotal)} spent today`
+                            : "nothing spent yet today"}
+                    </p>
+                </div>
             </div>
 
             {/* Stories-style row: frequent buys, tap to log again */}
