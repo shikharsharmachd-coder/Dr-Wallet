@@ -653,3 +653,54 @@
     color:#fff;
     transform:rotate(120deg);
 }
+
+/* Delete button inside the Edit Expense pop-up (phone layout only passes it) */
+.expense-delete-btn{
+    width:100%;
+    margin-top:12px;
+    color:var(--color-danger) !important;
+    border-color:transparent !important;
+}
+
+/*==========================================
+  PHONE: every pop-up becomes a bottom sheet
+==========================================*/
+
+@media(max-width:640px){
+
+    .modal-overlay{
+        align-items:flex-end;
+    }
+
+    .modal-box{
+        width:100%;
+        max-width:none;
+        max-height:90vh;
+        border-radius:26px 26px 0 0;
+        padding:22px 18px calc(20px + env(safe-area-inset-bottom));
+        transform:translateY(100%);
+        transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .modal-overlay.open .modal-box{
+        transform:none;
+    }
+
+    .modal-box::before{
+        content:"";
+        display:block;
+        width:40px;
+        height:5px;
+        border-radius:99px;
+        background:var(--color-border);
+        margin:-8px auto 14px;
+    }
+
+    .modal-head{
+        margin-bottom:16px;
+    }
+
+    .modal-head h3{
+        font-size:19px;
+    }
+}

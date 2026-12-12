@@ -2,7 +2,8 @@ import { useState } from "react";
 import Modal from "../Modal.jsx";
 import { formatDateInput } from "../../utils/dashboard.js";
 
-export default function ExpenseEditModal({ expense, onSave, onClose }) {
+/** onDelete is optional: the phone layout passes it, since its list has no delete buttons. */
+export default function ExpenseEditModal({ expense, onSave, onClose, onDelete }) {
     const [form, setForm] = useState({
         item: expense.item,
         amount: String(Number(expense.amount)),
@@ -58,6 +59,18 @@ export default function ExpenseEditModal({ expense, onSave, onClose }) {
                             <button type="button" className="btn btn-ghost" onClick={close}>Cancel</button>
                             <button type="submit" className="btn btn-primary">Save Changes</button>
                         </div>
+                        {onDelete && (
+                            <button
+                                type="button"
+                                className="btn btn-ghost expense-delete-btn"
+                                onClick={() => {
+                                    close();
+                                    onDelete(expense.id);
+                                }}
+                            >
+                                <i className="fa-solid fa-trash"></i> Delete this spend
+                            </button>
+                        )}
                     </form>
                 </div>
             )}

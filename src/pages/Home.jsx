@@ -4,6 +4,9 @@ import SignupCta from "../components/SignupCta.jsx";
 import { usePageStyles, usePageTitle } from "../hooks/usePageStyles.js";
 import homeCss from "../styles/home.css?inline";
 import responsiveCss from "../styles/responsive.css?inline";
+import phoneHomeCss from "../styles/phone-home.css?inline";
+import PhoneHome from "../components/phone/PhoneHome.jsx";
+import { useIsPhone } from "../hooks/useIsPhone.js";
 import {
     donutLegend,
     features,
@@ -15,8 +18,18 @@ import {
 } from "../data/homeData.js";
 
 export default function Home() {
-    usePageStyles(homeCss, responsiveCss);
+    usePageStyles(homeCss, responsiveCss, phoneHomeCss);
+    const isPhone = useIsPhone();
     usePageTitle("Dr. Wallet | Student Expense Tracker");
+
+    // Phones get a shorter, app-style landing page; laptops keep this one.
+    if (isPhone) {
+        return (
+            <Layout footer={false}>
+                <PhoneHome />
+            </Layout>
+        );
+    }
 
     return (
         <Layout footerProps={{ variant: "home" }}>

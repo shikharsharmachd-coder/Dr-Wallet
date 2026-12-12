@@ -203,3 +203,77 @@
         line-height:1.25;
     }
 }
+
+/*==========================================
+  PHONE: About & Contact heroes match the new
+  phone home page (dark gradient, rounded bottom)
+==========================================*/
+
+@media(max-width:640px){
+
+    .about-hero,
+    .contact-hero{
+        padding:96px 22px 40px;
+        background:
+            radial-gradient(circle at 100% 0%, rgba(139,124,246,.55), transparent 55%),
+            radial-gradient(circle at 0% 100%, rgba(20,184,166,.4), transparent 50%),
+            linear-gradient(165deg,#1B1442 0%,#2A1F6B 50%,#3B2C93 100%);
+        border-radius:0 0 32px 32px;
+        text-align:left;
+    }
+
+    .about-hero h1,
+    .contact-hero h1{
+        color:#fff;
+        font-size:34px;
+        line-height:1.12;
+        letter-spacing:-.6px;
+        text-align:left;
+    }
+
+    .about-hero h1 em,
+    .contact-hero h1 span{
+        background:linear-gradient(90deg,#A79BFF,#5EEAD4);
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+    }
+
+    .about-hero p,
+    .contact-hero p{
+        color:rgba(255,255,255,.78);
+        text-align:left;
+        font-size:15px;
+        line-height:1.55;
+    }
+
+    .about-hero .eyebrow,
+    .contact-hero .eyebrow{
+        color:#C4BBFF;
+    }
+
+    /* Contact cards: compact rows instead of tall boxes */
+    .contact-info{
+        grid-template-columns:1fr;
+        gap:10px;
+        padding:22px 18px 0;
+    }
+
+    .info-card{
+        display:grid;
+        grid-template-columns:auto 1fr;
+        align-items:center;
+        column-gap:14px;
+        text-align:left;
+        padding:14px 16px;
+    }
+
+    .info-card .info-icon{
+        grid-row:span 2;
+        margin:0;
+    }
+
+    .info-card > :not(.info-icon){
+        margin:0;
+    }
+}

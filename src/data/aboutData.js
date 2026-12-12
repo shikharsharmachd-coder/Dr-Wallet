@@ -1,13 +1,13 @@
 export const receiptItems = [
-    { emoji: "☕", label: "Coffee", amount: 100 },
-    { emoji: "🚌", label: "Bus fare", amount: 30 },
-    { emoji: "🍽️", label: "Canteen lunch", amount: 120 },
-    { emoji: "📚", label: "Notebook", amount: 60 },
+    { icon: "fa-mug-hot", label: "Coffee", amount: 100 },
+    { icon: "fa-bus", label: "Bus fare", amount: 30 },
+    { icon: "fa-utensils", label: "Canteen lunch", amount: 120 },
+    { icon: "fa-book", label: "Notebook", amount: 60 },
 ];
 
 export const steps = [
     { title: "Set a Budget", text: "Tell Dr. Wallet how much you've got for the month. That's your starting line." },
-    { title: "Log as You Spend", text: "Type what you bought — the category and emoji are detected automatically." },
+    { title: "Log as You Spend", text: "Type what you bought — the category and icon are picked automatically." },
     { title: "Spot the Patterns", text: "Repeat buys get flagged as Hot Topics, and your weekly graph & pie chart do the rest." },
     { title: "Stay in Control", text: "Watch your budget bar in real time and know exactly what's left before month-end." },
 ];

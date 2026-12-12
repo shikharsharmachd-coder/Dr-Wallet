@@ -12,6 +12,8 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { useDashData } from "../hooks/useDashData.js";
 import { usePageStyles, usePageTitle } from "../hooks/usePageStyles.js";
+import { useIsPhone } from "../hooks/useIsPhone.js";
+import PhoneApp from "../components/phone/PhoneApp.jsx";
 import {
     computeStats,
     detectCategory,
@@ -24,12 +26,14 @@ import {
 } from "../utils/dashboard.js";
 import dashboardCss from "../styles/dashboard.css?inline";
 import responsiveCss from "../styles/responsive.css?inline";
+import phoneAppCss from "../styles/phone-app.css?inline";
 
 /** Everything committed this month: everyday spending + fixed essentials. */
 const committedThisMonth = (data) => sumAmounts(getMonthExpenses(data.expenses)) + sumAmounts(data.fixedCosts);
 
 export default function Dashboard() {
-    usePageStyles(dashboardCss, responsiveCss);
+    usePageStyles(dashboardCss, responsiveCss, phoneAppCss);
+    const isPhone = useIsPhone();
     usePageTitle("Dashboard | Dr. Wallet");
 
     const { session, getDisplayName } = useAuth();
@@ -197,6 +201,62 @@ export default function Dashboard() {
 
     const editingExpense = modal?.type === "expense" ? data.expenses.find((e) => e.id === modal.id) : null;
 
+    // Pop-ups shared by the phone app and the laptop dashboard.
+    const modals = (
+        <>
+            {modal?.type === "budget" && (
+                <BudgetModal prefill={modal.prefill} onSave={saveBudget} onClose={closeModal} />
+            )}
+            {modal?.type === "fixedCost" && (
+                <FixedCostModal
+                    existing={modal.cost}
+                    onSave={(cost) => saveFixedCost(cost, Boolean(modal.cost))}
+                    onClose={closeModal}
+                />
+            )}
+            {modal?.type === "manager" && (
+                <FixedCostManager
+                    fixedCosts={data.fixedCosts}
+                    onClose={closeModal}
+                    onAdd={() => setModal({ type: "fixedCost", cost: null })}
+                    onEdit={(cost) => setModal({ type: "fixedCost", cost })}
+                    onTogglePaid={toggleFixedPaid}
+                    onDelete={deleteFixedCost}
+                />
+            )}
+            {editingExpense && (
+                <ExpenseEditModal
+                    expense={editingExpense}
+                    onSave={(changes) => saveExpenseEdit(editingExpense.id, changes)}
+                    onClose={closeModal}
+                    onDelete={isPhone ? deleteExpense : undefined}
+                />
+            )}
+        </>
+    );
+
+    if (isPhone) {
+        return (
+            <>
+                <PhoneApp
+                    data={data}
+                    stats={stats}
+                    monthKey={monthKey}
+                    onMonthChange={setMonthKey}
+                    greetingName={greetingName}
+                    onAdd={addExpense}
+                    onEditSpend={(id) => setModal({ type: "expense", id })}
+                    onEditBudget={(prefill) => setModal({ type: "budget", prefill })}
+                    onAddFixed={() => setModal({ type: "fixedCost", cost: null })}
+                    onManageFixed={() => setModal({ type: "manager" })}
+                    onTogglePaid={toggleFixedPaid}
+                    onExport={exportCsv}
+                />
+                {modals}
+            </>
+        );
+    }
+
     return (
         <Layout>
             <main className="dash-main">
@@ -268,34 +328,7 @@ export default function Dashboard() {
                 </section>
             </main>
 
-            {/* ========== POP-UPS ========== */}
-            {modal?.type === "budget" && (
-                <BudgetModal prefill={modal.prefill} onSave={saveBudget} onClose={closeModal} />
-            )}
-            {modal?.type === "fixedCost" && (
-                <FixedCostModal
-                    existing={modal.cost}
-                    onSave={(cost) => saveFixedCost(cost, Boolean(modal.cost))}
-                    onClose={closeModal}
-                />
-            )}
-            {modal?.type === "manager" && (
-                <FixedCostManager
-                    fixedCosts={data.fixedCosts}
-                    onClose={closeModal}
-                    onAdd={() => setModal({ type: "fixedCost", cost: null })}
-                    onEdit={(cost) => setModal({ type: "fixedCost", cost })}
-                    onTogglePaid={toggleFixedPaid}
-                    onDelete={deleteFixedCost}
-                />
-            )}
-            {editingExpense && (
-                <ExpenseEditModal
-                    expense={editingExpense}
-                    onSave={(changes) => saveExpenseEdit(editingExpense.id, changes)}
-                    onClose={closeModal}
-                />
-            )}
+            {modals}
         </Layout>
     );
 }

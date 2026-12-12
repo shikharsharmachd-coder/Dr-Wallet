@@ -51,7 +51,7 @@ export default function About() {
                                 </div>
                                 {receiptItems.map((item) => (
                                     <div className="receipt-row" key={item.label}>
-                                        <span>{item.emoji} {item.label}</span>
+                                        <span><i className={`fa-solid ${item.icon}`} style={{ color: "var(--color-primary)", width: 18 }}></i> {item.label}</span>
                                         <span>₹{item.amount}</span>
                                     </div>
                                 ))}
