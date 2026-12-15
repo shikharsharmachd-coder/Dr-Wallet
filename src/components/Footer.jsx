@@ -23,7 +23,7 @@ const EXPLORE_LINKS = {
 
 export default function Footer({
     variant = "default",
-    description = "A simple, student-first expense tracker built to make budgeting one less thing to stress about.",
+    description = "A simple expense tracker for students.",
     contactLabel = "Contact Us",
     madeFor = "for students who overspend on chai.",
 }) {
