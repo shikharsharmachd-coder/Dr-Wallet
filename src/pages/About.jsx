@@ -19,8 +19,8 @@ export default function About() {
                     <span className="eyebrow">ABOUT DR. WALLET</span>
                     <h1>Built by a student who kept <em>losing track</em> of ₹100 coffees.</h1>
                     <p>
-                        Dr. Wallet started as a way to stop guessing where the month's allowance went — now it's a
-                        small, honest tool for anyone tired of budgeting apps built for salaries, not students.
+                        Dr. Wallet started as a way to stop guessing where the month's allowance went. Now it's a
+                        small budgeting tool for students.
                     </p>
                 </section>
 
@@ -29,17 +29,15 @@ export default function About() {
                     <div className="container">
                         <div className="story-content">
                             <span className="eyebrow">THE STORY</span>
-                            <h2>Every app felt like it was built for someone else's money.</h2>
+                            <h2>Other apps didn't fit student money.</h2>
                             <p>
                                 Most expense trackers assume a salary, an office commute and a fixed monthly rent.
-                                Student life doesn't look like that — it's an allowance that has to stretch, a mess
-                                bill that hits all at once, and the same ₹100 coffee that quietly adds up without ever
-                                feeling like "real spending."
+                                Students have an allowance that has to last, a mess bill that comes all at once, and
+                                a ₹100 coffee that doesn't feel like real spending until you add it up.
                             </p>
                             <p>
-                                Dr. Wallet was built to fit that reality instead of fighting it — fast enough to log an
-                                expense between classes, and smart enough to notice when a habit (hello, daily chai)
-                                deserves its own spotlight.
+                                So Dr. Wallet is quick enough to use between classes, and it notices the things you
+                                buy again and again, like a daily chai, and gives them their own button.
                             </p>
                         </div>
 
@@ -59,7 +57,7 @@ export default function About() {
                                     <span>Total</span>
                                     <span>₹{receiptTotal}</span>
                                 </div>
-                                <div className="receipt-note">✓ Logged in under 30 seconds</div>
+                                <div className="receipt-note"><i className="fa-solid fa-check"></i> Logged between classes</div>
                             </div>
                         </div>
                     </div>
@@ -69,7 +67,7 @@ export default function About() {
                 <section className="how-it-works">
                     <div className="section-head">
                         <span className="eyebrow">HOW IT WORKS</span>
-                        <h2>From allowance to insight, in four steps</h2>
+                        <h2>Four steps</h2>
                     </div>
 
                     <div className="steps-grid">
@@ -87,7 +85,7 @@ export default function About() {
                 <section className="values">
                     <div className="section-head">
                         <span className="eyebrow">WHAT WE CARE ABOUT</span>
-                        <h2>The principles behind Dr. Wallet</h2>
+                        <h2>Our rules for Dr. Wallet</h2>
                     </div>
 
                     <div className="values-grid">
@@ -104,8 +102,8 @@ export default function About() {
                 {/* ========== CTA ========== */}
                 <section className="cta">
                     <div className="cta-text">
-                        <h2>Ready to actually know where your money goes?</h2>
-                        <p>Free to use. Built for students. Set up in under two minutes.</p>
+                        <h2>Start tracking this month's money.</h2>
+                        <p>Free, and it takes a couple of minutes to set up.</p>
                     </div>
                     <SignupCta className="btn">Create Free Account</SignupCta>
                 </section>

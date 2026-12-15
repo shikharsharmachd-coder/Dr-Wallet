@@ -6,31 +6,31 @@ export const receiptItems = [
 ];
 
 export const steps = [
-    { title: "Set a Budget", text: "Tell Dr. Wallet how much you've got for the month. That's your starting line." },
-    { title: "Log as You Spend", text: "Type what you bought — the category and icon are picked automatically." },
-    { title: "Spot the Patterns", text: "Repeat buys get flagged as Hot Topics, and your weekly graph & pie chart do the rest." },
-    { title: "Stay in Control", text: "Watch your budget bar in real time and know exactly what's left before month-end." },
+    { title: "Set a Budget", text: "Enter how much you have for the month." },
+    { title: "Log as You Spend", text: "Type what you bought. The category and icon are filled in for you." },
+    { title: "Spot the Patterns", text: "Things you buy often show up as Hot Topics. The weekly graph and pie chart show the rest." },
+    { title: "Stay in Control", text: "The budget bar updates with every entry, so you always know what's left." },
 ];
 
 export const values = [
     {
         icon: "fa-bolt",
-        title: "Fast, Not Fussy",
-        text: "If logging an expense takes longer than buying it, the app has failed. Everything is built around speed.",
+        title: "Quick to Use",
+        text: "Logging a ₹20 chai should take less time than buying it.",
     },
     {
         icon: "fa-lock",
-        title: "Private by Design",
-        text: "Your data lives in your own browser. No servers, no accounts sold, nothing tracked behind your back.",
+        title: "Your Data Is Yours",
+        text: "Your expenses are saved to your own account. Other users can't see them, and we don't sell or share them.",
     },
     {
         icon: "fa-graduation-cap",
         title: "Made for Student Life",
-        text: "Mess fees, hostel rent, fest budgets — the categories and defaults are built around how students actually spend.",
+        text: "Mess fees, hostel rent, auto rides, recharges. The categories match what students actually spend on.",
     },
     {
         icon: "fa-heart",
-        title: "Free, Always",
-        text: "No premium tier, no paywalled charts. A budgeting tool shouldn't cost the very money it's helping you save.",
+        title: "Free",
+        text: "No premium plan and no locked charts.",
     },
 ];

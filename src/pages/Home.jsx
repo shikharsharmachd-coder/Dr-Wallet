@@ -38,15 +38,15 @@ export default function Home() {
                 <section className="hero" id="home">
                     <div className="hero-left">
                         <p className="tag">
-                            <i className="fa-solid fa-circle"></i> Built for student life, not corporate budgets
+                            <i className="fa-solid fa-circle"></i> Made for students
                         </p>
 
                         <h1>Know where every <em>rupee</em> goes.</h1>
 
                         <p className="hero-description">
-                            Mess fees, hostel rent, canteen runs, textbooks, the odd fest splurge —
-                            Dr. Wallet keeps your student budget honest, so month-end
-                            never catches you off guard.
+                            Mess fees, hostel rent, canteen runs, textbooks, the odd fest night.
+                            Log them as you go and see how much you have left before
+                            month-end.
                         </p>
 
                         <div className="hero-buttons">
@@ -103,10 +103,10 @@ export default function Home() {
                         </div>
 
                         <div className="streak-badge">
-                            <i className="fa-solid fa-fire"></i>
+                            <i className="fa-solid fa-gauge-high"></i>
                             <div>
-                                <b>12-day streak</b>
-                                <span>logging expenses daily</span>
+                                <b>₹164 safe today</b>
+                                <span>without going over budget</span>
                             </div>
                         </div>
                     </div>
@@ -138,16 +138,15 @@ export default function Home() {
 
                         <div className="about-content">
                             <span className="eyebrow">ABOUT DR. WALLET</span>
-                            <h2>Made for students, not corporate expense reports.</h2>
+                            <h2>A budget app for an allowance, not a salary.</h2>
                             <p>
-                                Most expense apps are built for salaries, invoices and tax season.
-                                Dr. Wallet is built around allowance days, split hostel bills and the
-                                last week of the month when the wallet always runs thin.
+                                Most expense apps are made for salaries, invoices and tax season.
+                                Dr. Wallet is made for allowance day, hostel bills and the last
+                                week of the month when money gets tight.
                             </p>
                             <p>
-                                Log a spend in seconds, set a monthly budget that resets automatically,
-                                and see exactly which habit is quietly draining your balance —
-                                all from one clean dashboard.
+                                Log a spend in seconds, set a budget for the month, and see which
+                                small buys add up the most.
                             </p>
                         </div>
                     </div>
@@ -157,7 +156,7 @@ export default function Home() {
                 <section className="features" id="features">
                     <div className="section-head">
                         <span className="eyebrow">FEATURES</span>
-                        <h2>Everything a student budget actually needs</h2>
+                        <h2>What's inside</h2>
                     </div>
 
                     <div className="features-grid">
@@ -176,11 +175,10 @@ export default function Home() {
                     <div className="container">
                         <div className="tracker-content">
                             <span className="eyebrow">THE TRACKER</span>
-                            <h2>A ledger that actually reads like your life</h2>
+                            <h2>Every spend, in one list</h2>
                             <p>
-                                Every entry lands in a clean, chronological ledger —
-                                so "where did my money go" is answered in one glance,
-                                not one spreadsheet.
+                                Your entries are listed newest first, with the category,
+                                time and amount, so you can see where the money went.
                             </p>
 
                             <ul className="tracker-points">
@@ -218,7 +216,7 @@ export default function Home() {
                 <section className="cta">
                     <div className="cta-text">
                         <h2>Your allowance deserves a plan.</h2>
-                        <p>Free to use. Built for students. Set up in under two minutes.</p>
+                        <p>Free, and it takes a couple of minutes to set up.</p>
                     </div>
                     <SignupCta className="btn">Create Free Account</SignupCta>
                 </section>

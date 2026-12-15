@@ -4,35 +4,35 @@ export const infoCards = [
     { icon: "fa-clock", title: "Response Time", text: "Within 24 Hours" },
 ];
 
-export const contactPoints = ["Student Friendly", "Secure Platform", "Fast Response"];
+export const contactPoints = ["Free for students", "Private to your account", "Bug reports welcome"];
 
 export const faqs = [
     {
         q: "Is Dr. Wallet free?",
-        a: "Yes — completely free, with no premium tier. Budgeting shouldn't cost the money it's helping you save.",
+        a: "Yes. There is no paid plan.",
     },
     {
         q: "Is my data secure?",
-        a: "Your budget and expenses are stored locally in your own browser (localStorage), tied to your account. Nothing is sent to a server, and no one else can see it.",
+        a: "Your budget and expenses are saved to your account in our database. Each account can only read its own data, so other users can't see yours.",
     },
     {
         q: "Will my data sync across devices?",
-        a: "Not yet — since everything is stored in your browser rather than a server, your data currently stays on the device you added it from. Cross-device sync is on the roadmap.",
+        a: "Yes. Sign in on your phone or laptop and you'll see the same budget and expenses.",
     },
     {
         q: "Can I edit or delete my expenses later?",
-        a: 'Yes. Every transaction in your dashboard ledger has a delete button, and you can update your budget anytime from the "Edit Budget" option.',
+        a: 'Yes. You can edit or delete any entry in the ledger, and change your budget from "Edit Budget".',
     },
     {
-        q: 'How does the "Hot Topics" feature work?',
-        a: 'If you log the same item three or more times — even typed slightly differently, like "coff" and "coffee" — Dr. Wallet groups them and surfaces it as a one-tap quick-add chip, so recurring buys take a single tap instead of a full form.',
+        q: 'How does "Hot Topics" work?',
+        a: 'If you log the same item three or more times, even with small spelling differences like "coff" and "coffee", it shows up as a button. Tap it to log that item again.',
     },
     {
         q: "Can I use this on mobile?",
-        a: "Absolutely. Dr. Wallet is fully responsive and works across phones, tablets and desktops.",
+        a: "Yes. On a phone you get an app-style layout, and on a laptop the full dashboard.",
     },
     {
         q: "Do I need to make an account?",
-        a: "Yes — a free account lets Dr. Wallet keep your budget and expenses tied to you specifically, rather than mixed up with anyone else using the same browser.",
+        a: "Yes. The account is what keeps your data saved and lets you open it on any device.",
     },
 ];

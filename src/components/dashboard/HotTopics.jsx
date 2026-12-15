@@ -8,7 +8,7 @@ export default function HotTopics({ expenses, onAdd }) {
     return (
         <div className="hot-topics">
             <div className="hot-topics-head">
-                <i className="fa-solid fa-fire"></i> Hot Topics — tap to log again in one go
+                <i className="fa-solid fa-fire"></i> Hot Topics: tap to log again
             </div>
             <div className="hot-chips">
                 {hotItems.map((h) => (

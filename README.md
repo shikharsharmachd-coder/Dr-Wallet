@@ -6,6 +6,7 @@ The Dr. Wallet site rebuilt with React + Vite + React Router.
 npm.cmd install
 npm.cmd run dev      # http://localhost:5173
 npm.cmd run build    # production build in dist/
+npm.cmd test         # run the automated tests (Vitest)
 ```
 
 **Live site:** <https://shikharsharmachd-coder.github.io/Dr-Wallet/>
@@ -16,6 +17,12 @@ Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deplo
 app and publishes `dist/` to GitHub Pages (repo **Settings → Pages → Source: GitHub Actions**).
 `npm run build` also copies `index.html` to `404.html`, so refreshing on a page like `/Dr-Wallet/dashboard`
 still loads the app instead of GitHub's 404 page.
+
+## Tests
+
+`npm test` runs the automated tests in `src/utils/*.test.js` with [Vitest](https://vitest.dev):
+category detection, the "safe to spend" maths, Hot Topics, ledger filters, fixed-cost due dates
+and form validation. GitHub runs them on every push before deploying, so a failing test stops the deploy.
 
 ## Routes
 

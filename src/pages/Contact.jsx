@@ -64,7 +64,7 @@ export default function Contact() {
         try {
             const result = await sendMessage({ ...form, name: form.name.trim() });
             setForm(EMPTY_FORM);
-            showToast(`Thanks ${result.firstName}, your message is ready to send!`, "success");
+            showToast(`Thanks ${result.firstName}! The form isn't connected yet, so please email us at support@drwallet.com.`, "success");
         } catch {
             showToast("Something went wrong, please try again", "error");
         } finally {
@@ -84,7 +84,7 @@ export default function Contact() {
         <Layout
             footerProps={{
                 description:
-                    "A student-first expense tracker designed to simplify budgeting and make financial management easy.",
+                    "A simple expense tracker for students.",
                 contactLabel: "Contact",
                 madeFor: "for students.",
             }}
@@ -94,10 +94,9 @@ export default function Contact() {
                 <section className="contact-hero">
                     <div className="hero-content">
                         <span className="eyebrow">CONTACT US</span>
-                        <h1>We'd Love To <span>Hear From You.</span></h1>
+                        <h1>Questions? <span>Write to us.</span></h1>
                         <p>
-                            Have a question, suggestion or feedback? Fill out the form below and we'll get back to
-                            you as soon as possible.
+                            Found a bug, have an idea, or stuck on something? Send us a note.
                         </p>
                     </div>
                 </section>
@@ -118,10 +117,9 @@ export default function Contact() {
                     <div className="contact-container">
                         <div className="contact-left">
                             <span className="eyebrow">GET IN TOUCH</span>
-                            <h2>Send Us A Message</h2>
+                            <h2>Send a message</h2>
                             <p>
-                                Whether you've found a bug, have an idea for a new feature, or simply want to say
-                                hello, we'd love to hear from you.
+                                Tell us what happened or what you'd like to see in Dr. Wallet.
                             </p>
                             <ul className="contact-list">
                                 {contactPoints.map((point) => (
@@ -171,7 +169,7 @@ export default function Contact() {
                 <section className="faq-section">
                     <div className="section-head">
                         <span className="eyebrow">FAQ</span>
-                        <h2>Frequently Asked Questions</h2>
+                        <h2>Common questions</h2>
                     </div>
 
                     <div className="faq-container">
@@ -189,8 +187,8 @@ export default function Contact() {
                 {/* ========== CTA ========== */}
                 <section className="cta">
                     <div className="cta-text">
-                        <h2>Start Managing Your Money Smarter.</h2>
-                        <p>Join students taking control of their expenses, one honest ledger at a time.</p>
+                        <h2>Try it with this month's budget.</h2>
+                        <p>Free, and it takes a couple of minutes to set up.</p>
                     </div>
                     <SignupCta className="btn">Create Free Account</SignupCta>
                 </section>

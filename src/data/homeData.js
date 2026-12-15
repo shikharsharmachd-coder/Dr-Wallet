@@ -33,39 +33,39 @@ export const features = [
     {
         icon: "fa-bolt",
         title: "Log a Spend in Seconds",
-        text: "Add an expense with an amount, a category and a note — no forms, no friction, built for between-class moments.",
+        text: "Type \"chai 20\" and hit enter. Dr. Wallet picks the category from what you typed.",
     },
     {
         icon: "fa-bullseye",
-        title: "Monthly Budget Goals",
-        text: "Set a limit per category — mess, transit, fun money — and watch the progress bar so you know before you overspend, not after.",
+        title: "Monthly Budget",
+        text: "Set how much you have for the month. The progress bar shows how much is gone and how much is left.",
     },
     {
         icon: "fa-chart-pie",
-        title: "Visual Spending Reports",
-        text: "A weekly breakdown that shows exactly where your allowance disappeared, without digging through a bank statement.",
+        title: "Spending Charts",
+        text: "A weekly graph and a category pie chart, plus how this month compares with last month.",
     },
     {
         icon: "fa-triangle-exclamation",
         title: "Overspend Alerts",
-        text: "Get nudged the moment a category creeps past 80% of budget, so the last week of the month stops being a surprise.",
+        text: "You get a warning when you cross 80% of your budget, while there is still time to slow down.",
     },
     {
         icon: "fa-fire",
-        title: "Logging Streaks",
-        text: "A small daily habit — logging streaks keep you honest about tracking, the same way they keep you honest about spending.",
+        title: "Hot Topics",
+        text: "Buy the same thing three times and it becomes a one-tap button. Your daily chai takes one tap.",
     },
     {
-        icon: "fa-piggy-bank",
-        title: "Savings Goals",
-        text: "Set aside money for a trip, a gadget or an emergency fund, and track it right alongside your everyday spending.",
+        icon: "fa-house",
+        title: "Rent & Mess Set Aside",
+        text: "Add monthly fixed costs with due dates. They are kept aside first, and you mark them paid when done.",
     },
 ];
 
 export const trackerPoints = [
-    "Categorised automatically as food, transit, books, hostel & more",
-    "Color-coded so overspending is obvious at a glance",
-    "Synced to your monthly budget in real time",
+    "Categories picked from what you type: food, transit, books, hostel and more",
+    "Colour-coded, so big spends stand out",
+    "Every entry counts against your monthly budget straight away",
 ];
 
 export const ledgerRows = [

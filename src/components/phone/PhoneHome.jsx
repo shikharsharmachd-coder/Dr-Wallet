@@ -1,87 +1,250 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useDashData } from "../../hooks/useDashData.js";
+import { computeStats, detectCategory, formatDateInput, getMonthExpenses, inr, sumAmounts } from "../../utils/dashboard.js";
 
 /*==========================================
   PHONE HOME PAGE (≤640px)
-  Short, lively, app-like. Only real features are listed.
+  Plain, app-like. The preview shows the real app's main card:
+  - signed in: your real numbers and today's spends
+  - signed out: a small demo; tap a sample buy and the card updates
+  Only real features are listed.
   The laptop home page is unchanged.
 ==========================================*/
 
 const CATEGORIES = [
     { icon: "fa-utensils", label: "Mess", color: "#E6B85C" },
     { icon: "fa-mug-hot", label: "Chai", color: "#D89B72" },
-    { icon: "fa-bus", label: "Auto", color: "#E0C341" },
-    { icon: "fa-house", label: "Hostel", color: "#75C49A" },
-    { icon: "fa-book", label: "Books", color: "#B79AD6" },
-    { icon: "fa-mobile-screen", label: "Recharge", color: "#67B58A" },
-    { icon: "fa-film", label: "Movies", color: "#D9829A" },
-    { icon: "fa-burger", label: "Snacks", color: "#F08A5D" },
+    { icon: "fa-bus", label: "Auto", color: "#C9A227" },
+    { icon: "fa-house", label: "Hostel", color: "#4FA97A" },
+    { icon: "fa-book", label: "Books", color: "#9B7BC4" },
+    { icon: "fa-mobile-screen", label: "Recharge", color: "#4F9E74" },
+    { icon: "fa-film", label: "Movies", color: "#C9677F" },
+    { icon: "fa-burger", label: "Snacks", color: "#E0743F" },
 ];
+
+/* ---------- preview card ---------- */
+
+const timeLabel = (iso) => new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+
+function daysLeftInMonth() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+}
+
+/** Same maths as the app: safe today = (budget − essentials − spent) ÷ days left. */
+function cardNumbers(budget, essentials, spent) {
+    const daysLeft = daysLeftInMonth();
+    const remaining = budget - essentials - spent;
+    const pct = budget > 0 ? Math.min(100, ((spent + essentials) / budget) * 100) : 0;
+    return {
+        daysLeft,
+        remaining,
+        safe: Math.floor(Math.max(remaining, 0) / daysLeft),
+        pct,
+        level: pct >= 100 ? "over" : pct >= 80 ? "warn" : "ok",
+    };
+}
+
+function BalanceCard({ budget, essentials, spent }) {
+    const n = cardNumbers(budget, essentials, spent);
+    return (
+        <div className={`ph-balance ph-balance-${n.level}`}>
+            <span className="ph-balance-label">Safe to spend today</span>
+            <b className="ph-balance-amount" aria-live="polite">₹{inr(n.safe)}</b>
+            <div className="ph-balance-track"><span style={{ width: `${n.pct}%` }}></span></div>
+            <div className="ph-balance-foot">
+                <span><b>₹{inr(Math.max(n.remaining, 0))}</b> left for {n.daysLeft} day{n.daysLeft === 1 ? "" : "s"}</span>
+                <span>{Math.round(n.pct)}% used</span>
+            </div>
+            <div className="ph-balance-stats">
+                <div><small>Budget</small><b>₹{inr(budget)}</b></div>
+                <div><small>Spent</small><b>₹{inr(spent)}</b></div>
+                <div><small>Essentials</small><b>₹{inr(essentials)}</b></div>
+            </div>
+        </div>
+    );
+}
+
+/** "Today" list: newest 3 spends, with the day's total. */
+function TodayCard({ spends, empty }) {
+    const latest = [...spends].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+    return (
+        <div className="ph-card ph-today">
+            <div className="ph-card-head">
+                <span>Today</span>
+                <span className="ph-muted">₹{inr(sumAmounts(spends))}</span>
+            </div>
+            {latest.length === 0 && <p className="ph-today-empty">{empty}</p>}
+            {latest.map((e) => (
+                <div className="ph-row" key={e.id}>
+                    <span className="ph-row-icon" style={{ color: e.color }}><i className={`fa-solid ${e.icon}`}></i></span>
+                    <span className="ph-row-text">
+                        <b>{e.item}</b>
+                        <small>{e.category} · {timeLabel(e.date)}</small>
+                    </span>
+                    <span className="ph-row-amount">−₹{inr(e.amount)}</span>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+/** Signed in: the user's real card, from the same data as the dashboard. */
+function MyPreview({ session }) {
+    const [data] = useDashData(session.id, session.email);
+    const todayKey = formatDateInput(new Date());
+    const today = getMonthExpenses(data.expenses).filter((e) => formatDateInput(e.date) === todayKey);
+
+    if (!data.budget) {
+        return (
+            <div className="ph-balance ph-balance-ok ph-balance-setup">
+                <span className="ph-balance-label">Safe to spend today</span>
+                <p>Set your monthly budget and this card will show how much you can spend each day.</p>
+                <Link to="/dashboard" className="ph-btn ph-btn-light">Set my budget</Link>
+            </div>
+        );
+    }
+
+    const stats = computeStats(data);
+    return (
+        <>
+            <BalanceCard budget={stats.budget} essentials={stats.fixedCosts} spent={stats.totalSpent} />
+            <TodayCard spends={today} empty="Nothing logged today yet." />
+        </>
+    );
+}
+
+/* Signed out: a demo month. Earlier spending is set so today starts near ₹164. */
+const DEMO_BUDGET = 12000;
+const DEMO_ESSENTIALS = 4500;
+const DEMO_START = [
+    { item: "Chai", amount: 20, at: [9, 10] },
+    { item: "Auto to college", amount: 40, at: [9, 25] },
+    { item: "Canteen lunch", amount: 70, at: [13, 15] },
+];
+const DEMO_TRY = [
+    { item: "Samosa", amount: 15 },
+    { item: "Xerox", amount: 10 },
+    { item: "Recharge", amount: 199 },
+    { item: "Movie", amount: 250 },
+    { item: "Shoes", amount: 999 },
+];
+
+/** Today at that clock time, or a little earlier than now if that time hasn't come yet. */
+function demoTime([h, m], minutesBefore) {
+    const t = new Date();
+    t.setHours(h, m, 0, 0);
+    return t <= new Date() ? t : new Date(Date.now() - minutesBefore * 60000);
+}
+
+function demoSpend(item, amount, when = new Date()) {
+    const cat = detectCategory(item);
+    return {
+        id: `${item}-${Date.now()}-${Math.random()}`,
+        item,
+        amount,
+        category: cat.name,
+        icon: cat.icon,
+        color: cat.color,
+        date: when.toISOString(),
+    };
+}
+
+const demoStart = () => DEMO_START.map((d, i) => demoSpend(d.item, d.amount, demoTime(d.at, 30 - i * 10)));
+
+function DemoPreview() {
+    const [spends, setSpends] = useState(demoStart);
+    // Spending before today, so the starting card reads about ₹164 a day.
+    const [earlier] = useState(() => {
+        const todayStart = sumAmounts(DEMO_START);
+        return Math.max(0, DEMO_BUDGET - DEMO_ESSENTIALS - todayStart - 164 * daysLeftInMonth());
+    });
+    const spent = earlier + sumAmounts(spends);
+    const changed = spends.length !== DEMO_START.length;
+
+    return (
+        <>
+            <BalanceCard budget={DEMO_BUDGET} essentials={DEMO_ESSENTIALS} spent={spent} />
+            <TodayCard spends={spends} empty="Nothing logged today yet." />
+            <div className="ph-try">
+                <div className="ph-try-head">
+                    <span>Try it: tap a buy</span>
+                    {changed && (
+                        <button type="button" className="ph-try-reset" onClick={() => setSpends(demoStart())}>
+                            <i className="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    )}
+                </div>
+                <div className="ph-try-chips">
+                    {DEMO_TRY.map((t) => (
+                        <button
+                            type="button"
+                            key={t.item}
+                            className="ph-try-chip"
+                            onClick={() => setSpends((list) => [...list, demoSpend(t.item, t.amount)])}
+                        >
+                            <i className="fa-solid fa-plus"></i> {t.item} ₹{t.amount}
+                        </button>
+                    ))}
+                </div>
+            </div>
+        </>
+    );
+}
 
 const FEATURES = [
     {
         icon: "fa-gauge-high",
         title: "Safe to spend today",
-        text: "One number tells you how much you can spend today without wrecking the rest of the month.",
         tone: "violet",
+        text: "One number for how much you can spend today and still last the month.",
     },
     {
         icon: "fa-bolt",
         title: "Log a spend in 2 taps",
-        text: "Tap +, type \"chai 20\", done. We pick the category for you, and your usual buys are one tap away.",
         tone: "teal",
+        text: "Tap +, type \"chai 20\", done. The category is picked for you.",
     },
     {
-        icon: "fa-shield-halved",
+        icon: "fa-fire",
+        title: "Your usual buys, one tap",
+        tone: "orange",
+        text: "Buy something three times and it gets its own quick-add button.",
+    },
+    {
+        icon: "fa-house",
         title: "Rent & mess set aside first",
-        text: "Monthly essentials are reserved before everyday spending, with due-date reminders and a Paid button.",
         tone: "amber",
+        text: "Add monthly costs with due dates and mark them paid.",
     },
     {
         icon: "fa-chart-simple",
         title: "See where it went",
-        text: "Last-7-days chart, category breakdown, and how this month compares with the last.",
         tone: "rose",
+        text: "Last 7 days, spending by category, and this month vs last.",
     },
     {
         icon: "fa-cloud",
         title: "Synced and private",
-        text: "Log on your phone, check on your laptop. Your data is locked to your account: nobody else can see it.",
         tone: "indigo",
+        text: "Log on your phone, check on your laptop. Only you can see your data.",
     },
 ];
 
 const STEPS = [
-    { icon: "fa-wallet", title: "Set your monthly money", text: "Pocket money, allowance or stipend: whatever you have this month." },
-    { icon: "fa-plus", title: "Log spends as they happen", text: "Two taps from anywhere: canteen, auto, recharge." },
-    { icon: "fa-gauge-high", title: "Check what's safe to spend", text: "Know before the last week of the month, not after." },
+    { title: "Set your monthly money", text: "Pocket money, allowance or stipend: whatever you have this month." },
+    { title: "Log spends as they happen", text: "Canteen, auto, recharge. Two taps each." },
+    { title: "Check what's safe to spend", text: "Know before the last week of the month." },
 ];
-
-/** Counts up from 0 to `to` once, for the preview card. */
-function useCountUp(to, ms = 1100) {
-    const [value, setValue] = useState(0);
-    useEffect(() => {
-        let raf;
-        const start = performance.now();
-        const tick = (now) => {
-            const t = Math.min(1, (now - start) / ms);
-            setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
-            if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
-    }, [to, ms]);
-    return value;
-}
 
 export default function PhoneHome() {
     const { session } = useAuth();
-    const safe = useCountUp(164);
-    const [slide, setSlide] = useState(0);
     const [showBar, setShowBar] = useState(false);
-    const carouselRef = useRef(null);
+    const [slide, setSlide] = useState(0);
     const heroRef = useRef(null);
+    const carouselRef = useRef(null);
 
     // Carousel dots follow the swipe.
     const onCarouselScroll = () => {
@@ -89,6 +252,12 @@ export default function PhoneHome() {
         if (!el) return;
         const card = el.firstElementChild?.offsetWidth || 1;
         setSlide(Math.round(el.scrollLeft / (card + 12)));
+    };
+
+    const goToSlide = (i) => {
+        const el = carouselRef.current;
+        const card = el?.firstElementChild?.offsetWidth || 0;
+        el?.scrollTo({ left: i * (card + 12), behavior: "smooth" });
     };
 
     // Sticky "Start free" bar appears once the hero buttons scroll away.
@@ -100,79 +269,49 @@ export default function PhoneHome() {
         return () => io.disconnect();
     }, []);
 
-    const goToSlide = (i) => {
-        const el = carouselRef.current;
-        const card = el?.firstElementChild?.offsetWidth || 0;
-        el?.scrollTo({ left: i * (card + 12), behavior: "smooth" });
-    };
-
     const primary = session
-        ? { to: "/dashboard", label: "Open my wallet", icon: "fa-arrow-right" }
-        : { to: "/signup", label: "Start free", icon: "fa-arrow-right" };
+        ? { to: "/dashboard", label: "Open my wallet" }
+        : { to: "/signup", label: "Start free" };
 
     return (
         <main className="ph">
             {/* ===== HERO ===== */}
             <section className="ph-hero">
-                <span className="ph-blob ph-blob-1"></span>
-                <span className="ph-blob ph-blob-2"></span>
-                <span className="ph-blob ph-blob-3"></span>
-
-                <span className="ph-badge"><i className="fa-solid fa-graduation-cap"></i> Made for students</span>
-                <h1>
-                    Know where every <span className="ph-grad">rupee</span> goes.
-                </h1>
-                <p className="ph-sub">Mess, chai, autos, recharges, fest nights. Track it in seconds and never get caught off guard at month-end.</p>
+                <p className="ph-kicker"><i className="fa-solid fa-graduation-cap"></i> Made for students</p>
+                <h1>Know where every <span className="ph-accent">rupee</span> goes.</h1>
+                <p className="ph-sub">Mess, chai, autos, recharges, fest nights. Log them in seconds and see what's left before month-end.</p>
 
                 <div className="ph-hero-btns" ref={heroRef}>
                     <Link to={primary.to} className="ph-btn ph-btn-primary">
-                        {primary.label} <i className={`fa-solid ${primary.icon}`}></i>
+                        {primary.label} <i className="fa-solid fa-arrow-right"></i>
                     </Link>
                     {!session && (
-                        <Link to="/signin" className="ph-btn ph-btn-glass">I have an account</Link>
+                        <Link to="/signin" className="ph-btn ph-btn-outline">I have an account</Link>
                     )}
-                </div>
-
-                {/* Live-looking preview of the app */}
-                <div className="ph-preview" aria-hidden="true">
-                    <div className="ph-preview-card">
-                        <span className="ph-preview-label">Safe to spend today</span>
-                        <b className="ph-preview-amount">₹{safe}</b>
-                        <div className="ph-preview-track"><span></span></div>
-                        <div className="ph-preview-foot">
-                            <span>₹3,286 left for 20 days</span>
-                            <span>73% used</span>
-                        </div>
-                    </div>
-                    <div className="ph-float ph-float-1">
-                        <span className="ph-float-icon" style={{ color: "#D89B72" }}><i className="fa-solid fa-mug-hot"></i></span>
-                        <span><b>Chai</b><small>Coffee & Tea</small></span>
-                        <em>−₹20</em>
-                    </div>
-                    <div className="ph-float ph-float-2">
-                        <span className="ph-float-icon" style={{ color: "#75C49A" }}><i className="fa-solid fa-house"></i></span>
-                        <span><b>Hostel rent</b><small>Due in 3 days</small></span>
-                        <em className="ok">Set aside</em>
-                    </div>
                 </div>
             </section>
 
-            {/* ===== CATEGORY STORIES ===== */}
+            {/* ===== PREVIEW: the app's main card, real or demo ===== */}
+            <section className="ph-section" aria-label={session ? "Your month so far" : "Try the app"}>
+                <div className="ph-preview">
+                    {session ? <MyPreview session={session} /> : <DemoPreview />}
+                </div>
+            </section>
+
+            {/* ===== CATEGORIES ===== */}
             <section className="ph-section">
-                <h2 className="ph-h2">Built around what students actually buy</h2>
-                <div className="ph-stories">
-                    {[...CATEGORIES, ...CATEGORIES].map((c, i) => (
-                        <span className="ph-story" key={`${c.label}-${i}`} aria-hidden={i >= CATEGORIES.length}>
-                            <span className="ph-story-ring">
-                                <span className="ph-story-face" style={{ color: c.color }}><i className={`fa-solid ${c.icon}`}></i></span>
-                            </span>
-                            <span className="ph-story-name">{c.label}</span>
+                <h2 className="ph-h2">Made for what students buy</h2>
+                <div className="ph-cats">
+                    {CATEGORIES.map((c) => (
+                        <span className="ph-cat" key={c.label}>
+                            <span className="ph-cat-icon" style={{ color: c.color }}><i className={`fa-solid ${c.icon}`}></i></span>
+                            {c.label}
                         </span>
                     ))}
                 </div>
             </section>
 
-            {/* ===== FEATURE CAROUSEL ===== */}
+            {/* ===== FEATURES ===== */}
             <section className="ph-section">
                 <h2 className="ph-h2">What you get</h2>
                 <div className="ph-carousel" ref={carouselRef} onScroll={onCarouselScroll}>
@@ -206,22 +345,21 @@ export default function PhoneHome() {
                     {STEPS.map((s, i) => (
                         <li key={s.title}>
                             <span className="ph-step-num">{i + 1}</span>
-                            <div>
-                                <b><i className={`fa-solid ${s.icon}`}></i> {s.title}</b>
-                                <p>{s.text}</p>
-                            </div>
+                            <span>
+                                <b>{s.title}</b>
+                                <small>{s.text}</small>
+                            </span>
                         </li>
                     ))}
                 </ol>
             </section>
 
-            {/* ===== FINAL CTA ===== */}
+            {/* ===== SIGN UP ===== */}
             <section className="ph-section">
-                <div className="ph-cta">
-                    <i className="fa-solid fa-wallet"></i>
+                <div className="ph-card ph-end">
                     <h2>Your allowance deserves a plan.</h2>
-                    <p>Free for students. Set up in under two minutes.</p>
-                    <Link to={primary.to} className="ph-btn ph-btn-light">
+                    <p>Free, and it takes a couple of minutes to set up.</p>
+                    <Link to={primary.to} className="ph-btn ph-btn-primary">
                         {session ? "Open my wallet" : "Create free account"}
                     </Link>
                 </div>

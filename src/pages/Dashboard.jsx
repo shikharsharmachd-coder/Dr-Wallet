@@ -264,7 +264,7 @@ export default function Dashboard() {
                 <div className="dash-section dash-head">
                     <div>
                         <h1>Hey, {greetingName}</h1>
-                        <p>Here's where your money went — {today}</p>
+                        <p>Here's where your money went · {today}</p>
                     </div>
                 </div>
 

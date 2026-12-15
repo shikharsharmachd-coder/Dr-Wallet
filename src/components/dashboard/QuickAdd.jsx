@@ -39,7 +39,7 @@ export default function QuickAdd({ onAdd }) {
     return (
         <form className="quickadd-card" noValidate onSubmit={handleSubmit}>
             <h3>Add an Expense</h3>
-            <p>Type what you bought — we'll figure out the category.</p>
+            <p>Type what you bought and we'll pick the category.</p>
 
             <div className="quickadd-row">
                 <div className="form-group quickadd-item-field">
