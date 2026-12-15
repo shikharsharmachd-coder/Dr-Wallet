@@ -49,16 +49,30 @@ export function styleForCategory(name) {
     return CATEGORY_STYLE[name] || DEFAULT_CATEGORY;
 }
 
-export function detectCategory(text) {
-    const lower = text.toLowerCase().trim();
-    if (lower.length < 2) return DEFAULT_CATEGORY;
+/** Does a typed word match a keyword? Exact, plural, or a long keyword inside a joined word. */
+function wordMatches(word, kw) {
+    if (word === kw || word === `${kw}s` || word === `${kw}es`) return true;
+    return kw.length >= 6 && word.includes(kw); // "vegburger", "chickensandwich"
+}
 
-    for (const cat of CATEGORY_MAP) {
-        for (const kw of cat.keywords) {
-            if (lower.length >= 3 && (lower.includes(kw) || kw.includes(lower))) return cat;
-        }
-    }
-    return DEFAULT_CATEGORY;
+const firstCategory = (test) => CATEGORY_MAP.find((cat) => cat.keywords.some(test));
+
+export function detectCategory(text) {
+    const lower = text.toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+    if (lower.length < 2) return DEFAULT_CATEGORY;
+    const padded = ` ${lower} `;
+    const words = lower.split(" ");
+    const last = words[words.length - 1];
+
+    return (
+        // 1. Phrases first ("water bill", "cold coffee"), as whole words.
+        firstCategory((kw) => kw.includes(" ") && padded.includes(` ${kw} `)) ||
+        // 2. Then whole single words.
+        firstCategory((kw) => !kw.includes(" ") && words.some((w) => wordMatches(w, kw))) ||
+        // 3. Last, a word still being typed: "pas" -> "pasta" (3+ letters).
+        (last.length >= 3 && firstCategory((kw) => kw.startsWith(last))) ||
+        DEFAULT_CATEGORY
+    );
 }
 
 /** Groups near-identical item names (e.g. "coff" and "coffee") for Hot Topics. */
