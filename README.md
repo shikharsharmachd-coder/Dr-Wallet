@@ -66,3 +66,7 @@ All data stays in `localStorage` using the same keys as the HTML version,
 so accounts and expenses created there still work here.
 
 Live site: https://dr-wallet.vercel.app
+
+## Project Improvements
+
+Dr. Wallet is continuously evolving through documentation updates, feature enhancements, and bug fixes to improve the overall user experience.
