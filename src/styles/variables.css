@@ -5,20 +5,20 @@
 
 :root{
 
-    /* ---- surfaces: soft lilac-white paper ---- */
-    --color-bg:#F4F1F7;
-    --color-surface:#FFFFFF;
-    --color-surface-alt:#ECE7F1;
-    --color-border:#DDD5E4;
-    --color-pattern:rgba(13,30,76,.07);
-    --color-glow-primary:rgba(196,140,179,.20);
-    --color-glow-accent:rgba(131,166,206,.20);
+    /* ---- surfaces: muted blue-grey, easy on the eyes (not bright white) ---- */
+    --color-bg:#D9E1EC;
+    --color-surface:#EAEFF6;
+    --color-surface-alt:#CDD7E5;
+    --color-border:#B9C6D8;
+    --color-pattern:rgba(13,30,76,.08);
+    --color-glow-primary:rgba(127,159,203,.25);
+    --color-glow-accent:rgba(13,30,76,.10);
 
-    /* ---- brand: deep navy pills (close to the old indigo), pink + blue cards ---- */
+    /* ---- brand: deep navy pills (close to the old indigo), blue cards ---- */
     --color-primary:#0D1E4C;
     --color-primary-dark:#0B1B32;
     --color-primary-light:#26415E;
-    --color-primary-tint:#E8E1EE;
+    --color-primary-tint:#C7D3E5;
     --color-on-primary:#FFFFFF;
 
     /* ---- money semantics: green = saved, amber = warning, red = overspent ---- */
@@ -27,27 +27,26 @@
     --color-warning:#B7791F;
     --color-warning-tint:#FBEBC0;
     --color-danger:#C8414F;
-    --color-danger-tint:#F8DCE0;
+    --color-danger-tint:#F3D6DA;
 
     /* ---- ink ---- */
     --color-ink:#0B1B32;
-    --color-slate:#4F5F7A;
-    --color-slate-light:#8A93A8;
+    --color-slate:#3E4E6B;
+    --color-slate-light:#6E7C96;
 
-    /* ---- card colours (text on them is always navy ink)
-       palette: #0D1E4C #C48CB3 #E5C9D7 #83A6CE #26415E #0B1B32 ---- */
-    --pal-rose:#E5C9D7;
-    --pal-rose-d:#D3A6BF;
-    --pal-mauve:#D6A9C8;
-    --pal-mauve-d:#C48CB3;
-    --pal-sky:#A9C3E2;
-    --pal-sky-d:#83A6CE;
-    --pal-mist:#CCDAEC;
-    --pal-mist-d:#A6BEDD;
-    --pal-ice:#D7E4F1;
-    --pal-ice-d:#B3CAE3;
-    --pal-blush:#F0DDE7;
-    --pal-blush-d:#E0BCCF;
+    /* ---- card colours: shades of blue only (text on them is navy ink) ---- */
+    --pal-denim:#93AFD8;
+    --pal-denim-d:#7393C4;
+    --pal-peri:#A7B2E2;
+    --pal-peri-d:#8794CF;
+    --pal-steel:#A1BAD5;
+    --pal-steel-d:#7E9BBC;
+    --pal-powder:#B5C9E4;
+    --pal-powder-d:#93AED4;
+    --pal-teal:#A3C8D6;
+    --pal-teal-d:#7DAEC0;
+    --pal-cloud:#BFD0E8;
+    --pal-cloud-d:#9FB7DA;
     --pal-amber:#F3DCAE;      /* only for the "almost over budget" warning */
     --pal-amber-d:#E6C17E;
     --pal-ink:#0D1E4C;
@@ -70,9 +69,9 @@
     --shadow-lg:0 26px 56px rgba(13,30,76,.14);
 
     /* ---- glass surfaces (navbar, flip-card) — swap for dark translucency in dark mode ---- */
-    --glass-navbar-bg:rgba(255,255,255,.8);
+    --glass-navbar-bg:rgba(234,239,246,.85);
     --glass-navbar-border:rgba(255,255,255,.4);
-    --glass-mobile-menu-bg:rgba(255,255,255,.97);
+    --glass-mobile-menu-bg:rgba(234,239,246,.97);
     --glass-card-start:rgba(255,255,255,.82);
     --glass-card-end:rgba(255,255,255,.42);
     --glass-card-border:rgba(255,255,255,.7);
@@ -99,13 +98,13 @@
     --color-surface:#0F2140;
     --color-surface-alt:#16294C;
     --color-border:#26415E;
-    --color-pattern:rgba(229,201,215,.05);
-    --color-glow-primary:rgba(196,140,179,.10);
+    --color-pattern:rgba(169,195,226,.05);
+    --color-glow-primary:rgba(131,166,206,.10);
     --color-glow-accent:rgba(131,166,206,.08);
 
-    --color-primary:#E5C9D7;
-    --color-primary-dark:#F3E4EC;
-    --color-primary-light:#C48CB3;
+    --color-primary:#A9C3E2;
+    --color-primary-dark:#C9D9EE;
+    --color-primary-light:#83A6CE;
     --color-primary-tint:#16294C;
     --color-on-primary:#0B1B32;
 
@@ -116,7 +115,7 @@
     --color-danger:#FF8A99;
     --color-danger-tint:rgba(255,138,153,.14);
 
-    --color-ink:#EEE8F2;
+    --color-ink:#E6EDF7;
     --color-slate:#A9B4CC;
     --color-slate-light:#7A86A0;
 
@@ -129,7 +128,7 @@
     --glass-mobile-menu-bg:rgba(15,33,64,.97);
     --glass-card-start:rgba(22,41,76,.92);
     --glass-card-end:rgba(15,33,64,.86);
-    --glass-card-border:rgba(229,201,215,.12);
+    --glass-card-border:rgba(169,195,226,.12);
     --glass-card-shine:rgba(255,255,255,.055);
     --glass-card-inset:rgba(255,255,255,.035);
     --glass-flip-btn-bg:rgba(255,255,255,.055);

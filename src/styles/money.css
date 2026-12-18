@@ -970,16 +970,16 @@
     gap:16px;
     padding:20px 22px;
     border-radius:18px;
-    background:var(--pal-mist);
+    background:var(--pal-powder);
     color:#0D1E4C;
 }
 
 .sv-hero.plus{
-    background:var(--pal-sky);
+    background:var(--pal-steel);
 }
 
 .sv-hero.minus{
-    background:var(--pal-mauve);
+    background:var(--pal-peri);
 }
 
 .sv-hero small{
@@ -1355,8 +1355,8 @@
 .pa-hero.pa-hero-savings{
     color:#0D1E4C;
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-ice-d) 0 34%, transparent 34.5%),
-        var(--pal-ice);
+        radial-gradient(circle at 108% -10%, var(--pal-teal-d) 0 34%, transparent 34.5%),
+        var(--pal-teal);
     box-shadow:none;
     --svp-ink:#0D1E4C;
     --svp-glass:20,20,20;
@@ -1511,7 +1511,7 @@
 }
 
 .svp-ring.done .svp-ring-fg{
-    stroke:var(--svp-done, #E5C9D7);
+    stroke:var(--svp-done, #A9C3E2);
 }
 
 .svp-ring-icon{
@@ -1523,7 +1523,7 @@
 }
 
 .svp-ring.done .svp-ring-icon{
-    color:var(--svp-done, #E5C9D7);
+    color:var(--svp-done, #A9C3E2);
 }
 
 .svp-new .svp-ring{

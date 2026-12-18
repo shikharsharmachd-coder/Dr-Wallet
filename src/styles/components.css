@@ -381,7 +381,7 @@
 .form-group input:focus,
 .form-group select:focus{
     border-color:var(--color-primary);
-    box-shadow:0 0 0 4px rgba(196,140,179,.45);
+    box-shadow:0 0 0 4px rgba(131,166,206,.5);
     outline:none;
 }
 
@@ -488,8 +488,8 @@
 
 :root[data-theme="dark"] .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-rose) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-mauve) 0 80px, transparent 81px),
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-denim) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-peri) 0 80px, transparent 81px),
         #06101F;
 }
 
@@ -711,12 +711,12 @@
 /* Call-to-action band: dark card with pastel shapes (same in both themes) */
 .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-rose) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-mauve) 0 80px, transparent 81px),
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-denim) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-peri) 0 80px, transparent 81px),
         #0B1B32;
 }
 
 .cta .btn{
-    background:var(--pal-rose);
+    background:var(--pal-denim);
     color:#0D1E4C;
 }

@@ -23,7 +23,7 @@
     color:#fff;
     border-radius:0 0 32px 32px;
     background:
-        radial-gradient(circle at calc(100% + 30px) 40px, var(--pal-mauve) 0 70px, transparent 71px),
+        radial-gradient(circle at calc(100% + 30px) 40px, var(--pal-peri) 0 70px, transparent 71px),
         #0B1B32;
 }
 
@@ -49,7 +49,7 @@
 }
 
 .ph-accent{
-    background:linear-gradient(90deg,var(--pal-rose),var(--pal-mauve));
+    background:linear-gradient(90deg,var(--pal-denim),var(--pal-peri));
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
@@ -88,7 +88,7 @@
 .ph-btn:active{transform:scale(.97);}
 
 .ph-btn-primary{
-    background:var(--pal-rose);
+    background:var(--pal-denim);
     color:#0D1E4C;
     box-shadow:none;
 }
@@ -163,8 +163,8 @@
     padding:20px 18px 16px;
     color:#0D1E4C;
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-rose-d) 0 34%, transparent 34.5%),
-        var(--pal-rose);
+        radial-gradient(circle at 108% -10%, var(--pal-denim-d) 0 34%, transparent 34.5%),
+        var(--pal-denim);
     box-shadow:none;
     transition:background .4s, box-shadow .4s;
 }
@@ -178,8 +178,8 @@
 
 .ph-balance-over{
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-mauve-d) 0 34%, transparent 34.5%),
-        var(--pal-mauve);
+        radial-gradient(circle at 108% -10%, var(--pal-peri-d) 0 34%, transparent 34.5%),
+        var(--pal-peri);
 }
 
 .ph-balance-label{
@@ -478,12 +478,12 @@
 
 .ph-feature:active{transform:scale(.98);}
 
-.ph-tone-violet{background:var(--pal-mist);}
-.ph-tone-teal{background:var(--pal-ice);}
-.ph-tone-orange{background:var(--pal-blush);}
-.ph-tone-amber{background:var(--pal-rose);}
-.ph-tone-rose{background:var(--pal-mauve);}
-.ph-tone-indigo{background:var(--pal-sky);}
+.ph-tone-violet{background:var(--pal-powder);}
+.ph-tone-teal{background:var(--pal-teal);}
+.ph-tone-orange{background:var(--pal-cloud);}
+.ph-tone-amber{background:var(--pal-denim);}
+.ph-tone-rose{background:var(--pal-peri);}
+.ph-tone-indigo{background:var(--pal-steel);}
 
 .ph-feature .ph-feature-icon{
     width:48px;
@@ -589,8 +589,8 @@
     border:none;
     border-radius:28px;
     background:
-        radial-gradient(circle at -24px -24px, var(--pal-rose) 0 60px, transparent 61px),
-        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), var(--pal-mauve) 0 60px, transparent 61px),
+        radial-gradient(circle at -24px -24px, var(--pal-denim) 0 60px, transparent 61px),
+        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), var(--pal-peri) 0 60px, transparent 61px),
         #0B1B32;
 }
 
@@ -613,7 +613,7 @@
 
 /* on the purple card the main button is white */
 .ph-end .ph-btn-primary{
-    background:var(--pal-rose);
+    background:var(--pal-denim);
     color:#0D1E4C;
     box-shadow:none;
 }

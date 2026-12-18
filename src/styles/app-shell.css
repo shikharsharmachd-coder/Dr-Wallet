@@ -23,15 +23,15 @@
 /* ---------- shell ---------- */
 
 .ax{
-    --ax-yellow:var(--pal-rose);
-    --ax-yellow-d:var(--pal-rose-d);
-    --ax-pink:var(--pal-mauve);
-    --ax-pink-d:var(--pal-mauve-d);
-    --ax-green:var(--pal-sky);
-    --ax-green-d:var(--pal-sky-d);
-    --ax-blue:var(--pal-mist);
-    --ax-blue-d:var(--pal-mist-d);
-    --ax-mint:var(--pal-ice);
+    --ax-yellow:var(--pal-denim);
+    --ax-yellow-d:var(--pal-denim-d);
+    --ax-pink:var(--pal-peri);
+    --ax-pink-d:var(--pal-peri-d);
+    --ax-green:var(--pal-steel);
+    --ax-green-d:var(--pal-steel-d);
+    --ax-blue:var(--pal-powder);
+    --ax-blue-d:var(--pal-powder-d);
+    --ax-mint:var(--pal-teal);
     display:grid;
     grid-template-columns:260px minmax(0, 1fr);
     min-height:100vh;
@@ -500,8 +500,8 @@
 }
 
 .bx-yellow{ background:var(--ax-yellow); }
-.bx-pink{ background:var(--pal-sky); }  /* week chart card: blue */
-.bx-green{ background:var(--pal-mauve); }  /* essentials card: mauve */
+.bx-pink{ background:var(--pal-steel); }  /* week chart card: blue */
+.bx-green{ background:var(--pal-peri); }  /* essentials card: mauve */
 .bx-blue{ background:var(--ax-blue); }
 .bx-olive{ background:var(--ax-mint); }
 
@@ -559,7 +559,7 @@
     top:-36px;
     font-size:170px;
     line-height:1;
-    color:var(--pal-sky-d);
+    color:var(--pal-steel-d);
     transform:rotate(14deg);
 }
 
@@ -568,7 +568,7 @@
     bottom:-52px;
     width:200px;
     height:170px;
-    background:var(--pal-mauve-d);
+    background:var(--pal-peri-d);
     clip-path:polygon(0 0, 100% 8%, 46% 100%);
 }
 
@@ -743,7 +743,7 @@
 .s1{ stroke:#26415E; background:#26415E; }
 .s2{ stroke:#83A6CE; background:#83A6CE; }
 .s3{ stroke:#FFFFFF; background:#FFFFFF; }
-.s4{ stroke:#8E4F7A; background:#8E4F7A; }
+.s4{ stroke:#5A7BB0; background:#5A7BB0; }
 .s5{ stroke:#4F6B8F; background:#4F6B8F; }
 
 .bx-donut-total{
