@@ -56,7 +56,7 @@
 
 .ax-side{
     position:sticky;
-    top:var(--ax-top);
+    top:16px;
     height:calc(100vh - var(--ax-top) - 16px);
     margin:16px 0 16px 16px;
     padding:26px 16px 18px;
@@ -1067,7 +1067,7 @@
 
 .bx-rail{
     position:sticky;
-    top:var(--ax-top);
+    top:16px;
     display:flex;
     flex-direction:column;
     gap:16px;
@@ -1302,7 +1302,7 @@
 /* ---------- ledger + split inside the shell ---------- */
 
 .ax-ledger{
-    scroll-margin-top:var(--ax-top);
+    scroll-margin-top:24px;
 }
 
 .ax-ledger .ledger-card-lg{
@@ -1332,7 +1332,7 @@
 }
 
 .ax .sv-list{
-    top:var(--ax-top);
+    top:16px;
 }
 
 .ax .sv-hero{
@@ -1497,15 +1497,18 @@
 
 /*==========================================
   SITE NAVBAR ON TOP OF THE APP
-  The normal navbar sits fixed at the top, lined up with the
-  sidebar edges; the sidebar, page and calendar start below it.
+  The normal navbar sits at the top, lined up with the sidebar
+  edges, and scrolls away with the page (not pinned). The sidebar
+  and calendar start below it, then stick to the top as you scroll.
 ==========================================*/
 
 .ax-wrap{
+    position:relative;
     --ax-top:118px;   /* navbar (22px gap + ~80px bar) + breathing room */
 }
 
 .ax-wrap .site-header{
+    position:absolute;
     width:auto;
     max-width:none;
     left:16px;

@@ -61,19 +61,13 @@ export default function Navbar() {
                             </Link>
                         </li>
                     ))}
+                    {/* Split lives inside the dashboard (sidebar on laptop, tab on phone) */}
                     {session && (
-                        <>
-                            <li>
-                                <Link to="/dashboard" className={pathname === "/dashboard" ? "active" : ""}>
-                                    Dashboard
-                                </Link>
-                            </li>
-                            <li>
-                                <Link to="/split" className={pathname === "/split" ? "active" : ""}>
-                                    Split
-                                </Link>
-                            </li>
-                        </>
+                        <li>
+                            <Link to="/dashboard" className={pathname === "/dashboard" ? "active" : ""}>
+                                Dashboard
+                            </Link>
+                        </li>
                     )}
                     <li className="mobile-auth-slot">
                         <div id="authSlotMobile">
