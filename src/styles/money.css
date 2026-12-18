@@ -970,16 +970,16 @@
     gap:16px;
     padding:20px 22px;
     border-radius:18px;
-    background:var(--pal-blue);
-    color:#141414;
+    background:var(--pal-mist);
+    color:#0D1E4C;
 }
 
 .sv-hero.plus{
-    background:var(--pal-green);
+    background:var(--pal-sky);
 }
 
 .sv-hero.minus{
-    background:var(--pal-pink);
+    background:var(--pal-mauve);
 }
 
 .sv-hero small{
@@ -1353,16 +1353,16 @@
 
 .dx-hero.dx-hero-savings,
 .pa-hero.pa-hero-savings{
-    color:#141414;
+    color:#0D1E4C;
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-mint-d) 0 34%, transparent 34.5%),
-        var(--pal-mint);
+        radial-gradient(circle at 108% -10%, var(--pal-ice-d) 0 34%, transparent 34.5%),
+        var(--pal-ice);
     box-shadow:none;
-    --svp-ink:#141414;
+    --svp-ink:#0D1E4C;
     --svp-glass:20,20,20;
-    --svp-solid:#141414;
+    --svp-solid:#0D1E4C;
     --svp-solid-ink:#fff;
-    --svp-done:#141414;
+    --svp-done:#0D1E4C;
 }
 
 .svp{
@@ -1511,7 +1511,7 @@
 }
 
 .svp-ring.done .svp-ring-fg{
-    stroke:var(--svp-done, #FDE68A);
+    stroke:var(--svp-done, #E5C9D7);
 }
 
 .svp-ring-icon{
@@ -1523,7 +1523,7 @@
 }
 
 .svp-ring.done .svp-ring-icon{
-    color:var(--svp-done, #FDE68A);
+    color:var(--svp-done, #E5C9D7);
 }
 
 .svp-new .svp-ring{
@@ -1585,7 +1585,7 @@
     border:none;
     border-radius:99px;
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0B5F58);
+    color:var(--svp-solid-ink, #0D1E4C);
     font:700 13.5px/1 var(--font-body);
     cursor:pointer;
     transition:transform .1s;
@@ -1622,7 +1622,7 @@
     border:none;
     border-radius:0 99px 99px 0;
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0B5F58);
+    color:var(--svp-solid-ink, #0D1E4C);
     cursor:pointer;
 }
 
@@ -1712,7 +1712,7 @@
 
 .svp-checkin.due{
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0B5F58);
+    color:var(--svp-solid-ink, #0D1E4C);
 }
 
 .svp-checkin.due small{
@@ -1782,7 +1782,7 @@
 
 /* Split hero sits on a pastel card: black button */
 .sv-hero .mw-btn-light{
-    background:#141414;
-    border-color:#141414;
+    background:#0D1E4C;
+    border-color:#0D1E4C;
     color:#fff;
 }

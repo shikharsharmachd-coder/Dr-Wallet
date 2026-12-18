@@ -184,7 +184,7 @@
 
 .contact-right textarea:focus{
     border-color:var(--color-primary);
-    box-shadow:0 0 0 4px rgba(248,216,110,.45);
+    box-shadow:0 0 0 4px rgba(196,140,179,.45);
     outline:none;
 }
 
@@ -347,7 +347,7 @@
 
 .contact-hero h1 span{
     color:inherit;
-    background:linear-gradient(transparent 62%, var(--pal-yellow) 62%, var(--pal-yellow) 94%, transparent 94%);
+    background:linear-gradient(transparent 62%, var(--pal-rose) 62%, var(--pal-rose) 94%, transparent 94%);
     padding:0 .06em;
 }
 
@@ -356,13 +356,13 @@
     box-shadow:none;
 }
 
-.info-card:nth-child(4n+1){ background:var(--pal-yellow); }
-.info-card:nth-child(4n+2){ background:var(--pal-pink); }
-.info-card:nth-child(4n+3){ background:var(--pal-blue); }
-.info-card:nth-child(4n+4){ background:var(--pal-green); }
+.info-card:nth-child(4n+1){ background:var(--pal-rose); }
+.info-card:nth-child(4n+2){ background:var(--pal-sky); }
+.info-card:nth-child(4n+3){ background:var(--pal-mist); }
+.info-card:nth-child(4n+4){ background:var(--pal-mauve); }
 
 .info-icon{
-    background:#141414;
+    background:#0D1E4C;
     color:#fff;
     border-radius:50%;
 }

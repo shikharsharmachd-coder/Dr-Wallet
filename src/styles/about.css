@@ -377,14 +377,14 @@
 
 .about-hero h1 em{
     color:inherit;
-    background:linear-gradient(transparent 62%, var(--pal-yellow) 62%, var(--pal-yellow) 94%, transparent 94%);
+    background:linear-gradient(transparent 62%, var(--pal-rose) 62%, var(--pal-rose) 94%, transparent 94%);
     padding:0 .06em;
 }
 
 .receipt-card{
     border:0;
-    background:var(--pal-yellow);
-    box-shadow:0 24px 50px -24px rgba(120,90,10,.45);
+    background:var(--pal-rose);
+    box-shadow:0 24px 50px -24px rgba(13,30,76,.22);
 }
 
 .step-card{
@@ -392,20 +392,20 @@
     overflow:hidden;
 }
 
-.step-card:nth-child(4n+1){ background:var(--pal-pink); }
-.step-card:nth-child(4n+2){ background:var(--pal-blue); }
-.step-card:nth-child(4n+3){ background:var(--pal-green); }
-.step-card:nth-child(4n+4){ background:var(--pal-yellow); }
+.step-card:nth-child(4n+1){ background:var(--pal-mauve); }
+.step-card:nth-child(4n+2){ background:var(--pal-mist); }
+.step-card:nth-child(4n+3){ background:var(--pal-sky); }
+.step-card:nth-child(4n+4){ background:var(--pal-rose); }
 
 .step-number,
 .value-icon{
-    background:#141414;
+    background:#0D1E4C;
     color:#fff;
 }
 
 :root[data-theme="dark"] .value-icon{
-    background:var(--pal-yellow);
-    color:#141414;
+    background:var(--pal-rose);
+    color:#0D1E4C;
 }
 
 .value-icon{
@@ -415,11 +415,11 @@
 .creator-card{
     border:0;
     background:
-        radial-gradient(circle at 106% -20%, var(--pal-pink-d) 0 26%, transparent 26.4%),
-        var(--pal-pink);
+        radial-gradient(circle at 106% -20%, var(--pal-mauve-d) 0 26%, transparent 26.4%),
+        var(--pal-mauve);
     box-shadow:none;
 }
 
 .creator-card i.fa-quote-left{
-    color:rgba(20,20,20,.3);
+    color:rgba(13,30,76,.3);
 }

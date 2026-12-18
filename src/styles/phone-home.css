@@ -5,8 +5,8 @@
 ==========================================*/
 
 .ph{
-    --ph-grad:#141414;
-    --ph-brand:#141414;
+    --ph-grad:#0D1E4C;
+    --ph-brand:#0D1E4C;
     --ph-radius:20px;
     background:var(--color-bg);
     color:var(--color-ink);
@@ -23,8 +23,8 @@
     color:#fff;
     border-radius:0 0 32px 32px;
     background:
-        radial-gradient(circle at calc(100% + 30px) 40px, var(--pal-pink) 0 70px, transparent 71px),
-        #151515;
+        radial-gradient(circle at calc(100% + 30px) 40px, var(--pal-mauve) 0 70px, transparent 71px),
+        #0B1B32;
 }
 
 .ph-kicker{
@@ -49,7 +49,7 @@
 }
 
 .ph-accent{
-    background:linear-gradient(90deg,var(--pal-yellow),var(--pal-pink));
+    background:linear-gradient(90deg,var(--pal-rose),var(--pal-mauve));
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
@@ -88,8 +88,8 @@
 .ph-btn:active{transform:scale(.97);}
 
 .ph-btn-primary{
-    background:var(--pal-yellow);
-    color:#141414;
+    background:var(--pal-rose);
+    color:#0D1E4C;
     box-shadow:none;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .ph-btn-light{
-    background:#141414;
+    background:#0D1E4C;
     color:#fff;
     height:46px;
     font-size:15px;
@@ -161,10 +161,10 @@
     overflow:hidden;
     border-radius:24px;
     padding:20px 18px 16px;
-    color:#141414;
+    color:#0D1E4C;
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-yellow-d) 0 34%, transparent 34.5%),
-        var(--pal-yellow);
+        radial-gradient(circle at 108% -10%, var(--pal-rose-d) 0 34%, transparent 34.5%),
+        var(--pal-rose);
     box-shadow:none;
     transition:background .4s, box-shadow .4s;
 }
@@ -172,14 +172,14 @@
 /* same warning colours as the app's card */
 .ph-balance-warn{
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-peach-d) 0 34%, transparent 34.5%),
-        var(--pal-peach);
+        radial-gradient(circle at 108% -10%, var(--pal-amber-d) 0 34%, transparent 34.5%),
+        var(--pal-amber);
 }
 
 .ph-balance-over{
     background:
-        radial-gradient(circle at 108% -10%, var(--pal-pink-d) 0 34%, transparent 34.5%),
-        var(--pal-pink);
+        radial-gradient(circle at 108% -10%, var(--pal-mauve-d) 0 34%, transparent 34.5%),
+        var(--pal-mauve);
 }
 
 .ph-balance-label{
@@ -201,7 +201,7 @@
 .ph-balance-track{
     height:8px;
     border-radius:99px;
-    background:rgba(20,20,20,.12);
+    background:rgba(13,30,76,.12);
     overflow:hidden;
 }
 
@@ -209,7 +209,7 @@
     display:block;
     height:100%;
     border-radius:99px;
-    background:#141414;
+    background:#0D1E4C;
     transition:width .4s ease;
 }
 
@@ -456,7 +456,7 @@
     scroll-snap-align:center;
     border-radius:24px;
     padding:22px 20px;
-    color:#141414;
+    color:#0D1E4C;
     min-height:210px;
     display:flex;
     flex-direction:column;
@@ -473,17 +473,17 @@
     border-radius:50%;
     right:-50px;
     bottom:-60px;
-    background:rgba(20,20,20,.07);
+    background:rgba(13,30,76,.07);
 }
 
 .ph-feature:active{transform:scale(.98);}
 
-.ph-tone-violet{background:var(--pal-blue);}
-.ph-tone-teal{background:var(--pal-mint);}
-.ph-tone-orange{background:var(--pal-peach);}
-.ph-tone-amber{background:var(--pal-yellow);}
-.ph-tone-rose{background:var(--pal-pink);}
-.ph-tone-indigo{background:var(--pal-green);}
+.ph-tone-violet{background:var(--pal-mist);}
+.ph-tone-teal{background:var(--pal-ice);}
+.ph-tone-orange{background:var(--pal-blush);}
+.ph-tone-amber{background:var(--pal-rose);}
+.ph-tone-rose{background:var(--pal-mauve);}
+.ph-tone-indigo{background:var(--pal-sky);}
 
 .ph-feature .ph-feature-icon{
     width:48px;
@@ -491,7 +491,7 @@
     border-radius:15px;
     font-size:21px;
     color:#fff;
-    background:#141414;
+    background:#0D1E4C;
     margin-bottom:auto;
 }
 
@@ -589,9 +589,9 @@
     border:none;
     border-radius:28px;
     background:
-        radial-gradient(circle at -24px -24px, var(--pal-yellow) 0 60px, transparent 61px),
-        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), var(--pal-pink) 0 60px, transparent 61px),
-        #151515;
+        radial-gradient(circle at -24px -24px, var(--pal-rose) 0 60px, transparent 61px),
+        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), var(--pal-mauve) 0 60px, transparent 61px),
+        #0B1B32;
 }
 
 .ph-end h2{
@@ -613,8 +613,8 @@
 
 /* on the purple card the main button is white */
 .ph-end .ph-btn-primary{
-    background:var(--pal-yellow);
-    color:#141414;
+    background:var(--pal-rose);
+    color:#0D1E4C;
     box-shadow:none;
 }
 

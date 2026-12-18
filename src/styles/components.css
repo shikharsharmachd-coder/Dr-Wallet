@@ -355,7 +355,7 @@
 }
 
 .form-group label.display-choice input[type="radio"]:focus-visible{
-    outline:3px solid rgba(20,20,20,.18);
+    outline:3px solid rgba(13,30,76,.18);
     outline-offset:2px;
 }
 
@@ -381,7 +381,7 @@
 .form-group input:focus,
 .form-group select:focus{
     border-color:var(--color-primary);
-    box-shadow:0 0 0 4px rgba(248,216,110,.45);
+    box-shadow:0 0 0 4px rgba(196,140,179,.45);
     outline:none;
 }
 
@@ -488,9 +488,9 @@
 
 :root[data-theme="dark"] .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-yellow) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-pink) 0 80px, transparent 81px),
-        #0A0A09;
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-rose) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-mauve) 0 80px, transparent 81px),
+        #06101F;
 }
 
 .cta::before{
@@ -517,7 +517,7 @@
 }
 
 .cta-text p{
-    color:#CFC7B8;
+    color:#C9D2E3;
     font-size:16px;
 }
 
@@ -619,7 +619,7 @@
 .captcha-box{
     flex:1;
     background:
-        repeating-linear-gradient(120deg, rgba(20,20,20,.06) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(120deg, rgba(13,30,76,.06) 0 2px, transparent 2px 14px),
         var(--color-surface-alt);
     border:1px solid var(--color-border);
     border-radius:var(--radius-sm);
@@ -711,12 +711,12 @@
 /* Call-to-action band: dark card with pastel shapes (same in both themes) */
 .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-yellow) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-pink) 0 80px, transparent 81px),
-        #151515;
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-rose) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-mauve) 0 80px, transparent 81px),
+        #0B1B32;
 }
 
 .cta .btn{
-    background:var(--pal-yellow);
-    color:#141414;
+    background:var(--pal-rose);
+    color:#0D1E4C;
 }
