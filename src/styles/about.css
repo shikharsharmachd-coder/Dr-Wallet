@@ -377,14 +377,14 @@
 
 .about-hero h1 em{
     color:inherit;
-    background:linear-gradient(transparent 62%, var(--pal-denim) 62%, var(--pal-denim) 94%, transparent 94%);
+    background:linear-gradient(transparent 62%, var(--pal-mark) 62%, var(--pal-mark) 94%, transparent 94%);
     padding:0 .06em;
 }
 
 .receipt-card{
     border:0;
     background:var(--pal-denim);
-    box-shadow:0 24px 50px -24px rgba(13,30,76,.22);
+    box-shadow:0 24px 50px -24px rgba(var(--pal-ink-rgb),.22);
 }
 
 .step-card{
@@ -399,13 +399,13 @@
 
 .step-number,
 .value-icon{
-    background:#0D1E4C;
-    color:#fff;
+    background:var(--pal-btn);
+    color:var(--pal-btn-ink);
 }
 
 :root[data-theme="dark"] .value-icon{
-    background:var(--pal-denim);
-    color:#0D1E4C;
+    background:var(--pal-accent);
+    color:var(--pal-accent-ink);
 }
 
 .value-icon{
@@ -421,5 +421,5 @@
 }
 
 .creator-card i.fa-quote-left{
-    color:rgba(13,30,76,.3);
+    color:rgba(var(--pal-ink-rgb),.3);
 }

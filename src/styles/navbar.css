@@ -110,7 +110,7 @@
 .btn-primary{
     background:var(--color-primary);
     color:var(--color-on-primary);
-    box-shadow:0 10px 20px rgba(13,30,76,.18);
+    box-shadow:0 10px 20px rgba(var(--pal-ink-rgb),.18);
 }
 
 .btn-primary:hover{

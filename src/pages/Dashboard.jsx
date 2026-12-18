@@ -334,7 +334,7 @@ export default function Dashboard() {
                     <QuickBar expenses={data.expenses} onAdd={addExpense} />
 
                     <header className="ax-hello">
-                        <h1>{hello}, {greetingName}</h1>
+                        <h1>{hello}, <span className="ax-hello-name">{greetingName}</span></h1>
                         <p>{summary}</p>
                     </header>
 

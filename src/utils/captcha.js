@@ -1,5 +1,5 @@
 const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I look-alikes
-const COLORS = ["#2563EB", "#1D4ED8", "#0F172A", "#10B981", "#3B82F6"];
+const COLORS = ["#5B3FC4", "#7C5CE0", "#1A1433", "#2E9B72", "#3B2A8C"];
 
 /** Builds a new captcha: the text plus a random tilt/colour for each letter. */
 export function generateCaptcha(length = 6) {

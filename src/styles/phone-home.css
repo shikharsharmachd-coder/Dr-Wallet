@@ -5,8 +5,8 @@
 ==========================================*/
 
 .ph{
-    --ph-grad:#0D1E4C;
-    --ph-brand:#0D1E4C;
+    --ph-grad:var(--pal-ink);
+    --ph-brand:var(--pal-ink);
     --ph-radius:20px;
     background:var(--color-bg);
     color:var(--color-ink);
@@ -23,8 +23,8 @@
     color:#fff;
     border-radius:0 0 32px 32px;
     background:
-        radial-gradient(circle at calc(100% + 30px) 40px, var(--pal-peri) 0 70px, transparent 71px),
-        #0B1B32;
+        radial-gradient(circle at calc(100% + 30px) 40px, rgba(139,108,240,.55) 0 70px, transparent 71px),
+        var(--color-fixed-dark);
 }
 
 .ph-kicker{
@@ -49,7 +49,7 @@
 }
 
 .ph-accent{
-    background:linear-gradient(90deg,var(--pal-denim),var(--pal-peri));
+    background:linear-gradient(90deg,#D3BCFF,#9B7CF2);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
@@ -88,8 +88,8 @@
 .ph-btn:active{transform:scale(.97);}
 
 .ph-btn-primary{
-    background:var(--pal-denim);
-    color:#0D1E4C;
+    background:var(--pal-accent);
+    color:var(--pal-accent-ink);
     box-shadow:none;
 }
 
@@ -103,8 +103,8 @@
 }
 
 .ph-btn-light{
-    background:#0D1E4C;
-    color:#fff;
+    background:var(--pal-btn);
+    color:var(--pal-btn-ink);
     height:46px;
     font-size:15px;
 }
@@ -161,7 +161,7 @@
     overflow:hidden;
     border-radius:24px;
     padding:20px 18px 16px;
-    color:#0D1E4C;
+    color:var(--pal-ink);
     background:
         radial-gradient(circle at 108% -10%, var(--pal-denim-d) 0 34%, transparent 34.5%),
         var(--pal-denim);
@@ -201,7 +201,7 @@
 .ph-balance-track{
     height:8px;
     border-radius:99px;
-    background:rgba(13,30,76,.12);
+    background:rgba(var(--pal-ink-rgb),.12);
     overflow:hidden;
 }
 
@@ -209,7 +209,7 @@
     display:block;
     height:100%;
     border-radius:99px;
-    background:#0D1E4C;
+    background:var(--pal-btn);
     transition:width .4s ease;
 }
 
@@ -229,7 +229,7 @@
 }
 
 .ph-balance-stats div{
-    background:rgba(255,255,255,.42);
+    background:rgba(var(--pal-glass-rgb),.42);
     border-radius:14px;
     padding:9px 10px;
 }
@@ -456,7 +456,7 @@
     scroll-snap-align:center;
     border-radius:24px;
     padding:22px 20px;
-    color:#0D1E4C;
+    color:var(--pal-ink);
     min-height:210px;
     display:flex;
     flex-direction:column;
@@ -473,7 +473,7 @@
     border-radius:50%;
     right:-50px;
     bottom:-60px;
-    background:rgba(13,30,76,.07);
+    background:rgba(var(--pal-ink-rgb),.07);
 }
 
 .ph-feature:active{transform:scale(.98);}
@@ -490,8 +490,8 @@
     height:48px;
     border-radius:15px;
     font-size:21px;
-    color:#fff;
-    background:#0D1E4C;
+    color:var(--pal-btn-ink);
+    background:var(--pal-btn);
     margin-bottom:auto;
 }
 
@@ -569,8 +569,8 @@
     display:grid;
     place-items:center;
     font-weight:800;
-    color:#fff;
-    background:var(--ph-grad);
+    color:var(--pal-accent-ink);
+    background:var(--pal-accent);
     box-shadow:0 0 0 5px var(--color-bg);
 }
 
@@ -589,9 +589,9 @@
     border:none;
     border-radius:28px;
     background:
-        radial-gradient(circle at -24px -24px, var(--pal-denim) 0 60px, transparent 61px),
-        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), var(--pal-peri) 0 60px, transparent 61px),
-        #0B1B32;
+        radial-gradient(circle at -24px -24px, var(--pal-accent) 0 60px, transparent 61px),
+        radial-gradient(circle at calc(100% + 24px) calc(100% + 24px), #8B6CF0 0 60px, transparent 61px),
+        var(--color-fixed-dark);
 }
 
 .ph-end h2{
@@ -613,8 +613,8 @@
 
 /* on the purple card the main button is white */
 .ph-end .ph-btn-primary{
-    background:var(--pal-denim);
-    color:#0D1E4C;
+    background:var(--pal-accent);
+    color:var(--pal-accent-ink);
     box-shadow:none;
 }
 

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import FlipCard from "../FlipCard.jsx";
 import SavingsPanel from "../goals/SavingsPanel.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
@@ -202,15 +202,26 @@ function smoothPath(pts) {
 }
 
 function WeekLine({ week }) {
+    const glowId = "wk" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
     const W = 420;
     const H = 130;
     const max = Math.max(...week.map((d) => d.total), 1);
     const pts = week.map((d, i) => [20 + (i * (W - 40)) / (week.length - 1), 12 + (H - 24) * (1 - d.total / max)]);
     const last = pts[pts.length - 1];
+    const line = smoothPath(pts);
+    // the same curve, closed down to the bottom edge, for the soft glow under the line
+    const area = `${line} L ${last[0]} ${H} L ${pts[0][0]} ${H} Z`;
     return (
         <div className="bx-line">
             <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Spending over the last 7 days">
-                <path d={smoothPath(pts)} className="bx-line-path" />
+                <defs>
+                    <linearGradient id={glowId} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" className="bx-line-glow-top" />
+                        <stop offset="100%" className="bx-line-glow-bottom" />
+                    </linearGradient>
+                </defs>
+                <path d={area} fill={`url(#${glowId})`} className="bx-line-area" />
+                <path d={line} className="bx-line-path" />
                 <line x1={last[0]} x2={last[0]} y1={last[1]} y2={H} className="bx-line-dash" />
                 <circle cx={last[0]} cy={last[1]} r="5" className="bx-line-dot" />
             </svg>

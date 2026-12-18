@@ -971,7 +971,7 @@
     padding:20px 22px;
     border-radius:18px;
     background:var(--pal-powder);
-    color:#0D1E4C;
+    color:var(--pal-ink);
 }
 
 .sv-hero.plus{
@@ -1353,16 +1353,16 @@
 
 .dx-hero.dx-hero-savings,
 .pa-hero.pa-hero-savings{
-    color:#0D1E4C;
+    color:var(--pal-ink);
     background:
         radial-gradient(circle at 108% -10%, var(--pal-teal-d) 0 34%, transparent 34.5%),
         var(--pal-teal);
     box-shadow:none;
-    --svp-ink:#0D1E4C;
-    --svp-glass:20,20,20;
-    --svp-solid:#0D1E4C;
-    --svp-solid-ink:#fff;
-    --svp-done:#0D1E4C;
+    --svp-ink:var(--pal-ink);
+    --svp-glass:var(--pal-ink-rgb);
+    --svp-solid:var(--pal-btn);
+    --svp-solid-ink:var(--pal-btn-ink);
+    --svp-done:var(--pal-ink);
 }
 
 .svp{
@@ -1585,7 +1585,7 @@
     border:none;
     border-radius:99px;
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0D1E4C);
+    color:var(--svp-solid-ink, var(--pal-ink));
     font:700 13.5px/1 var(--font-body);
     cursor:pointer;
     transition:transform .1s;
@@ -1622,7 +1622,7 @@
     border:none;
     border-radius:0 99px 99px 0;
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0D1E4C);
+    color:var(--svp-solid-ink, var(--pal-ink));
     cursor:pointer;
 }
 
@@ -1712,7 +1712,7 @@
 
 .svp-checkin.due{
     background:var(--svp-solid, #fff);
-    color:var(--svp-solid-ink, #0D1E4C);
+    color:var(--svp-solid-ink, var(--pal-ink));
 }
 
 .svp-checkin.due small{
@@ -1782,7 +1782,7 @@
 
 /* Split hero sits on a pastel card: black button */
 .sv-hero .mw-btn-light{
-    background:#0D1E4C;
-    border-color:#0D1E4C;
-    color:#fff;
+    background:var(--pal-btn);
+    border-color:var(--pal-btn);
+    color:var(--pal-btn-ink);
 }

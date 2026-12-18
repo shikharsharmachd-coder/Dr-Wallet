@@ -5,51 +5,60 @@
 
 :root{
 
-    /* ---- surfaces: muted blue-grey, easy on the eyes (not bright white) ---- */
-    --color-bg:#D9E1EC;
-    --color-surface:#EAEFF6;
-    --color-surface-alt:#CDD7E5;
-    --color-border:#B9C6D8;
-    --color-pattern:rgba(13,30,76,.08);
-    --color-glow-primary:rgba(127,159,203,.25);
-    --color-glow-accent:rgba(13,30,76,.10);
+    /* ---- surfaces: soft lavender (light mode) ---- */
+    --color-bg:#F2EFFA;
+    --color-surface:#FFFFFF;
+    --color-surface-alt:#ECE7F8;
+    --color-border:#DDD5F0;
+    --color-pattern:rgba(26,20,51,.06);
+    --color-glow-primary:rgba(139,92,246,.16);
+    --color-glow-accent:rgba(196,166,255,.18);
 
-    /* ---- brand: deep navy pills (close to the old indigo), blue cards ---- */
-    --color-primary:#0D1E4C;
-    --color-primary-dark:#0B1B32;
-    --color-primary-light:#26415E;
-    --color-primary-tint:#C7D3E5;
+    /* ---- brand: violet (close to the original Dr. Wallet purple) ---- */
+    --color-primary:#7C5CE0;
+    --color-primary-dark:#6344C8;
+    --color-primary-light:#A88BF5;
+    --color-primary-tint:#EDE6FD;
     --color-on-primary:#FFFFFF;
 
     /* ---- money semantics: green = saved, amber = warning, red = overspent ---- */
-    --color-accent:#2E8B6E;
-    --color-accent-tint:#D9EFE7;
+    --color-accent:#2E9B72;
+    --color-accent-tint:#DAF2E7;
     --color-warning:#B7791F;
     --color-warning-tint:#FBEBC0;
-    --color-danger:#C8414F;
-    --color-danger-tint:#F3D6DA;
+    --color-danger:#D0435A;
+    --color-danger-tint:#FBDDE3;
 
     /* ---- ink ---- */
-    --color-ink:#0B1B32;
-    --color-slate:#3E4E6B;
-    --color-slate-light:#6E7C96;
+    --color-ink:#1A1433;
+    --color-slate:#5D5778;
+    --color-slate-light:#8C86A6;
 
-    /* ---- card colours: shades of blue only (text on them is navy ink) ---- */
-    --pal-denim:#93AFD8;
-    --pal-denim-d:#7393C4;
-    --pal-peri:#A7B2E2;
-    --pal-peri-d:#8794CF;
-    --pal-steel:#A1BAD5;
-    --pal-steel-d:#7E9BBC;
-    --pal-powder:#B5C9E4;
-    --pal-powder-d:#93AED4;
-    --pal-teal:#A3C8D6;
-    --pal-teal-d:#7DAEC0;
-    --pal-cloud:#BFD0E8;
-    --pal-cloud-d:#9FB7DA;
-    --pal-amber:#F3DCAE;      /* only for the "almost over budget" warning */
-    --pal-amber-d:#E6C17E;
-    --pal-ink:#0D1E4C;
+    /* ---- dashboard cards. Light: soft lilac cards, dark ink.
+       Dark mode swaps these for glass cards with light text. ---- */
+    --pal-denim:#E6DCFC;
+    --pal-denim-d:#CDB8F7;
+    --pal-peri:#E2DBFA;
+    --pal-peri-d:#C6B6F2;
+    --pal-steel:#ECE6FC;
+    --pal-steel-d:#D2C3F6;
+    --pal-powder:#F1ECFD;
+    --pal-powder-d:#DACCF8;
+    --pal-teal:#E4E0FA;
+    --pal-teal-d:#C9C0F0;
+    --pal-cloud:#F3EFFD;
+    --pal-cloud-d:#DED2F8;
+    --pal-amber:#F6E2B8;      /* only for the "almost over budget" warning */
+    --pal-amber-d:#EAC67F;
+    --pal-ink:#1A1433;        /* text on cards */
+    --pal-ink-rgb:26,20,51;   /* same, for see-through lines and tracks */
+    --pal-glass-rgb:255,255,255; /* inner boxes on cards */
+    --pal-btn:#7C5CE0;        /* round buttons and pills on cards */
+    --pal-btn-ink:#FFFFFF;
+    --pal-line:rgba(124,92,224,.14); /* card border */
+    --pal-accent:#C4A6FF;     /* bright lavender: highlights, buttons on dark bands */
+    --pal-accent-ink:#160F2E;
+    --pal-mark:rgba(139,92,246,.30); /* highlighter under a headline word */
 
     /* ---- type ---- */
     --font-display:'Sora', 'Space Grotesk', sans-serif;
@@ -64,14 +73,14 @@
     --radius-pill:999px;
 
     /* ---- elevation ---- */
-    --shadow-sm:0 6px 18px rgba(13,30,76,.06);
-    --shadow-md:0 16px 36px rgba(13,30,76,.09);
-    --shadow-lg:0 26px 56px rgba(13,30,76,.14);
+    --shadow-sm:0 6px 18px rgba(60,30,140,.07);
+    --shadow-md:0 16px 36px rgba(60,30,140,.10);
+    --shadow-lg:0 26px 56px rgba(60,30,140,.15);
 
     /* ---- glass surfaces (navbar, flip-card) — swap for dark translucency in dark mode ---- */
-    --glass-navbar-bg:rgba(234,239,246,.85);
+    --glass-navbar-bg:rgba(255,255,255,.8);
     --glass-navbar-border:rgba(255,255,255,.4);
-    --glass-mobile-menu-bg:rgba(234,239,246,.97);
+    --glass-mobile-menu-bg:rgba(255,255,255,.97);
     --glass-card-start:rgba(255,255,255,.82);
     --glass-card-end:rgba(255,255,255,.42);
     --glass-card-border:rgba(255,255,255,.7);
@@ -80,7 +89,8 @@
     --glass-flip-btn-bg:rgba(255,255,255,.7);
 
     /* ---- fixed-dark surfaces (footer, badges) — always dark, never flips with theme ---- */
-    --color-fixed-dark:#0B1B32;
+    --color-fixed-dark:#151129;
+    --color-fixed-darker:#0C0A1A;
 
     /* ---- layout ---- */
     --container:1280px;
@@ -94,41 +104,66 @@
 
 :root[data-theme="dark"]{
 
-    --color-bg:#08142A;
-    --color-surface:#0F2140;
-    --color-surface-alt:#16294C;
-    --color-border:#26415E;
-    --color-pattern:rgba(169,195,226,.05);
-    --color-glow-primary:rgba(131,166,206,.10);
-    --color-glow-accent:rgba(131,166,206,.08);
+    /* deep purple-black page, glass panels */
+    --color-bg:#0D0B1A;
+    --color-surface:#171329;
+    --color-surface-alt:#211B3A;
+    --color-border:#2C2549;
+    --color-pattern:rgba(196,166,255,.05);
+    --color-glow-primary:rgba(139,92,246,.22);
+    --color-glow-accent:rgba(124,58,237,.14);
 
-    --color-primary:#A9C3E2;
-    --color-primary-dark:#C9D9EE;
-    --color-primary-light:#83A6CE;
-    --color-primary-tint:#16294C;
-    --color-on-primary:#0B1B32;
+    /* lavender buttons with dark text, like the reference */
+    --color-primary:#B79CFF;
+    --color-primary-dark:#CDB9FF;
+    --color-primary-light:#8E6CF0;
+    --color-primary-tint:#251D44;
+    --color-on-primary:#160F2E;
 
-    --color-accent:#7FD3B4;
-    --color-accent-tint:rgba(127,211,180,.14);
+    --color-accent:#6EDBAE;
+    --color-accent-tint:rgba(110,219,174,.14);
     --color-warning:#F0C36D;
     --color-warning-tint:rgba(240,195,109,.14);
-    --color-danger:#FF8A99;
-    --color-danger-tint:rgba(255,138,153,.14);
+    --color-danger:#FF8FA3;
+    --color-danger-tint:rgba(255,143,163,.14);
 
-    --color-ink:#E6EDF7;
-    --color-slate:#A9B4CC;
-    --color-slate-light:#7A86A0;
+    --color-ink:#F1EDFC;
+    --color-slate:#A9A2C6;
+    --color-slate-light:#7B7498;
+
+    /* cards: dark glass, light text, purple shapes */
+    --pal-denim:#1B1631;
+    --pal-denim-d:#3A2A72;
+    --pal-peri:#1A1530;
+    --pal-peri-d:#34276A;
+    --pal-steel:#1C1733;
+    --pal-steel-d:#3C2C78;
+    --pal-powder:#1D1834;
+    --pal-powder-d:#352866;
+    --pal-teal:#1A1631;
+    --pal-teal-d:#30265F;
+    --pal-cloud:#1E1936;
+    --pal-cloud-d:#382B6E;
+    --pal-amber:#2C2118;
+    --pal-amber-d:#5A4120;
+    --pal-ink:#F1EDFC;
+    --pal-ink-rgb:241,237,252;
+    --pal-glass-rgb:58,44,112;
+    --pal-btn:#B79CFF;
+    --pal-btn-ink:#160F2E;
+    --pal-line:rgba(196,166,255,.12);
+    --pal-mark:rgba(167,139,250,.45);
 
     --shadow-sm:0 8px 22px rgba(0,0,0,.22);
     --shadow-md:0 20px 42px rgba(0,0,0,.3);
     --shadow-lg:0 30px 60px rgba(0,0,0,.4);
 
-    --glass-navbar-bg:rgba(15,33,64,.85);
+    --glass-navbar-bg:rgba(23,19,41,.82);
     --glass-navbar-border:rgba(220,226,246,.10);
-    --glass-mobile-menu-bg:rgba(15,33,64,.97);
-    --glass-card-start:rgba(22,41,76,.92);
-    --glass-card-end:rgba(15,33,64,.86);
-    --glass-card-border:rgba(169,195,226,.12);
+    --glass-mobile-menu-bg:rgba(23,19,41,.97);
+    --glass-card-start:rgba(33,27,58,.92);
+    --glass-card-end:rgba(23,19,41,.86);
+    --glass-card-border:rgba(196,166,255,.12);
     --glass-card-shine:rgba(255,255,255,.055);
     --glass-card-inset:rgba(255,255,255,.035);
     --glass-flip-btn-bg:rgba(255,255,255,.055);
@@ -199,16 +234,16 @@ button{
 .step-card,
 .creator-card,
 .info-card{
-    --color-ink:#0B1B32;
-    --color-slate:#3A4A68;
-    --color-slate-light:#5A6886;
-    --color-border:rgba(13,30,76,.12);
-    --color-surface:rgba(255,255,255,.5);
-    --color-surface-alt:rgba(255,255,255,.45);
-    --color-primary:#0D1E4C;
-    --color-primary-dark:#0B1B32;
-    --color-primary-light:#3A4A68;
-    --color-primary-tint:rgba(255,255,255,.55);
-    --color-on-primary:#fff;
-    color:#0B1B32;
+    --color-ink:var(--pal-ink);
+    --color-slate:rgba(var(--pal-ink-rgb),.72);
+    --color-slate-light:rgba(var(--pal-ink-rgb),.55);
+    --color-border:rgba(var(--pal-ink-rgb),.12);
+    --color-surface:rgba(var(--pal-glass-rgb),.5);
+    --color-surface-alt:rgba(var(--pal-glass-rgb),.45);
+    --color-primary:var(--pal-btn);
+    --color-primary-dark:var(--pal-btn);
+    --color-primary-light:rgba(var(--pal-ink-rgb),.72);
+    --color-primary-tint:rgba(var(--pal-glass-rgb),.55);
+    --color-on-primary:var(--pal-btn-ink);
+    color:var(--pal-ink);
 }

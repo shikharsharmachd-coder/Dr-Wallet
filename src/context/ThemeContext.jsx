@@ -6,7 +6,7 @@ const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
     // index.html already applied the saved theme before paint; start from it.
     const [theme, setTheme] = useState(
-        () => document.documentElement.getAttribute("data-theme") || "light"
+        () => document.documentElement.getAttribute("data-theme") || "dark"
     );
 
     useEffect(() => {

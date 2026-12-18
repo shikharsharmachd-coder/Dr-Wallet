@@ -355,7 +355,7 @@
 }
 
 .form-group label.display-choice input[type="radio"]:focus-visible{
-    outline:3px solid rgba(13,30,76,.18);
+    outline:3px solid rgba(var(--pal-ink-rgb),.18);
     outline-offset:2px;
 }
 
@@ -488,9 +488,9 @@
 
 :root[data-theme="dark"] .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-denim) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-peri) 0 80px, transparent 81px),
-        #06101F;
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-accent) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, #8B6CF0 0 80px, transparent 81px),
+        #1C1634;
 }
 
 .cta::before{
@@ -619,8 +619,8 @@
 .captcha-box{
     flex:1;
     background:
-        repeating-linear-gradient(120deg, rgba(13,30,76,.06) 0 2px, transparent 2px 14px),
-        var(--color-surface-alt);
+        repeating-linear-gradient(120deg, rgba(26,20,51,.07) 0 2px, transparent 2px 14px),
+        #F1ECFD; /* always light, so the coloured letters stay readable in dark mode */
     border:1px solid var(--color-border);
     border-radius:var(--radius-sm);
     display:flex;
@@ -711,12 +711,12 @@
 /* Call-to-action band: dark card with pastel shapes (same in both themes) */
 .cta{
     background:
-        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-denim) 0 150px, transparent 151px),
-        radial-gradient(circle at -30px -30px, var(--pal-peri) 0 80px, transparent 81px),
-        #0B1B32;
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-accent) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, #8B6CF0 0 80px, transparent 81px),
+        var(--color-fixed-dark);
 }
 
 .cta .btn{
-    background:var(--pal-denim);
-    color:#0D1E4C;
+    background:var(--pal-accent);
+    color:var(--pal-accent-ink);
 }

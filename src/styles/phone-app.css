@@ -129,7 +129,7 @@
 
 .pa-greet-icon:has(.fa-moon),
 .pa-greet-icon:has(.fa-cloud-moon){
-    background:#0D1E4C;
+    background:var(--pal-btn);
     box-shadow:none;
 }
 
@@ -276,16 +276,16 @@
     overflow:hidden;
     border-radius:24px;
     padding:20px 18px 16px;
-    color:#0D1E4C;
+    color:var(--pal-ink);
     background:
         radial-gradient(circle at 108% -10%, var(--pal-denim-d) 0 34%, transparent 34.5%),
         var(--pal-denim);
     box-shadow:none;
-    --svp-ink:#0D1E4C;
-    --svp-glass:20,20,20;
-    --svp-solid:#0D1E4C;
-    --svp-solid-ink:#fff;
-    --svp-done:#0D1E4C;
+    --svp-ink:var(--pal-ink);
+    --svp-glass:var(--pal-ink-rgb);
+    --svp-solid:var(--pal-btn);
+    --svp-solid-ink:var(--pal-btn-ink);
+    --svp-done:var(--pal-ink);
 }
 
 .pa-hero-warn{
@@ -313,8 +313,8 @@
     width:32px;
     height:32px;
     border-radius:50%;
-    background:#0D1E4C !important;
-    color:#fff !important;
+    background:var(--pal-btn) !important;
+    color:var(--pal-btn-ink) !important;
     font-size:12px;
 }
 
@@ -330,14 +330,14 @@
 .pa-hero-track{
     height:8px;
     border-radius:99px;
-    background:rgba(13,30,76,.12);
+    background:rgba(var(--pal-ink-rgb),.12);
     overflow:hidden;
 }
 
 .pa-hero-track div{
     height:100%;
     border-radius:99px;
-    background:#0D1E4C;
+    background:var(--pal-btn);
     transition:width .6s ease;
 }
 
@@ -357,7 +357,7 @@
 }
 
 .pa-hero-stats div{
-    background:rgba(255,255,255,.42);
+    background:rgba(var(--pal-glass-rgb),.42);
     border-radius:14px;
     padding:9px 10px;
 }
@@ -910,7 +910,7 @@
 
 .pa-btn-light{
     background:#fff !important;
-    color:#0D1E4C !important;
+    color:var(--pal-ink) !important;
 }
 
 /* ---------- bottom tab bar ---------- */
@@ -966,7 +966,7 @@
     background:var(--color-primary) !important;
     color:var(--color-on-primary) !important;
     font-size:20px;
-    box-shadow:0 10px 22px rgba(13,30,76,.25);
+    box-shadow:0 10px 22px rgba(var(--pal-ink-rgb),.25);
     border:4px solid var(--color-bg) !important;
     transition:transform .15s;
 }

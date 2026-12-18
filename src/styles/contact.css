@@ -347,7 +347,7 @@
 
 .contact-hero h1 span{
     color:inherit;
-    background:linear-gradient(transparent 62%, var(--pal-denim) 62%, var(--pal-denim) 94%, transparent 94%);
+    background:linear-gradient(transparent 62%, var(--pal-mark) 62%, var(--pal-mark) 94%, transparent 94%);
     padding:0 .06em;
 }
 
@@ -362,7 +362,7 @@
 .info-card:nth-child(4n+4){ background:var(--pal-peri); }
 
 .info-icon{
-    background:#0D1E4C;
-    color:#fff;
+    background:var(--pal-btn);
+    color:var(--pal-btn-ink);
     border-radius:50%;
 }
