@@ -3,7 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import Modal from "../Modal.jsx";
 import EditProfileModal from "../EditProfileModal.jsx";
 import ChangePasswordModal from "../ChangePasswordModal.jsx";
-import GoalsCard from "../goals/GoalsCard.jsx";
+import FlipCard from "../FlipCard.jsx";
+import SavingsPanel from "../goals/SavingsPanel.jsx";
+import { totalSaved } from "../../utils/goals.js";
 import SplitView from "../split/SplitView.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
@@ -128,6 +130,8 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
     const spentPct = stats.budget > 0 ? Math.min(100, ((stats.totalSpent + stats.fixedCosts) / stats.budget) * 100) : 0;
     const level = spentPct >= 100 ? "over" : spentPct >= 80 ? "warn" : "ok";
     const [greeting] = useState(pickGreeting);
+    const [showSavings, setShowSavings] = useState(false);
+    const saved = totalSaved(data.goals);
     const todayKey = formatDateInput(new Date());
     const todaySpends = monthExpenses.filter((e) => formatDateInput(e.date) === todayKey);
     const todayTotal = sumAmounts(todaySpends);
@@ -176,14 +180,28 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
                 ))}
             </div>
 
-            {/* The one number that matters */}
-            {data.budget ? (
+            {/* The one number that matters. Tap "Savings" and it turns over. */}
+            <FlipCard
+                className="pa-hero-flip"
+                flipped={showSavings}
+                label={showSavings ? "Savings" : "Budget"}
+                back={
+                    <section className="pa-hero pa-hero-savings">
+                        <SavingsPanel goals={data.goals} checkins={data.checkins} {...goalHandlers} onFlipBack={() => setShowSavings(false)} />
+                    </section>
+                }
+                front={data.budget ? (
                 <section className={`pa-hero pa-hero-${level}`}>
                     <div className="pa-hero-top">
                         <span>Safe to spend today</span>
+                        <span className="pa-hero-btns">
+                            <button type="button" className="pa-hero-flip-btn" onClick={() => setShowSavings(true)}>
+                                <i className="fa-solid fa-piggy-bank"></i> {saved > 0 ? `₹${inr(saved)}` : "Savings"}
+                            </button>
                         <button type="button" className="pa-hero-edit" onClick={() => onEditBudget(stats.budget)} aria-label="Edit budget">
                             <i className="fa-solid fa-pen"></i>
                         </button>
+                        </span>
                     </div>
                     <div className="pa-hero-amount">₹{inr(Math.floor(stats.avgPerDayRemaining))}</div>
                     <div className="pa-hero-track"><div style={{ width: `${spentPct}%` }}></div></div>
@@ -205,8 +223,12 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
                     <h2>Set your monthly money</h2>
                     <p>Tell us how much you have this month and we'll show what's safe to spend each day.</p>
                     <button type="button" className="pa-btn pa-btn-light" onClick={() => onEditBudget()}>Set budget</button>
+                    <button type="button" className="pa-hero-flip-btn" onClick={() => setShowSavings(true)}>
+                        <i className="fa-solid fa-piggy-bank"></i> See savings
+                    </button>
                 </section>
             )}
+            />
 
             {/* Essentials that still need paying */}
             <section className="pa-card">
@@ -237,8 +259,6 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
                     })
                 )}
             </section>
-
-            <GoalsCard goals={data.goals} checkins={data.checkins} {...goalHandlers} />
 
             {/* Month-over-month insight */}
             <section className={`pa-card pa-insight pa-insight-${insight.trend}`}>

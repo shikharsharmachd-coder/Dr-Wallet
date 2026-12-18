@@ -3,7 +3,6 @@ import Layout from "../components/Layout.jsx";
 import BudgetModal from "../components/dashboard/BudgetModal.jsx";
 import { FixedCostManager, FixedCostModal } from "../components/dashboard/FixedCosts.jsx";
 import { DashHero, EssentialsCard, SplitPeek, SpendingCharts } from "../components/dashboard/DeskWidgets.jsx";
-import GoalsCard from "../components/goals/GoalsCard.jsx";
 import { CheckInModal, GoalModal, GoalMoneyModal } from "../components/goals/GoalModals.jsx";
 import QuickAdd from "../components/dashboard/QuickAdd.jsx";
 import HotTopics from "../components/dashboard/HotTopics.jsx";
@@ -228,10 +227,21 @@ export default function Dashboard() {
         showToast(amount > 0 ? `Month closed. ₹${inr(amount)} moved to savings` : "Month closed", "success");
     };
 
+    /** One tap on a "dream" idea creates the goal. Returns its id. */
+    const createDreamGoal = (dream) => {
+        const goal = { id: `g${Date.now().toString(36)}`, name: dream.name, target: dream.target, saved: 0, icon: dream.icon, createdAt: new Date().toISOString() };
+        update((d) => ({ ...d, goals: [...d.goals, goal] }));
+        showToast(`Saving for ${goal.name}. Tap it to add money.`, "success");
+        return goal.id;
+    };
+
+    // Everything the Savings side of the budget card can do.
     const goalHandlers = {
-        onNewGoal: () => setModal({ type: "goal", goal: null }),
+        onCreateGoal: createDreamGoal,
+        onCustomGoal: () => setModal({ type: "goal", goal: null }),
         onEditGoal: (goal) => setModal({ type: "goal", goal }),
-        onMoney: (goal) => setModal({ type: "goalMoney", id: goal.id }),
+        onMoney: moveGoalMoney,
+        onWithdraw: (goal) => setModal({ type: "goalMoney", id: goal.id }),
         onCheckIn: (month) => setModal({ type: "checkin", month }),
     };
 
@@ -271,7 +281,7 @@ export default function Dashboard() {
             {modal?.type === "goal" && (
                 <GoalModal goal={modal.goal} onSave={saveGoal} onDelete={deleteGoal} onClose={closeModal} />
             )}
-            {moneyGoal && <GoalMoneyModal goal={moneyGoal} onSave={moveGoalMoney} onClose={closeModal} />}
+            {moneyGoal && <GoalMoneyModal goal={moneyGoal} initialMode="take" onSave={moveGoalMoney} onClose={closeModal} />}
             {modal?.type === "checkin" && (
                 <CheckInModal data={data} monthKey={modal.month} onSave={saveCheckIn} onClose={closeModal} />
             )}
@@ -334,7 +344,7 @@ export default function Dashboard() {
 
                 <div className="dx-grid">
                     <div className="dx-main">
-                        <DashHero data={data} stats={stats} onEditBudget={(prefill) => setModal({ type: "budget", prefill })} />
+                        <DashHero data={data} stats={stats} onEditBudget={(prefill) => setModal({ type: "budget", prefill })} savings={goalHandlers} />
 
                         <section className="mw-card dx-quickadd" id="quickadd">
                             <QuickAdd onAdd={addExpense} />
@@ -356,7 +366,6 @@ export default function Dashboard() {
                     </div>
 
                     <aside className="dx-side">
-                        <GoalsCard goals={data.goals} checkins={data.checkins} {...goalHandlers} />
                         <EssentialsCard
                             fixedCosts={data.fixedCosts}
                             onAdd={() => setModal({ type: "fixedCost", cost: null })}

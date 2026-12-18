@@ -12,7 +12,7 @@ export function GoalModal({ goal, onSave, onDelete, onClose }) {
     const [error, setError] = useState("");
 
     return (
-        <Sheet title={goal ? "Edit goal" : "New savings goal"} subtitle="Something you're saving up for." onClose={onClose}>
+        <Sheet title={goal ? `Edit ${goal.name}` : "Your own dream"} subtitle={goal ? "Change the name, target or icon." : "Name it, price it, start saving."} onClose={onClose}>
             {(close) => (
                 <form
                     noValidate
@@ -33,11 +33,11 @@ export function GoalModal({ goal, onSave, onDelete, onClose }) {
                     }}
                 >
                     <div className="form-group">
-                        <label htmlFor="goalName">What are you saving for?</label>
-                        <input id="goalName" autoFocus maxLength={40} placeholder="e.g. New phone" value={name} onChange={(e) => { setName(e.target.value); setError(""); }} />
+                        <label htmlFor="goalName">Dream</label>
+                        <input id="goalName" autoFocus maxLength={40} placeholder="e.g. Manali trip, PS5, guitar" value={name} onChange={(e) => { setName(e.target.value); setError(""); }} />
                     </div>
                     <div className="form-group">
-                        <label htmlFor="goalTarget">Target amount (₹)</label>
+                        <label htmlFor="goalTarget">It costs (₹)</label>
                         <input id="goalTarget" type="number" inputMode="numeric" min="1" placeholder="e.g. 15000" value={target} onChange={(e) => { setTarget(e.target.value); setError(""); }} />
                     </div>
                     <div className="form-group">
@@ -57,7 +57,7 @@ export function GoalModal({ goal, onSave, onDelete, onClose }) {
                                 <i className="fa-solid fa-trash"></i> Delete
                             </button>
                         )}
-                        <button type="submit" className="mw-btn mw-btn-primary">{goal ? "Save" : "Create goal"}</button>
+                        <button type="submit" className="mw-btn mw-btn-primary">{goal ? "Save" : "Start saving"}</button>
                     </div>
                 </form>
             )}
@@ -67,8 +67,8 @@ export function GoalModal({ goal, onSave, onDelete, onClose }) {
 
 /* ---------- add or take out money ---------- */
 
-export function GoalMoneyModal({ goal, onSave, onClose }) {
-    const [mode, setMode] = useState("add");
+export function GoalMoneyModal({ goal, onSave, onClose, initialMode = "add" }) {
+    const [mode, setMode] = useState(initialMode);
     const [amount, setAmount] = useState("");
     const [error, setError] = useState("");
     const { left } = goalProgress(goal);

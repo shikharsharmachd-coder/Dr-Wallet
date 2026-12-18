@@ -1,4 +1,8 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import FlipCard from "../FlipCard.jsx";
+import SavingsPanel from "../goals/SavingsPanel.jsx";
+import { totalSaved } from "../../utils/goals.js";
 import { useSplit } from "../../hooks/useSplit.js";
 import { computeBalances } from "../../utils/split.js";
 import {
@@ -15,33 +19,36 @@ import {
   Laptop dashboard building blocks (the phone has its own versions).
 ==========================================*/
 
-/** The one number that matters: what you can spend today and still last the month. */
-export function DashHero({ data, stats, onEditBudget }) {
-    if (!data.budget) {
-        return (
-            <section className="dx-hero dx-hero-empty">
-                <div>
-                    <span className="dx-eyebrow light">Get started</span>
-                    <h2>Set your monthly money</h2>
-                    <p>Tell Dr. Wallet how much you have this month. We'll set essentials aside and show what's safe to spend each day.</p>
-                </div>
-                <button type="button" className="mw-btn mw-btn-light" onClick={() => onEditBudget()}>
-                    <i className="fa-solid fa-piggy-bank"></i> Set budget
-                </button>
-            </section>
-        );
-    }
-
+/**
+ * The one number that matters: what you can spend today and still last the month.
+ * Tap "Savings" and the card turns over to your savings goals.
+ */
+export function DashHero({ data, stats, onEditBudget, savings }) {
+    const [flipped, setFlipped] = useState(false);
     const used = stats.budget > 0 ? Math.min(100, ((stats.totalSpent + stats.fixedCosts) / stats.budget) * 100) : 0;
-    const level = used >= 100 ? "over" : used >= 80 ? "warn" : "ok";
-    const tiles = [
-        { label: "Monthly budget", value: stats.budget },
-        { label: "Spent so far", value: stats.totalSpent },
-        { label: "Essentials", value: stats.fixedCosts },
-        { label: "Left to spend", value: Math.max(stats.remaining, 0) },
-    ];
+    const level = !data.budget ? "ok" : used >= 100 ? "over" : used >= 80 ? "warn" : "ok";
+    const saved = totalSaved(data.goals);
+    const flipBtn = (
+        <button type="button" className="dx-hero-flip" onClick={() => setFlipped(true)}>
+            <i className="fa-solid fa-piggy-bank"></i> Savings{saved > 0 ? ` ₹${inr(saved)}` : ""} <i className="fa-solid fa-rotate"></i>
+        </button>
+    );
 
-    return (
+    const front = !data.budget ? (
+        <section className="dx-hero dx-hero-empty">
+            <div>
+                <span className="dx-eyebrow light">Get started</span>
+                <h2>Set your monthly money</h2>
+                <p>Tell Dr. Wallet how much you have this month. We'll set essentials aside and show what's safe to spend each day.</p>
+            </div>
+            <div className="dx-hero-empty-actions">
+                <button type="button" className="mw-btn mw-btn-light" onClick={() => onEditBudget()}>
+                    <i className="fa-solid fa-wallet"></i> Set budget
+                </button>
+                {flipBtn}
+            </div>
+        </section>
+    ) : (
         <section className={`dx-hero dx-hero-${level}`} aria-label="Budget overview">
             <div className="dx-hero-top">
                 <div>
@@ -53,9 +60,12 @@ export function DashHero({ data, stats, onEditBudget }) {
                             : `₹${inr(Math.round(stats.remaining))} left for the next ${stats.daysLeft} day${stats.daysLeft === 1 ? "" : "s"}`}
                     </p>
                 </div>
-                <button type="button" className="dx-hero-edit" onClick={() => onEditBudget(stats.budget)}>
-                    <i className="fa-solid fa-pen"></i> Edit budget
-                </button>
+                <div className="dx-hero-btns">
+                    {flipBtn}
+                    <button type="button" className="dx-hero-edit" onClick={() => onEditBudget(stats.budget)} aria-label="Edit budget">
+                        <i className="fa-solid fa-pen"></i>
+                    </button>
+                </div>
             </div>
             <div className="dx-hero-track" role="progressbar" aria-valuenow={Math.round(used)} aria-valuemin="0" aria-valuemax="100" aria-label="Budget used">
                 <div style={{ width: `${used}%` }}></div>
@@ -65,7 +75,12 @@ export function DashHero({ data, stats, onEditBudget }) {
                 <span>{new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</span>
             </div>
             <div className="dx-tiles">
-                {tiles.map((t) => (
+                {[
+                    { label: "Monthly budget", value: stats.budget },
+                    { label: "Spent so far", value: stats.totalSpent },
+                    { label: "Essentials", value: stats.fixedCosts },
+                    { label: "Left to spend", value: Math.max(stats.remaining, 0) },
+                ].map((t) => (
                     <div className="dx-tile" key={t.label}>
                         <small>{t.label}</small>
                         <b>₹{inr(Math.round(t.value))}</b>
@@ -74,67 +89,138 @@ export function DashHero({ data, stats, onEditBudget }) {
             </div>
         </section>
     );
+
+    return (
+        <FlipCard
+            className="dx-hero-flipcard"
+            flipped={flipped}
+            label={flipped ? "Savings" : "Budget"}
+            front={front}
+            back={
+                <section className="dx-hero dx-hero-savings">
+                    <SavingsPanel goals={data.goals} checkins={data.checkins} {...savings} onFlipBack={() => setFlipped(false)} />
+                </section>
+            }
+        />
+    );
 }
 
-/** Last 7 days as bars, and this month's categories. */
+/** One donut built from SVG arcs. */
+function Donut({ cats, total }) {
+    const r = 70;
+    const c = 2 * Math.PI * r;
+    let offset = 0;
+    return (
+        <svg viewBox="0 0 180 180" className="dx-donut" role="img" aria-label="Spending by category">
+            <circle cx="90" cy="90" r={r} className="dx-donut-bg" />
+            <g transform="rotate(-90 90 90)">
+            {cats.map((cat) => {
+                const len = (cat.pct / 100) * c;
+                const el = (
+                    <circle
+                        key={cat.name}
+                        cx="90"
+                        cy="90"
+                        r={r}
+                        stroke={cat.color}
+                        strokeDasharray={`${Math.max(len - 3, 0.1)} ${c}`}
+                        strokeDashoffset={-offset}
+                        className="dx-donut-seg"
+                    />
+                );
+                offset += len;
+                return el;
+            })}
+            </g>
+            <text x="90" y="86" className="dx-donut-total">₹{inr(total)}</text>
+            <text x="90" y="108" className="dx-donut-label">this month</text>
+        </svg>
+    );
+}
+
+/** Last 7 days as bars; one tap turns the card over to a pie of categories. */
 export function SpendingCharts({ expenses, monthKey }) {
+    const [flipped, setFlipped] = useState(false);
     const week = computeWeeklySeries(expenses);
     const max = Math.max(...week.map((d) => d.total), 1);
     const weekTotal = week.reduce((s, d) => s + d.total, 0);
     const cats = computeCategoryBreakdown(expenses, monthKey);
+    const monthTotal = cats.reduce((s, c) => s + c.total, 0);
     const insight = computeInsight(expenses, monthKey);
 
-    return (
-        <div className="dx-charts">
-            <section className="mw-card">
-                <header className="mw-card-head">
-                    <div>
-                        <h3><i className="fa-solid fa-calendar-week"></i> Last 7 days</h3>
-                        <p>₹{inr(weekTotal)} in total · ₹{inr(Math.round(weekTotal / 7))} a day on average</p>
-                    </div>
-                </header>
-                <div className="dx-bars" role="img" aria-label="Spending for each of the last 7 days">
-                    {week.map((d) => (
-                        <div className={`dx-bar${d.label === "Today" ? " today" : ""}`} key={d.label}>
-                            <span className="dx-bar-val">{d.total ? `₹${inr(d.total)}` : ""}</span>
-                            <span className="dx-bar-col"><span style={{ height: `${Math.max(3, (d.total / max) * 100)}%` }}></span></span>
-                            <span className="dx-bar-label">{d.label}</span>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <section className="mw-card">
-                <header className="mw-card-head">
-                    <div>
-                        <h3><i className="fa-solid fa-chart-pie"></i> Where it went</h3>
-                        <p>This month, by category</p>
-                    </div>
-                </header>
-                {cats.length === 0 ? (
-                    <p className="mw-muted">Add a few spends to see your categories.</p>
-                ) : (
-                    <ul className="dx-cats">
-                        {cats.map((c) => (
-                            <li key={c.name}>
-                                <span className="dx-cat-icon" style={{ color: c.color, background: `${c.color}22` }}>
-                                    <i className={`fa-solid ${styleForCategory(c.name).icon}`}></i>
-                                </span>
-                                <span className="dx-cat-main">
-                                    <span className="dx-cat-top"><b>{c.name}</b><span>₹{inr(c.total)}</span></span>
-                                    <span className="mw-track thin"><span style={{ width: `${c.pct}%`, background: c.color }}></span></span>
-                                </span>
-                                <span className="dx-cat-pct">{Math.round(c.pct)}%</span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-                <div className={`dx-insight trend-${insight.trend}`}>
-                    <i className={`fa-solid ${insight.trend === "down" ? "fa-arrow-trend-down" : insight.trend === "up" ? "fa-arrow-trend-up" : "fa-lightbulb"}`}></i>
-                    <span><b>{insight.headline}.</b> {insight.detail}</span>
-                </div>
-            </section>
+    const toggle = (
+        <div className="mw-segment dx-chart-toggle" role="tablist" aria-label="Chart type">
+            <button type="button" role="tab" aria-selected={!flipped} className={!flipped ? "on" : ""} onClick={() => setFlipped(false)}>
+                <i className="fa-solid fa-chart-column"></i> Week
+            </button>
+            <button type="button" role="tab" aria-selected={flipped} className={flipped ? "on" : ""} onClick={() => setFlipped(true)}>
+                <i className="fa-solid fa-chart-pie"></i> Categories
+            </button>
         </div>
+    );
+
+    return (
+        <FlipCard
+            className="dx-chart-flip"
+            flipped={flipped}
+            label={flipped ? "Categories chart" : "Weekly chart"}
+            front={
+                <section className="mw-card dx-chart-card">
+                    <header className="mw-card-head">
+                        <div>
+                            <h3><i className="fa-solid fa-calendar-week"></i> Last 7 days</h3>
+                            <p>₹{inr(weekTotal)} in total · ₹{inr(Math.round(weekTotal / 7))} a day on average</p>
+                        </div>
+                        {toggle}
+                    </header>
+                    <div className="dx-bars" role="img" aria-label="Spending for each of the last 7 days" onClick={() => setFlipped(true)}>
+                        {week.map((d) => (
+                            <div className={`dx-bar${d.label === "Today" ? " today" : ""}`} key={d.label}>
+                                <span className="dx-bar-val">{d.total ? `₹${inr(d.total)}` : ""}</span>
+                                <span className="dx-bar-col"><span style={{ height: `${Math.max(3, (d.total / max) * 100)}%` }}></span></span>
+                                <span className="dx-bar-label">{d.label}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className={`dx-insight trend-${insight.trend}`}>
+                        <i className={`fa-solid ${insight.trend === "down" ? "fa-arrow-trend-down" : insight.trend === "up" ? "fa-arrow-trend-up" : "fa-lightbulb"}`}></i>
+                        <span><b>{insight.headline}.</b> {insight.detail}</span>
+                    </div>
+                </section>
+            }
+            back={
+                <section className="mw-card dx-chart-card">
+                    <header className="mw-card-head">
+                        <div>
+                            <h3><i className="fa-solid fa-chart-pie"></i> Where it went</h3>
+                            <p>This month, by category</p>
+                        </div>
+                        {toggle}
+                    </header>
+                    {cats.length === 0 ? (
+                        <p className="mw-muted">Add a few spends to see your categories.</p>
+                    ) : (
+                        <div className="dx-pie-wrap" onClick={() => setFlipped(false)}>
+                            <Donut cats={cats} total={monthTotal} />
+                            <ul className="dx-cats">
+                                {cats.map((c) => (
+                                    <li key={c.name}>
+                                        <span className="dx-cat-icon" style={{ color: c.color, background: `${c.color}22` }}>
+                                            <i className={`fa-solid ${styleForCategory(c.name).icon}`}></i>
+                                        </span>
+                                        <span className="dx-cat-main">
+                                            <span className="dx-cat-top"><b>{c.name}</b><span>₹{inr(c.total)}</span></span>
+                                            <span className="mw-track thin"><span style={{ width: `${c.pct}%`, background: c.color }}></span></span>
+                                        </span>
+                                        <span className="dx-cat-pct">{Math.round(c.pct)}%</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </section>
+            }
+        />
     );
 }
 

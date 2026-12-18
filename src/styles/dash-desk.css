@@ -596,3 +596,115 @@
         align-items:flex-start;
     }
 }
+
+/* ---------- hero buttons + flip ---------- */
+
+.dx-hero-btns{
+    display:flex;
+    gap:8px;
+}
+
+.dx-hero-btns .dx-hero-edit{
+    width:36px;
+    padding:0;
+    justify-content:center;
+    border-radius:50%;
+}
+
+.dx-hero-empty-actions{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+}
+
+/* ---------- chart flip (bars <-> pie) ---------- */
+
+.dx-chart-card{
+    display:flex;
+    flex-direction:column;
+    min-height:380px;
+}
+
+.dx-chart-toggle{
+    margin:0;
+    flex:0 0 auto;
+    grid-template-columns:auto auto;
+}
+
+.dx-chart-toggle button{
+    padding:0 14px;
+    font-size:13px;
+}
+
+.dx-chart-toggle button i{
+    margin-right:4px;
+}
+
+.dx-chart-card .dx-bars{
+    cursor:pointer;
+}
+
+.dx-pie-wrap{
+    flex:1;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:32px;
+    align-items:center;
+    cursor:pointer;
+}
+
+.dx-donut{
+    width:100%;
+    max-width:220px;
+}
+
+.dx-donut-bg,
+.dx-donut-seg{
+    fill:none;
+    stroke-width:24;
+}
+
+.dx-donut-bg{
+    stroke:var(--color-surface-alt);
+}
+
+.dx-donut-seg{
+    transition:stroke-dasharray .6s;
+}
+
+.dx-donut-total{
+    fill:var(--color-ink);
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    text-anchor:middle;
+}
+
+.dx-donut-label{
+    fill:var(--color-slate);
+    font-size:12px;
+    text-anchor:middle;
+}
+
+@media (max-width:1180px){
+    .dx-pie-wrap{
+        grid-template-columns:170px 1fr;
+        gap:20px;
+    }
+}
+
+/* Both faces share the taller height: keep the tiles at the bottom. */
+.dx-hero-flipcard .dx-hero{
+    display:flex;
+    flex-direction:column;
+}
+
+.dx-hero-flipcard .dx-tiles{
+    margin-top:auto;
+    padding-top:20px;
+}
+
+.dx-hero-flipcard .dx-hero-empty{
+    flex-direction:row;
+}
