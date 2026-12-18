@@ -4,7 +4,7 @@
 
 .site-footer{
     background:var(--color-fixed-dark);
-    color:#CBD5E1;
+    color:#D9D2C3;
     padding:80px 8% 0;
 }
 
@@ -25,7 +25,7 @@
 .footer-brand p{
     margin-top:18px;
     line-height:28px;
-    color:#94A3B8;
+    color:#A49B8A;
     max-width:320px;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .footer-col ul li a{
-    color:#94A3B8;
+    color:#A49B8A;
     transition:.3s;
 }
 
@@ -80,13 +80,18 @@
     align-items:center;
     padding:26px 0;
     font-size:14px;
-    color:#64748B;
+    color:#7D7566;
 }
 
 .footer-bottom a{
-    color:#94A3B8;
+    color:#A49B8A;
 }
 
 .footer-bottom a:hover{
     color:var(--color-primary-light);
+}
+
+/* logo icon on the dark footer: yellow, like the pastel cards */
+.footer-brand .logo i{
+    color:var(--pal-yellow);
 }

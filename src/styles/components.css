@@ -114,7 +114,7 @@
     height:34px;
     border-radius:50%;
     background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));
-    color:#fff;
+    color:var(--color-on-primary);
     font-family:var(--font-display);
     font-weight:700;
     font-size:13px;
@@ -355,7 +355,7 @@
 }
 
 .form-group label.display-choice input[type="radio"]:focus-visible{
-    outline:3px solid rgba(109,94,245,.25);
+    outline:3px solid rgba(20,20,20,.18);
     outline-offset:2px;
 }
 
@@ -381,7 +381,7 @@
 .form-group input:focus,
 .form-group select:focus{
     border-color:var(--color-primary);
-    box-shadow:0 0 0 4px rgba(37,99,235,.1);
+    box-shadow:0 0 0 4px rgba(248,216,110,.45);
     outline:none;
 }
 
@@ -487,7 +487,10 @@
 }
 
 :root[data-theme="dark"] .cta{
-    background:linear-gradient(120deg,#655BC3,#45436F);
+    background:
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-yellow) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-pink) 0 80px, transparent 81px),
+        #0A0A09;
 }
 
 .cta::before{
@@ -514,7 +517,7 @@
 }
 
 .cta-text p{
-    color:#DBEAFE;
+    color:#CFC7B8;
     font-size:16px;
 }
 
@@ -616,7 +619,7 @@
 .captcha-box{
     flex:1;
     background:
-        repeating-linear-gradient(120deg, rgba(37,99,235,.08) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(120deg, rgba(20,20,20,.06) 0 2px, transparent 2px 14px),
         var(--color-surface-alt);
     border:1px solid var(--color-border);
     border-radius:var(--radius-sm);
@@ -650,7 +653,7 @@
 
 .captcha-refresh:hover{
     background:var(--color-primary);
-    color:#fff;
+    color:var(--color-on-primary);
     transform:rotate(120deg);
 }
 
@@ -703,4 +706,17 @@
     .modal-head h3{
         font-size:19px;
     }
+}
+
+/* Call-to-action band: dark card with pastel shapes (same in both themes) */
+.cta{
+    background:
+        radial-gradient(circle at calc(100% + 40px) calc(100% + 60px), var(--pal-yellow) 0 150px, transparent 151px),
+        radial-gradient(circle at -30px -30px, var(--pal-pink) 0 80px, transparent 81px),
+        #151515;
+}
+
+.cta .btn{
+    background:var(--pal-yellow);
+    color:#141414;
 }

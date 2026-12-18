@@ -109,8 +109,8 @@
 
 .btn-primary{
     background:var(--color-primary);
-    color:#fff;
-    box-shadow:0 12px 22px rgba(37,99,235,.3);
+    color:var(--color-on-primary);
+    box-shadow:0 10px 20px rgba(20,20,20,.18);
 }
 
 .btn-primary:hover{

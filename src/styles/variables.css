@@ -5,36 +5,52 @@
 
 :root{
 
-    /* ---- surfaces (warm, slightly violet-tinted, not cold blue-gray) ---- */
-    --color-bg:#FAF9FC;
-    --color-surface:#FFFFFF;
-    --color-surface-alt:#F4F1FB;
-    --color-border:#E5E0F2;
-    --color-pattern:rgba(37,99,235,.10);
-    --color-glow-primary:rgba(37,99,235,.08);
-    --color-glow-accent:rgba(16,185,129,.07);
+    /* ---- surfaces: warm cream paper, like the app dashboard ---- */
+    --color-bg:#F6F0E3;
+    --color-surface:#FFFBF2;
+    --color-surface-alt:#EFE7D6;
+    --color-border:#E3D9C5;
+    --color-pattern:rgba(20,20,20,.07);
+    --color-glow-primary:rgba(247,215,116,.22);
+    --color-glow-accent:rgba(246,196,218,.20);
 
-    /* ---- brand: indigo/violet instead of generic SaaS blue ---- */
-    --color-primary:#6D5EF5;
-    --color-primary-dark:#5642E0;
-    --color-primary-light:#8B7CF6;
-    --color-primary-tint:#ECE8FE;
+    /* ---- brand: ink black pills, pastel cards ---- */
+    --color-primary:#141414;
+    --color-primary-dark:#000000;
+    --color-primary-light:#57524A;
+    --color-primary-tint:#EFE7D6;
+    --color-on-primary:#FFFFFF;
 
-    /* ---- money semantics: teal = saved, amber = warning, rose = overspent ---- */
-    --color-accent:#0D9488;
-    --color-accent-tint:#CCFBF1;
-    --color-warning:#D97706;
-    --color-warning-tint:#FEF3C7;
-    --color-danger:#E11D48;
-    --color-danger-tint:#FFE4E6;
+    /* ---- money semantics: green = saved, amber = warning, red = overspent ---- */
+    --color-accent:#2E8B57;
+    --color-accent-tint:#DCEFD9;
+    --color-warning:#B7791F;
+    --color-warning-tint:#FBEBC0;
+    --color-danger:#D64545;
+    --color-danger-tint:#FBDADA;
 
-    /* ---- ink (warm near-black, not cold slate) ---- */
-    --color-ink:#1B1626;
-    --color-slate:#6B6280;
-    --color-slate-light:#9B90B0;
+    /* ---- ink ---- */
+    --color-ink:#141414;
+    --color-slate:#6E6658;
+    --color-slate-light:#9A9182;
+
+    /* ---- pastel cards (text on them is always dark ink) ---- */
+    --pal-yellow:#F8D86E;
+    --pal-yellow-d:#EDC23F;
+    --pal-pink:#F7C3DA;
+    --pal-pink-d:#EE9BC3;
+    --pal-green:#C9DC92;
+    --pal-green-d:#A6C25C;
+    --pal-blue:#BFD1F8;
+    --pal-blue-d:#8FAEEE;
+    --pal-mint:#BDE7D2;
+    --pal-mint-d:#86CFAB;
+    --pal-peach:#FAC9A6;
+    --pal-peach-d:#F2A570;
+    --pal-ink:#141414;
 
     /* ---- type ---- */
-    --font-display:'Space Grotesk', sans-serif;
+    --font-display:'Sora', 'Space Grotesk', sans-serif;
     --font-body:'Inter', sans-serif;
     /* numbers: body font with even-width digits (cleaner than a code font) */
     --font-mono:'Inter', sans-serif;
@@ -46,14 +62,14 @@
     --radius-pill:999px;
 
     /* ---- elevation ---- */
-    --shadow-sm:0 8px 20px rgba(27,22,38,.06);
-    --shadow-md:0 20px 40px rgba(27,22,38,.08);
-    --shadow-lg:0 30px 60px rgba(27,22,38,.14);
+    --shadow-sm:0 6px 18px rgba(40,30,10,.06);
+    --shadow-md:0 16px 36px rgba(40,30,10,.08);
+    --shadow-lg:0 26px 56px rgba(40,30,10,.12);
 
     /* ---- glass surfaces (navbar, flip-card) — swap for dark translucency in dark mode ---- */
-    --glass-navbar-bg:rgba(255,255,255,.7);
+    --glass-navbar-bg:rgba(255,251,242,.82);
     --glass-navbar-border:rgba(255,255,255,.4);
-    --glass-mobile-menu-bg:rgba(255,255,255,.96);
+    --glass-mobile-menu-bg:rgba(255,251,242,.97);
     --glass-card-start:rgba(255,255,255,.82);
     --glass-card-end:rgba(255,255,255,.42);
     --glass-card-border:rgba(255,255,255,.7);
@@ -62,7 +78,7 @@
     --glass-flip-btn-bg:rgba(255,255,255,.7);
 
     /* ---- fixed-dark surfaces (footer, badges) — always dark, never flips with theme ---- */
-    --color-fixed-dark:#150F22;
+    --color-fixed-dark:#151515;
 
     /* ---- layout ---- */
     --container:1280px;
@@ -76,40 +92,41 @@
 
 :root[data-theme="dark"]{
 
-    --color-bg:#11141D;
-    --color-surface:#1A1E29;
-    --color-surface-alt:#242936;
-    --color-border:#343A4A;
-    --color-pattern:rgba(159,174,229,.055);
-    --color-glow-primary:rgba(135,119,235,.13);
-    --color-glow-accent:rgba(70,183,161,.09);
+    --color-bg:#12110E;
+    --color-surface:#1C1A16;
+    --color-surface-alt:#27241E;
+    --color-border:#36322A;
+    --color-pattern:rgba(242,236,223,.05);
+    --color-glow-primary:rgba(248,216,110,.08);
+    --color-glow-accent:rgba(247,195,218,.06);
 
-    --color-primary:#A99BFF;
-    --color-primary-dark:#8172E8;
-    --color-primary-light:#C2B8FF;
-    --color-primary-tint:rgba(169,155,255,.14);
+    --color-primary:#F2ECDF;
+    --color-primary-dark:#FFFFFF;
+    --color-primary-light:#A49B8A;
+    --color-primary-tint:#27241E;
+    --color-on-primary:#141414;
 
-    --color-accent:#55D6C2;
-    --color-accent-tint:rgba(85,214,194,.14);
+    --color-accent:#7FD3A2;
+    --color-accent-tint:rgba(127,211,162,.14);
     --color-warning:#F0C36D;
     --color-warning-tint:rgba(240,195,109,.14);
-    --color-danger:#FF8292;
-    --color-danger-tint:rgba(255,130,146,.14);
+    --color-danger:#FF8A8A;
+    --color-danger-tint:rgba(255,138,138,.14);
 
-    --color-ink:#F1F3FA;
-    --color-slate:#B1B7C8;
-    --color-slate-light:#858DA2;
+    --color-ink:#F2ECDF;
+    --color-slate:#A49B8A;
+    --color-slate-light:#7D7566;
 
     --shadow-sm:0 8px 22px rgba(0,0,0,.22);
     --shadow-md:0 20px 42px rgba(0,0,0,.3);
     --shadow-lg:0 30px 60px rgba(0,0,0,.4);
 
-    --glass-navbar-bg:rgba(26,30,41,.82);
+    --glass-navbar-bg:rgba(28,26,22,.85);
     --glass-navbar-border:rgba(220,226,246,.10);
-    --glass-mobile-menu-bg:rgba(26,30,41,.97);
-    --glass-card-start:rgba(38,44,59,.92);
-    --glass-card-end:rgba(26,30,41,.86);
-    --glass-card-border:rgba(194,184,255,.13);
+    --glass-mobile-menu-bg:rgba(28,26,22,.97);
+    --glass-card-start:rgba(39,36,30,.92);
+    --glass-card-end:rgba(28,26,22,.86);
+    --glass-card-border:rgba(242,236,223,.10);
     --glass-card-shine:rgba(255,255,255,.055);
     --glass-card-inset:rgba(255,255,255,.035);
     --glass-flip-btn-bg:rgba(255,255,255,.055);
@@ -162,4 +179,34 @@ button{
     max-width:var(--container);
     margin:0 auto;
     padding:0 8%;
+}
+
+/*==========================================
+  PASTEL CARDS
+  Cards painted with a --pal-* colour keep dark ink text in both
+  light and dark mode. The shared variables are reset inside them
+  so buttons, borders and icons inside follow along.
+==========================================*/
+
+.wallet-card,
+.mini-chart-card,
+.feature-card,
+.donut-card,
+.ledger-card,
+.receipt-card,
+.step-card,
+.creator-card,
+.info-card{
+    --color-ink:#141414;
+    --color-slate:#4A4439;
+    --color-slate-light:#6E6658;
+    --color-border:rgba(20,20,20,.12);
+    --color-surface:rgba(255,255,255,.5);
+    --color-surface-alt:rgba(255,255,255,.45);
+    --color-primary:#141414;
+    --color-primary-dark:#000;
+    --color-primary-light:#4A4439;
+    --color-primary-tint:rgba(255,255,255,.55);
+    --color-on-primary:#fff;
+    color:#141414;
 }

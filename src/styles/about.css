@@ -299,7 +299,7 @@
     height:52px;
     border-radius:50%;
     background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));
-    color:#fff;
+    color:var(--color-on-primary);
     font-family:var(--font-display);
     font-weight:700;
     display:flex;
@@ -369,4 +369,57 @@
     .creator-card blockquote{
         font-size:18px;
     }
+}
+
+/*==========================================
+  DASHBOARD LOOK: pastel cards, marker word
+==========================================*/
+
+.about-hero h1 em{
+    color:inherit;
+    background:linear-gradient(transparent 62%, var(--pal-yellow) 62%, var(--pal-yellow) 94%, transparent 94%);
+    padding:0 .06em;
+}
+
+.receipt-card{
+    border:0;
+    background:var(--pal-yellow);
+    box-shadow:0 24px 50px -24px rgba(120,90,10,.45);
+}
+
+.step-card{
+    border:0;
+    overflow:hidden;
+}
+
+.step-card:nth-child(4n+1){ background:var(--pal-pink); }
+.step-card:nth-child(4n+2){ background:var(--pal-blue); }
+.step-card:nth-child(4n+3){ background:var(--pal-green); }
+.step-card:nth-child(4n+4){ background:var(--pal-yellow); }
+
+.step-number,
+.value-icon{
+    background:#141414;
+    color:#fff;
+}
+
+:root[data-theme="dark"] .value-icon{
+    background:var(--pal-yellow);
+    color:#141414;
+}
+
+.value-icon{
+    border-radius:50%;
+}
+
+.creator-card{
+    border:0;
+    background:
+        radial-gradient(circle at 106% -20%, var(--pal-pink-d) 0 26%, transparent 26.4%),
+        var(--pal-pink);
+    box-shadow:none;
+}
+
+.creator-card i.fa-quote-left{
+    color:rgba(20,20,20,.3);
 }

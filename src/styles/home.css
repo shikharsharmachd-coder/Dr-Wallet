@@ -556,10 +556,10 @@
     flex-shrink:0;
 }
 
-.icon-food{background:#F59E0B;}
-.icon-transit{background:#3B82F6;}
-.icon-books{background:#8B5CF6;}
-.icon-hostel{background:#10B981;}
+.icon-food{background:var(--pal-yellow-d);}
+.icon-transit{background:var(--pal-blue-d);}
+.icon-books{background:var(--pal-pink-d);}
+.icon-hostel{background:var(--pal-green-d);}
 
 .ledger-info{
     flex:1;
@@ -685,4 +685,113 @@
         font-size:28px;
         margin:10px 0 14px;
     }
+}
+
+/*==========================================
+  DASHBOARD LOOK: pastel cards, marker word, black pills
+  Variables are reset inside each pastel card so text stays
+  dark ink on the colour in both light and dark mode.
+==========================================*/
+
+.hero-left h1 em{
+    color:inherit;
+    background:linear-gradient(transparent 62%, var(--pal-yellow) 62%, var(--pal-yellow) 94%, transparent 94%);
+    padding:0 .06em;
+}
+
+.tag{
+    background:var(--pal-yellow);
+    color:#141414;
+}
+
+.wallet-card{
+    background:
+        radial-gradient(circle at 112% -14%, var(--pal-yellow-d) 0 30%, transparent 30.5%),
+        var(--pal-yellow);
+    box-shadow:0 24px 50px -24px rgba(120,90,10,.45);
+}
+
+.mini-chart-card{
+    background:var(--pal-pink);
+    box-shadow:0 20px 40px -22px rgba(140,40,90,.45);
+}
+
+.mini-chart span{
+    background:rgba(20,20,20,.22);
+}
+
+.mini-chart span:last-child{
+    background:#141414;
+}
+
+.wallet-progress{
+    background:rgba(20,20,20,.12);
+}
+
+.wallet-progress-fill{
+    background:#141414;
+}
+
+.cat-chip i{
+    background:#141414;
+    color:#fff;
+}
+
+.feature-card:nth-child(6n+1){ background:var(--pal-yellow); }
+.feature-card:nth-child(6n+2){ background:var(--pal-pink); }
+.feature-card:nth-child(6n+3){ background:var(--pal-green); }
+.feature-card:nth-child(6n+4){ background:var(--pal-blue); }
+.feature-card:nth-child(6n+5){ background:var(--pal-mint); }
+.feature-card:nth-child(6n+6){ background:var(--pal-peach); }
+
+.feature-card::after{
+    content:"";
+    position:absolute;
+    right:-46px;
+    bottom:-56px;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:rgba(20,20,20,.06);
+    pointer-events:none;
+}
+
+.feature-card:hover{
+    box-shadow:0 22px 40px -24px rgba(20,20,20,.4);
+}
+
+.feature-icon{
+    background:#141414;
+    color:#fff;
+    border-radius:50%;
+}
+
+.donut-card{
+    background:var(--pal-blue);
+}
+
+.ledger-card{
+    background:var(--pal-green);
+}
+
+.tracker-points i{
+    color:#141414;
+    background:var(--pal-green);
+    border-radius:50%;
+    padding:5px;
+    font-size:11px;
+}
+
+.wallet-card,
+.mini-chart-card{
+    border:0;
+    overflow:hidden;
+}
+
+.feature-card,
+.donut-card,
+.ledger-card{
+    border:0;
+    position:relative;
+    overflow:hidden;
 }

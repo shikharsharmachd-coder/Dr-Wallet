@@ -5,71 +5,33 @@
   Only above 640px: phones keep the bottom-tab app.
 ==========================================*/
 
-@media (min-width:641px){
-
-    /* Page palette. Shared parts (Split, modals, ledger) follow these too. */
-    :root,
-    :root[data-theme="light"]{
-        --ax-bg:#F6F0E3;
-        --ax-panel:#FFFBF2;
-        --ax-row:#EDE5D3;
-        --ax-line:#E0D6C2;
-        --ax-ink:#141414;
-        --ax-muted:#6E6658;
-        --ax-side:#151515;
-
-        --color-bg:var(--ax-bg);
-        --color-surface:var(--ax-panel);
-        --color-surface-alt:var(--ax-row);
-        --color-border:var(--ax-line);
-        --color-ink:var(--ax-ink);
-        --color-slate:var(--ax-muted);
-        --color-slate-light:#9A9182;
-        --color-primary:#141414;
-        --color-primary-dark:#000;
-        --color-primary-light:#6E6658;
-        --color-primary-tint:#EDE5D3;
-    }
-
-    :root[data-theme="dark"]{
-        --ax-bg:#12110E;
-        --ax-panel:#1C1A16;
-        --ax-row:#27241E;
-        --ax-line:#36322A;
-        --ax-ink:#F2ECDF;
-        --ax-muted:#A49B8A;
-        --ax-side:#0A0A09;
-
-        --color-bg:var(--ax-bg);
-        --color-surface:var(--ax-panel);
-        --color-surface-alt:var(--ax-row);
-        --color-border:var(--ax-line);
-        --color-ink:var(--ax-ink);
-        --color-slate:var(--ax-muted);
-        --color-slate-light:#7D7566;
-        --color-primary:#F2ECDF;
-        --color-primary-dark:#FFFFFF;
-        --color-primary-light:#A49B8A;
-        --color-primary-tint:#27241E;
-    }
-
-    body{
-        background:var(--ax-bg);
-    }
+/* The page palette now lives in variables.css (shared by the whole site).
+   These short names keep the shell rules readable. */
+:root{
+    --ax-bg:var(--color-bg);
+    --ax-panel:var(--color-surface);
+    --ax-row:var(--color-surface-alt);
+    --ax-line:var(--color-border);
+    --ax-ink:var(--color-ink);
+    --ax-muted:var(--color-slate);
+    --ax-side:#151515;
+}
+:root[data-theme="dark"]{
+    --ax-side:#0A0A09;
 }
 
 /* ---------- shell ---------- */
 
 .ax{
-    --ax-yellow:#F4D66B;
-    --ax-yellow-d:#E7C343;
-    --ax-pink:#F2BEDB;
-    --ax-pink-d:#E8A0C8;
-    --ax-green:#A9B86E;
-    --ax-green-d:#8E9D52;
-    --ax-blue:#B9CCF0;
-    --ax-blue-d:#91ACE2;
-    --ax-mint:#BFE3C8;
+    --ax-yellow:var(--pal-yellow);
+    --ax-yellow-d:var(--pal-yellow-d);
+    --ax-pink:var(--pal-pink);
+    --ax-pink-d:var(--pal-pink-d);
+    --ax-green:var(--pal-green);
+    --ax-green-d:var(--pal-green-d);
+    --ax-blue:var(--pal-blue);
+    --ax-blue-d:var(--pal-blue-d);
+    --ax-mint:var(--pal-mint);
     display:grid;
     grid-template-columns:260px minmax(0, 1fr);
     min-height:100vh;
