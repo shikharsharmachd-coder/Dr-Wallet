@@ -479,8 +479,7 @@
 
 .bx-grid > :nth-child(1){ grid-column:span 6; }
 .bx-grid > :nth-child(2){ grid-column:span 6; }
-.bx-grid > :nth-child(3){ grid-column:span 7; }
-.bx-grid > :nth-child(4){ grid-column:span 5; }
+.bx-grid > :nth-child(3){ grid-column:span 12; }
 
 .bx-card{
     position:relative;
@@ -502,20 +501,10 @@
 .bx-yellow{ background:var(--ax-yellow); }
 .bx-pink{ background:var(--pal-steel); }  /* week chart card: blue */
 .bx-green{ background:var(--pal-peri); }  /* essentials card: mauve */
-.bx-blue{ background:var(--ax-blue); }
 .bx-olive{ background:var(--ax-mint); }
 
 .bx-yellow.over{
     background:#F5B7A1;
-}
-
-.bx-link-card{
-    text-decoration:none;
-    transition:transform .2s;
-}
-
-.bx-link-card:hover{
-    transform:translateY(-3px);
 }
 
 .bx-card-head{
@@ -570,15 +559,6 @@
     height:170px;
     background:var(--pal-peri-d);
     clip-path:polygon(0 0, 100% 8%, 46% 100%);
-}
-
-.bx-shape-star{
-    right:-34px;
-    bottom:-50px;
-    width:200px;
-    height:200px;
-    background:var(--ax-blue-d);
-    clip-path:polygon(50% 0, 61% 25%, 85% 15%, 75% 39%, 100% 50%, 75% 61%, 85% 85%, 61% 75%, 50% 100%, 39% 75%, 15% 85%, 25% 61%, 0 50%, 25% 39%, 15% 15%, 39% 25%);
 }
 
 .bx-stats{
@@ -816,8 +796,7 @@
     color:rgba(13,30,76,.68);
 }
 
-.bx-green .bx-note,
-.bx-blue .bx-note{
+.bx-green .bx-note{
     margin-top:auto;
 }
 

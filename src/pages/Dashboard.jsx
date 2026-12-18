@@ -1,7 +1,7 @@
 import { useState } from "react";
 import BudgetModal from "../components/dashboard/BudgetModal.jsx";
 import { FixedCostManager, FixedCostModal } from "../components/dashboard/FixedCosts.jsx";
-import { BudgetCard, EssentialsCard, QuickBar, RecentSpends, SpendCalendar, SplitCard, WeekCard } from "../components/dashboard/Bento.jsx";
+import { BudgetCard, EssentialsCard, QuickBar, RecentSpends, SpendCalendar, WeekCard } from "../components/dashboard/Bento.jsx";
 import AppShell from "../components/AppShell.jsx";
 import { CheckInModal, GoalModal, GoalMoneyModal } from "../components/goals/GoalModals.jsx";
 import Ledger from "../components/dashboard/Ledger.jsx";
@@ -347,7 +347,6 @@ export default function Dashboard() {
                             onManage={() => setModal({ type: "manager" })}
                             onTogglePaid={toggleFixedPaid}
                         />
-                        <SplitCard userId={session?.id} />
                     </div>
 
                     <RecentSpends

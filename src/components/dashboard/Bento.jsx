@@ -1,12 +1,9 @@
 import { useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import FlipCard from "../FlipCard.jsx";
 import SavingsPanel from "../goals/SavingsPanel.jsx";
-import { useSplit } from "../../hooks/useSplit.js";
 import { useToast } from "../../context/ToastContext.jsx";
 import { CATEGORY_MAP } from "../../data/categories.js";
 import { totalSaved } from "../../utils/goals.js";
-import { computeBalances } from "../../utils/split.js";
 import {
     computeCategoryBreakdown,
     computeInsight,
@@ -355,37 +352,6 @@ export function EssentialsCard({ fixedCosts, onAdd, onManage, onTogglePaid }) {
                 <p className="bx-note"><i className="fa-solid fa-circle-check"></i> All paid this month</p>
             )}
         </section>
-    );
-}
-
-/* ---------------- blue: split ---------------- */
-
-export function SplitCard({ userId }) {
-    const [state] = useSplit(userId);
-    let owed = 0;
-    let owe = 0;
-    state.groups.forEach((g) => {
-        const v = g.me ? computeBalances(g.members, g.bills)[g.me.id] || 0 : 0;
-        if (v > 0) owed += v;
-        else owe -= v;
-    });
-
-    return (
-        <Link to="/split" className="bx-card bx-blue bx-link-card">
-            <span className="bx-shape bx-shape-star" aria-hidden="true"></span>
-            <header className="bx-card-head">
-                <h3>Split with friends:</h3>
-                <span className="bx-round"><i className="fa-solid fa-arrow-right"></i></span>
-            </header>
-            <div className="bx-stats">
-                <Stat value={money(owed)} label="OWED TO YOU" strong />
-                <Stat value={money(owe)} label="YOU OWE" />
-                <Stat value={state.groups.length} label="GROUPS" />
-            </div>
-            <p className="bx-note">
-                {state.groups.length ? state.groups.slice(0, 3).map((g) => g.name).join(" · ") : "Room, trip or mess: split bills and settle up"}
-            </p>
-        </Link>
     );
 }
 
