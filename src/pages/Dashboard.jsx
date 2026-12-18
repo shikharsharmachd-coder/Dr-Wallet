@@ -331,7 +331,6 @@ export default function Dashboard() {
         <AppShell>
             <div className="ax-main">
                 <div className="ax-center">
-                    <QuickBar expenses={data.expenses} onAdd={addExpense} />
 
                     <header className="ax-hello">
                         <h1>{hello}, <span className="ax-hello-name">{greetingName}</span></h1>
@@ -348,6 +347,8 @@ export default function Dashboard() {
                             onTogglePaid={toggleFixedPaid}
                         />
                     </div>
+
+                    <QuickBar expenses={data.expenses} onAdd={addExpense} />
 
                     <RecentSpends
                         expenses={data.expenses}

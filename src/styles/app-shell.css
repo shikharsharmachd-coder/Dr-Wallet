@@ -56,8 +56,8 @@
 
 .ax-side{
     position:sticky;
-    top:16px;
-    height:calc(100vh - 32px);
+    top:var(--ax-top);
+    height:calc(100vh - var(--ax-top) - 16px);
     margin:16px 0 16px 16px;
     padding:26px 16px 18px;
     border-radius:24px;
@@ -1067,11 +1067,11 @@
 
 .bx-rail{
     position:sticky;
-    top:24px;
+    top:var(--ax-top);
     display:flex;
     flex-direction:column;
     gap:16px;
-    max-height:calc(100vh - 48px);
+    max-height:calc(100vh - var(--ax-top) - 16px);
 }
 
 .bx-cal-head{
@@ -1302,7 +1302,7 @@
 /* ---------- ledger + split inside the shell ---------- */
 
 .ax-ledger{
-    scroll-margin-top:24px;
+    scroll-margin-top:var(--ax-top);
 }
 
 .ax-ledger .ledger-card-lg{
@@ -1332,7 +1332,7 @@
 }
 
 .ax .sv-list{
-    top:24px;
+    top:var(--ax-top);
 }
 
 .ax .sv-hero{
@@ -1493,4 +1493,40 @@
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
+}
+
+/*==========================================
+  SITE NAVBAR ON TOP OF THE APP
+  The normal navbar sits fixed at the top, lined up with the
+  sidebar edges; the sidebar, page and calendar start below it.
+==========================================*/
+
+.ax-wrap{
+    --ax-top:118px;   /* navbar (22px gap + ~80px bar) + breathing room */
+}
+
+.ax-wrap .site-header{
+    width:auto;
+    max-width:none;
+    left:16px;
+    right:16px;
+    transform:none;
+}
+
+.ax-wrap .ax{
+    padding-top:calc(var(--ax-top) - 16px);
+}
+
+.ax-wrap .ax-page{
+    padding-top:22px;
+}
+
+/* the sidebar no longer repeats the logo: just the collapse button */
+.ax-brand{
+    justify-content:flex-end;
+    padding:0 0 6px;
+}
+
+.ax-brand .ax-collapse{
+    position:static;
 }

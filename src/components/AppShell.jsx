@@ -7,10 +7,11 @@ import { getInitials } from "../utils/storage.js";
 import { useScrollToHash } from "../hooks/useScrollToHash.js";
 import EditProfileModal from "./EditProfileModal.jsx";
 import ChangePasswordModal from "./ChangePasswordModal.jsx";
+import Navbar from "./Navbar.jsx";
 
 /*==========================================
   APP SHELL (laptop, signed-in pages)
-  Dark sidebar on the left, the page on the right.
+  The site navbar on top, a dark sidebar on the left, the page on the right.
   Phones use the bottom-tab app instead.
 ==========================================*/
 
@@ -53,13 +54,11 @@ export default function AppShell({ children }) {
     };
 
     return (
+        <div className="ax-wrap">
+        <Navbar />
         <div className={`ax${collapsed ? " ax-collapsed" : ""}`}>
             <aside className="ax-side" aria-label="App navigation">
                 <div className="ax-brand">
-                    <Link to="/home" className="ax-logo" aria-label="Dr. Wallet home page">
-                        <i className="fa-solid fa-wallet"></i>
-                        <span>Dr. Wallet</span>
-                    </Link>
                     <button type="button" className="ax-collapse" onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
                         <i className={`fa-solid ${collapsed ? "fa-chevron-right" : "fa-chevron-left"}`}></i>
                     </button>
@@ -76,10 +75,6 @@ export default function AppShell({ children }) {
                     <NavItem icon="fa-key" label="Password" onClick={() => setSheet("password")} />
                     <NavItem icon={theme === "dark" ? "fa-sun" : "fa-moon"} label={theme === "dark" ? "Light mode" : "Dark mode"} onClick={toggleTheme} />
 
-                    <span className="ax-nav-label">More</span>
-                    <NavItem to="/home" icon="fa-globe" label="Home page" />
-                    <NavItem to="/about" icon="fa-circle-info" label="About" />
-                    <NavItem to="/contact" icon="fa-headset" label="Help" />
                 </nav>
 
                 <div className="ax-side-foot">
@@ -106,6 +101,7 @@ export default function AppShell({ children }) {
 
             {sheet === "profile" && <EditProfileModal onClose={() => setSheet(null)} />}
             {sheet === "password" && <ChangePasswordModal onClose={() => setSheet(null)} />}
+        </div>
         </div>
     );
 }
