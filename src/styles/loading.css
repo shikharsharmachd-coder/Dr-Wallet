@@ -20,10 +20,12 @@ body{
     width:100%;
     height:100vh;
     overflow:hidden;
+    /* same look as the app: deep purple-black with soft purple glows */
     background:
-        radial-gradient(circle at 20% 15%, rgba(255,255,255,.10), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(255,255,255,.08), transparent 40%),
-        linear-gradient(135deg, #7C6BFF 0%, #6D5EF5 35%, #3A2E8F 75%, #1B1440 100%);
+        radial-gradient(900px 600px at 100% 0%, rgba(139,92,246,.28), transparent 60%),
+        radial-gradient(700px 500px at 0% 100%, rgba(124,58,237,.20), transparent 60%),
+        radial-gradient(rgba(196,166,255,.06) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+        #0D0B1A;
 }
 
 /*==========================================
@@ -38,7 +40,7 @@ body{
     flex-direction:column;
     align-items:center;
     text-align:center;
-    color:#fff;
+    color:#F1EDFC;
     opacity:1;
     transition:opacity 550ms ease;
 }
@@ -55,7 +57,7 @@ body{
     display:flex;
     align-items:center;
     gap:10px;
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'Sora', 'Space Grotesk', sans-serif;
     font-weight:600;
     font-size:19px;
     letter-spacing:.3px;
@@ -64,9 +66,10 @@ body{
 }
 
 .load-brand i{
-    font-size:17px;
-    color:#fff;
-    background:rgba(255,255,255,.16);
+    font-size:16px;
+    color:#160F2E;
+    background:linear-gradient(135deg, #D3BCFF, #8B5CF6);
+    box-shadow:0 8px 24px -8px rgba(139,92,246,.7);
     width:32px;
     height:32px;
     border-radius:10px;
@@ -88,16 +91,17 @@ body{
 }
 
 .load-percent{
-    font-family:'JetBrains Mono', monospace;
+    font-family:'Sora', 'Space Grotesk', sans-serif;
     font-weight:700;
+    font-variant-numeric:tabular-nums;
     font-size:clamp(88px, 19vw, 176px);
     line-height:1;
     letter-spacing:-2px;
-    background:linear-gradient(135deg, #FFFFFF 0%, #E4DFFF 100%);
+    background:linear-gradient(135deg, #FFFFFF 0%, #D3BCFF 55%, #9B7CF2 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
-    text-shadow:0 20px 60px rgba(0,0,0,.25);
+    filter:drop-shadow(0 18px 40px rgba(139,92,246,.35));
 }
 
 /*==========================================
@@ -109,7 +113,8 @@ body{
     max-width:340px;
     height:10px;
     border-radius:999px;
-    background:rgba(255,255,255,.18);
+    background:rgba(196,166,255,.12);
+    border:1px solid rgba(196,166,255,.12);
     overflow:hidden;
     margin-top:8px;
 }
@@ -118,8 +123,8 @@ body{
     height:100%;
     width:0%;
     border-radius:999px;
-    background:linear-gradient(90deg, #C9BFFF, #FFFFFF);
-    box-shadow:0 0 16px rgba(255,255,255,.5);
+    background:linear-gradient(90deg, #8B5CF6, #D3BCFF);
+    box-shadow:0 0 18px rgba(167,139,250,.65);
     transition:width .15s linear;
 }
 
@@ -144,7 +149,7 @@ body{
     top:0;
     font-size:14.5px;
     font-weight:500;
-    color:#E4DFFF;
+    color:#A9A2C6;
     transition:opacity .4s ease, transform .4s ease;
 }
 
@@ -161,10 +166,10 @@ body{
 .load-welcome{
     opacity:0;
     transform:translateY(6px);
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'Sora', 'Space Grotesk', sans-serif;
     font-weight:600;
     font-size:16px;
-    color:#fff;
+    color:#D3BCFF;
 }
 
 .load-welcome.show{
