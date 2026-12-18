@@ -33,32 +33,32 @@ export const features = [
     {
         icon: "fa-bolt",
         title: "Log a Spend in Seconds",
-        text: "Type \"chai 20\" and hit enter. Dr. Wallet picks the category from what you typed.",
+        text: "Type \"chai 20\" and hit enter. Dr. Wallet picks the category, and things you buy often become one-tap buttons.",
     },
     {
-        icon: "fa-bullseye",
-        title: "Monthly Budget",
-        text: "Set how much you have for the month. The progress bar shows how much is gone and how much is left.",
+        icon: "fa-gauge-high",
+        title: "Safe to Spend Today",
+        text: "One number: how much you can spend today and still last the month. You get a warning at 80% of your budget.",
     },
     {
-        icon: "fa-chart-pie",
-        title: "Spending Charts",
-        text: "A weekly graph and a category pie chart, plus how this month compares with last month.",
+        icon: "fa-people-arrows",
+        title: "Split with Friends",
+        text: "Make a group for your room or a trip. Add bills and Dr. Wallet works out who owes whom in the fewest payments.",
     },
     {
-        icon: "fa-triangle-exclamation",
-        title: "Overspend Alerts",
-        text: "You get a warning when you cross 80% of your budget, while there is still time to slow down.",
-    },
-    {
-        icon: "fa-fire",
-        title: "Hot Topics",
-        text: "Buy the same thing three times and it becomes a one-tap button. Your daily chai takes one tap.",
+        icon: "fa-piggy-bank",
+        title: "Savings Goals",
+        text: "Save up for a phone or a trip. At month end, type your real balance: leftovers go to a goal and missed spends show up.",
     },
     {
         icon: "fa-house",
         title: "Rent & Mess Set Aside",
         text: "Add monthly fixed costs with due dates. They are kept aside first, and you mark them paid when done.",
+    },
+    {
+        icon: "fa-chart-pie",
+        title: "Spending Charts",
+        text: "The last 7 days, a category breakdown, and how this month compares with last month.",
     },
 ];
 

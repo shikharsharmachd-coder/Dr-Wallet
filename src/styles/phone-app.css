@@ -7,6 +7,8 @@
 .pa-app{
     --pa-radius:20px;
     --pa-gap:14px;
+    --font-mono:'DM Sans', var(--font-body, sans-serif);
+    font-variant-numeric:tabular-nums;
     --pa-ring:linear-gradient(135deg,#8B7CF6 0%,#6C5CE7 40%,#14B8A6 100%);
     min-height:100vh;
     background:var(--color-bg);
@@ -15,7 +17,7 @@
     padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
 
-.pa-app button{
+:where(.pa-app) button{
     font:inherit;
     color:inherit;
     border:none;

@@ -85,6 +85,22 @@ export function getCanonicalKey(text, existingKeys) {
     return match || lower;
 }
 
+/** A new expense object, with category and Hot Topics key worked out. */
+export function buildExpense(itemRaw, amount, existingExpenses = []) {
+    const cat = detectCategory(itemRaw);
+    const existingKeys = [...new Set(existingExpenses.map((e) => e.canonicalKey).filter(Boolean))];
+    return {
+        id: `e${Date.now()}${Math.random().toString(16).slice(2, 6)}`,
+        item: itemRaw.trim(),
+        amount: Number(amount),
+        category: cat.name,
+        icon: cat.icon,
+        color: cat.color,
+        date: new Date().toISOString(),
+        canonicalKey: getCanonicalKey(itemRaw, existingKeys),
+    };
+}
+
 /* ---------- computed values ---------- */
 
 export const sumAmounts = (list) => list.reduce((s, x) => s + Number(x.amount || 0), 0);

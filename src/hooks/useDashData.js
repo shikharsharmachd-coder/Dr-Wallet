@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase.js";
 import { readJSON, writeJSON } from "../utils/storage.js";
 
 /*==========================================
-  Per-account dashboard data: { budget, expenses, fixedCosts }
+  Per-account dashboard data: { budget, expenses, fixedCosts, goals, checkins }
 
   How it works:
   1. The screen shows a copy saved on this device straight away.
@@ -16,13 +16,16 @@ import { readJSON, writeJSON } from "../utils/storage.js";
   The interface is the same as before: [data, update].
 ==========================================*/
 
-const EMPTY = { budget: null, expenses: [], fixedCosts: [] };
+const EMPTY = { budget: null, expenses: [], fixedCosts: [], goals: [], checkins: [] };
+const list = (x) => (Array.isArray(x) ? x : []);
 
 function normalize(data) {
     return {
         budget: data?.budget || null,
-        expenses: Array.isArray(data?.expenses) ? data.expenses : [],
-        fixedCosts: Array.isArray(data?.fixedCosts) ? data.fixedCosts : [],
+        expenses: list(data?.expenses),
+        fixedCosts: list(data?.fixedCosts),
+        goals: list(data?.goals),
+        checkins: list(data?.checkins),
     };
 }
 
@@ -65,11 +68,65 @@ const fixedToRow = (c) => ({
     paid_month: c.paidMonth || "",
 });
 
+const goalFromRow = (r) => ({
+    id: r.id,
+    name: r.name,
+    target: Number(r.target),
+    saved: Number(r.saved),
+    icon: r.icon,
+    createdAt: r.created_at,
+});
+const goalToRow = (g) => ({
+    id: g.id,
+    name: g.name,
+    target: Number(g.target),
+    saved: Number(g.saved || 0),
+    icon: g.icon || "fa-piggy-bank",
+    created_at: g.createdAt,
+});
+const checkinFromRow = (r) => ({
+    id: r.id,
+    budget: Number(r.budget),
+    tracked: Number(r.tracked),
+    expectedLeft: Number(r.expected_left),
+    realBalance: Number(r.real_balance),
+    untracked: Number(r.untracked),
+    savedAmount: Number(r.saved_amount),
+    goalId: r.goal_id || "",
+    createdAt: r.created_at,
+});
+const checkinToRow = (c) => ({
+    id: c.id,
+    budget: Number(c.budget || 0),
+    tracked: Number(c.tracked || 0),
+    expected_left: Number(c.expectedLeft || 0),
+    real_balance: Number(c.realBalance || 0),
+    untracked: Number(c.untracked || 0),
+    saved_amount: Number(c.savedAmount || 0),
+    goal_id: c.goalId || null,
+    created_at: c.createdAt,
+});
+
+// Goals and check-ins live in newer tables (migration 003). If those tables
+// aren't there yet, the rest of the dashboard still loads.
+let extrasMissing = false;
+async function optionalRows(query) {
+    const res = await query;
+    if (res.error) {
+        extrasMissing = true;
+        console.warn("Savings tables not found yet: run supabase/migrations/003_goals_and_split.sql", res.error);
+        return [];
+    }
+    return res.data;
+}
+
 async function fetchAll() {
-    const [b, e, f] = await Promise.all([
+    const [b, e, f, g, c] = await Promise.all([
         supabase.from("budgets").select("amount, set_at").maybeSingle(),
         supabase.from("expenses").select("*").order("date", { ascending: false }),
         supabase.from("fixed_costs").select("*").order("created_at", { ascending: true }),
+        optionalRows(supabase.from("savings_goals").select("*").order("created_at", { ascending: true })),
+        optionalRows(supabase.from("month_checkins").select("*").order("id", { ascending: false })),
     ]);
     const error = b.error || e.error || f.error;
     if (error) throw error;
@@ -77,6 +134,8 @@ async function fetchAll() {
         budget: b.data ? { amount: Number(b.data.amount), setAt: b.data.set_at } : null,
         expenses: e.data.map(expenseFromRow),
         fixedCosts: f.data.map(fixedFromRow),
+        goals: g.map(goalFromRow),
+        checkins: c.map(checkinFromRow),
     };
 }
 
@@ -107,9 +166,20 @@ async function pushChanges(prev, next) {
     if (fc.upserts.length) jobs.push(supabase.from("fixed_costs").upsert(fc.upserts.map(fixedToRow)));
     if (fc.deletes.length) jobs.push(supabase.from("fixed_costs").delete().in("id", fc.deletes));
 
+    const gl = diffById(prev.goals, next.goals);
+    if (gl.upserts.length) jobs.push(supabase.from("savings_goals").upsert(gl.upserts.map(goalToRow)));
+    if (gl.deletes.length) jobs.push(supabase.from("savings_goals").delete().in("id", gl.deletes));
+
+    const ci = diffById(prev.checkins, next.checkins);
+    if (ci.upserts.length) jobs.push(supabase.from("month_checkins").upsert(ci.upserts.map(checkinToRow)));
+    if (ci.deletes.length) jobs.push(supabase.from("month_checkins").delete().in("id", ci.deletes));
+
     const results = await Promise.all(jobs);
     const failed = results.find((r) => r.error);
-    if (failed) throw failed.error;
+    if (failed) {
+        if (extrasMissing) throw new Error("Savings goals need the new database tables (run migration 003 in Supabase).");
+        throw failed.error;
+    }
 }
 
 /**

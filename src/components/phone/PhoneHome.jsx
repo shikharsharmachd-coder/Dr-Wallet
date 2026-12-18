@@ -208,10 +208,10 @@ const FEATURES = [
         text: "Tap +, type \"chai 20\", done. The category is picked for you.",
     },
     {
-        icon: "fa-fire",
-        title: "Your usual buys, one tap",
+        icon: "fa-people-arrows",
+        title: "Split with friends",
         tone: "orange",
-        text: "Buy something three times and it gets its own quick-add button.",
+        text: "Room, trip or mess: add bills and see who owes whom. Settle up in one tap.",
     },
     {
         icon: "fa-house",
@@ -220,16 +220,16 @@ const FEATURES = [
         text: "Add monthly costs with due dates and mark them paid.",
     },
     {
-        icon: "fa-chart-simple",
-        title: "See where it went",
+        icon: "fa-piggy-bank",
+        title: "Savings goals",
         tone: "rose",
-        text: "Last 7 days, spending by category, and this month vs last.",
+        text: "Save for a phone or a trip. Leftover money rolls into your goal at month end.",
     },
     {
         icon: "fa-cloud",
         title: "Synced and private",
         tone: "indigo",
-        text: "Log on your phone, check on your laptop. Only you can see your data.",
+        text: "Log on your phone, check on your laptop. Only you can see your spends.",
     },
 ];
 

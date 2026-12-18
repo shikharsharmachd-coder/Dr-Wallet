@@ -36,7 +36,8 @@
     /* ---- type ---- */
     --font-display:'Space Grotesk', sans-serif;
     --font-body:'Inter', sans-serif;
-    --font-mono:'JetBrains Mono', monospace;
+    /* numbers: body font with even-width digits (cleaner than a code font) */
+    --font-mono:'Inter', sans-serif;
 
     /* ---- shape ---- */
     --radius-sm:12px;
@@ -126,6 +127,7 @@ html{
 
 body{
     font-family:var(--font-body);
+    font-variant-numeric:tabular-nums;
     background:var(--color-bg);
     color:var(--color-ink);
     overflow-x:hidden;

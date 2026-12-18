@@ -7,8 +7,8 @@ import UserMenu from "./UserMenu.jsx";
 const NAV_LINKS = [
     { label: "Home", to: "/home#home", page: "/home" },
     { label: "About", to: "/about", page: "/about" },
-    { label: "Features", to: "/home#features" },
-    { label: "Tracker", to: "/home#tracker" },
+    { label: "Features", to: "/home#features", guestOnly: true },
+    { label: "Tracker", to: "/home#tracker", guestOnly: true },
     { label: "Contact", to: "/contact", page: "/contact" },
 ];
 
@@ -54,7 +54,7 @@ export default function Navbar() {
                 </label>
 
                 <ul className="nav-links">
-                    {NAV_LINKS.map((link) => (
+                    {NAV_LINKS.filter((link) => !(session && link.guestOnly)).map((link) => (
                         <li key={link.label}>
                             <Link to={link.to} className={link.page === pathname ? "active" : ""}>
                                 {link.label}
@@ -62,11 +62,18 @@ export default function Navbar() {
                         </li>
                     ))}
                     {session && (
-                        <li>
-                            <Link to="/dashboard" className={pathname === "/dashboard" ? "active" : ""}>
-                                Dashboard
-                            </Link>
-                        </li>
+                        <>
+                            <li>
+                                <Link to="/dashboard" className={pathname === "/dashboard" ? "active" : ""}>
+                                    Dashboard
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to="/split" className={pathname === "/split" ? "active" : ""}>
+                                    Split
+                                </Link>
+                            </li>
+                        </>
                     )}
                     <li className="mobile-auth-slot">
                         <div id="authSlotMobile">

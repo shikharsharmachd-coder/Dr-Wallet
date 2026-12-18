@@ -1,9 +1,10 @@
 import { useState } from "react";
 import Layout from "../components/Layout.jsx";
-import BudgetCard from "../components/dashboard/BudgetCard.jsx";
 import BudgetModal from "../components/dashboard/BudgetModal.jsx";
-import { FixedCostManager, FixedCostModal, FixedCostsCard } from "../components/dashboard/FixedCosts.jsx";
-import FlipChartCard from "../components/dashboard/FlipChartCard.jsx";
+import { FixedCostManager, FixedCostModal } from "../components/dashboard/FixedCosts.jsx";
+import { DashHero, EssentialsCard, SplitPeek, SpendingCharts } from "../components/dashboard/DeskWidgets.jsx";
+import GoalsCard from "../components/goals/GoalsCard.jsx";
+import { CheckInModal, GoalModal, GoalMoneyModal } from "../components/goals/GoalModals.jsx";
 import QuickAdd from "../components/dashboard/QuickAdd.jsx";
 import HotTopics from "../components/dashboard/HotTopics.jsx";
 import Ledger from "../components/dashboard/Ledger.jsx";
@@ -15,6 +16,7 @@ import { usePageStyles, usePageTitle } from "../hooks/usePageStyles.js";
 import { useIsPhone } from "../hooks/useIsPhone.js";
 import PhoneApp from "../components/phone/PhoneApp.jsx";
 import {
+    buildExpense,
     computeStats,
     detectCategory,
     downloadCsv,
@@ -27,12 +29,13 @@ import {
 import dashboardCss from "../styles/dashboard.css?inline";
 import responsiveCss from "../styles/responsive.css?inline";
 import phoneAppCss from "../styles/phone-app.css?inline";
+import deskCss from "../styles/dash-desk.css?inline";
 
 /** Everything committed this month: everyday spending + fixed essentials. */
 const committedThisMonth = (data) => sumAmounts(getMonthExpenses(data.expenses)) + sumAmounts(data.fixedCosts);
 
 export default function Dashboard() {
-    usePageStyles(dashboardCss, responsiveCss, phoneAppCss);
+    usePageStyles(dashboardCss, responsiveCss, phoneAppCss, deskCss);
     const isPhone = useIsPhone();
     usePageTitle("Dashboard | Dr. Wallet");
 
@@ -71,28 +74,23 @@ export default function Dashboard() {
 
     /* ---------- expenses ---------- */
 
-    const addExpense = (itemRaw, amount) => {
+    const addExpense = (itemRaw, amount, { quiet = false } = {}) => {
         let expense;
         let before = 0;
         const next = update((d) => {
             before = committedThisMonth(d);
-            const cat = detectCategory(itemRaw);
-            const existingKeys = [...new Set(d.expenses.map((e) => e.canonicalKey).filter(Boolean))];
-            expense = {
-                id: `e${Date.now()}${Math.random().toString(16).slice(2, 6)}`,
-                item: itemRaw.trim(),
-                amount: Number(amount),
-                category: cat.name,
-                icon: cat.icon,
-                color: cat.color,
-                date: new Date().toISOString(),
-                canonicalKey: getCanonicalKey(itemRaw, existingKeys),
-            };
+            expense = buildExpense(itemRaw, amount, d.expenses);
             return { ...d, expenses: [expense, ...d.expenses] };
         });
         notifyBudgetThreshold(before, before + expense.amount, next.budget?.amount || 0);
         setMonthKey(getCurrentMonthKey());
-        showToast(`Added "${expense.item}" — ₹${expense.amount}`, "success");
+        if (!quiet) showToast(`Added "${expense.item}" — ₹${inr(expense.amount)}`, "success");
+    };
+
+    /** Your share of a split bill also counts as your own spending. */
+    const logSplitShare = (title, share) => {
+        addExpense(title, share, { quiet: true });
+        showToast(`Your share ₹${inr(share)} added to your spends`, "success");
     };
 
     const deleteExpense = (id) => {
@@ -192,6 +190,51 @@ export default function Dashboard() {
         }));
     };
 
+    /* ---------- savings goals + month-end ---------- */
+
+    const saveGoal = (goal) => {
+        const isEdit = data.goals.some((g) => g.id === goal.id);
+        update((d) => ({ ...d, goals: isEdit ? d.goals.map((g) => (g.id === goal.id ? goal : g)) : [...d.goals, goal] }));
+        showToast(isEdit ? "Goal updated" : `Goal "${goal.name}" created`, "success");
+    };
+
+    const deleteGoal = (goal) => {
+        if (!window.confirm(`Delete the goal "${goal.name}"?`)) return;
+        update((d) => ({ ...d, goals: d.goals.filter((g) => g.id !== goal.id) }));
+        showToast("Goal deleted", "info");
+    };
+
+    const moveGoalMoney = (goalId, delta) => {
+        let reached = false;
+        update((d) => ({
+            ...d,
+            goals: d.goals.map((g) => {
+                if (g.id !== goalId) return g;
+                const saved = Math.max(0, Number(g.saved) + delta);
+                reached = delta > 0 && g.saved < g.target && saved >= g.target;
+                return { ...g, saved };
+            }),
+        }));
+        if (reached) showToast("Goal reached! Well done.", "success");
+        else showToast(delta > 0 ? `₹${inr(delta)} added to your goal` : `₹${inr(-delta)} taken out`, "success");
+    };
+
+    const saveCheckIn = (checkin, goalId, amount) => {
+        update((d) => ({
+            ...d,
+            checkins: [checkin, ...d.checkins.filter((c) => c.id !== checkin.id)].sort((a, b) => (a.id < b.id ? 1 : -1)),
+            goals: goalId ? d.goals.map((g) => (g.id === goalId ? { ...g, saved: Number(g.saved) + amount } : g)) : d.goals,
+        }));
+        showToast(amount > 0 ? `Month closed. ₹${inr(amount)} moved to savings` : "Month closed", "success");
+    };
+
+    const goalHandlers = {
+        onNewGoal: () => setModal({ type: "goal", goal: null }),
+        onEditGoal: (goal) => setModal({ type: "goal", goal }),
+        onMoney: (goal) => setModal({ type: "goalMoney", id: goal.id }),
+        onCheckIn: (month) => setModal({ type: "checkin", month }),
+    };
+
     const deleteFixedCost = (cost, closeManager) => {
         if (!window.confirm(`Remove ${cost.name} from your monthly essentials?`)) return;
         const next = update((d) => ({ ...d, fixedCosts: d.fixedCosts.filter((c) => c.id !== cost.id) }));
@@ -200,6 +243,7 @@ export default function Dashboard() {
     };
 
     const editingExpense = modal?.type === "expense" ? data.expenses.find((e) => e.id === modal.id) : null;
+    const moneyGoal = modal?.type === "goalMoney" ? data.goals.find((g) => g.id === modal.id) : null;
 
     // Pop-ups shared by the phone app and the laptop dashboard.
     const modals = (
@@ -223,6 +267,13 @@ export default function Dashboard() {
                     onTogglePaid={toggleFixedPaid}
                     onDelete={deleteFixedCost}
                 />
+            )}
+            {modal?.type === "goal" && (
+                <GoalModal goal={modal.goal} onSave={saveGoal} onDelete={deleteGoal} onClose={closeModal} />
+            )}
+            {moneyGoal && <GoalMoneyModal goal={moneyGoal} onSave={moveGoalMoney} onClose={closeModal} />}
+            {modal?.type === "checkin" && (
+                <CheckInModal data={data} monthKey={modal.month} onSave={saveCheckIn} onClose={closeModal} />
             )}
             {editingExpense && (
                 <ExpenseEditModal
@@ -251,81 +302,70 @@ export default function Dashboard() {
                     onManageFixed={() => setModal({ type: "manager" })}
                     onTogglePaid={toggleFixedPaid}
                     onExport={exportCsv}
+                    goalHandlers={goalHandlers}
+                    onLogSplitShare={logSplitShare}
+                    userId={session?.id}
                 />
                 {modals}
             </>
         );
     }
 
+    const hour = new Date().getHours();
+    const hello = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+
     return (
         <Layout>
-            <main className="dash-main">
-                {/* ========== HEADER ========== */}
-                <div className="dash-section dash-head">
+            <main className="dx">
+                <header className="dx-head">
                     <div>
-                        <h1>Hey, {greetingName}</h1>
-                        <p>Here's where your money went · {today}</p>
+                        <span className="dx-eyebrow">{today}</span>
+                        <h1>{hello}, {greetingName}</h1>
                     </div>
-                </div>
+                    <div className="dx-head-actions">
+                        <button type="button" className="mw-btn mw-btn-ghost" onClick={() => exportCsv(getMonthExpenses(data.expenses, getCurrentMonthKey()))}>
+                            <i className="fa-solid fa-file-arrow-down"></i> Export month
+                        </button>
+                        <a href="#quickadd" className="mw-btn mw-btn-primary" onClick={(e) => { e.preventDefault(); document.getElementById("itemInput")?.focus(); }}>
+                            <i className="fa-solid fa-plus"></i> Add a spend
+                        </a>
+                    </div>
+                </header>
 
-                {/* ========== BUDGET + FIXED COSTS ========== */}
-                <section className="dash-section dash-overview-grid">
-                    <div id="budgetContainer">
-                        <BudgetCard
-                            data={data}
-                            stats={stats}
-                            onEditBudget={(prefill) => setModal({ type: "budget", prefill })}
-                        />
+                <div className="dx-grid">
+                    <div className="dx-main">
+                        <DashHero data={data} stats={stats} onEditBudget={(prefill) => setModal({ type: "budget", prefill })} />
+
+                        <section className="mw-card dx-quickadd" id="quickadd">
+                            <QuickAdd onAdd={addExpense} />
+                            <HotTopics expenses={data.expenses} onAdd={addExpense} />
+                        </section>
+
+                        <SpendingCharts expenses={data.expenses} monthKey={getCurrentMonthKey()} />
+
+                        <section className="dx-ledger">
+                            <Ledger
+                                data={data}
+                                monthKey={monthKey}
+                                onMonthChange={setMonthKey}
+                                onEdit={(id) => setModal({ type: "expense", id })}
+                                onDelete={deleteExpense}
+                                onExport={exportCsv}
+                            />
+                        </section>
                     </div>
-                    <div id="fixedCostsContainer">
-                        <FixedCostsCard
+
+                    <aside className="dx-side">
+                        <GoalsCard goals={data.goals} checkins={data.checkins} {...goalHandlers} />
+                        <EssentialsCard
                             fixedCosts={data.fixedCosts}
                             onAdd={() => setModal({ type: "fixedCost", cost: null })}
                             onManage={() => setModal({ type: "manager" })}
+                            onTogglePaid={toggleFixedPaid}
                         />
-                    </div>
-                </section>
-
-                {/* ========== 3D FLIP CHART ========== */}
-                <section className="dash-section chart-dashboard-grid dash-chart-section">
-                    <aside className="student-side-note student-side-note-left" aria-label="A student budget reminder">
-                        <span className="side-note-orbit orbit-one"><i className="fa-solid fa-mug-hot"></i></span>
-                        <span className="side-note-orbit orbit-two"><i className="fa-solid fa-book-open"></i></span>
-                        <div className="side-note-icon"><i className="fa-solid fa-seedling"></i></div>
-                        <span className="side-note-kicker">A small reminder</span>
-                        <h3>Progress beats perfection.</h3>
-                        <p>A few honest entries are more useful than a perfect budget you never open.</p>
+                        <SplitPeek userId={session?.id} />
                     </aside>
-
-                    <FlipChartCard expenses={data.expenses} monthKey={monthKey} />
-
-                    <aside className="student-side-note student-side-note-right" aria-label="A student budget reminder">
-                        <span className="side-note-orbit orbit-three"><i className="fa-solid fa-house"></i></span>
-                        <span className="side-note-orbit orbit-four"><i className="fa-solid fa-bus"></i></span>
-                        <div className="side-note-icon"><i className="fa-solid fa-heart"></i></div>
-                        <span className="side-note-kicker">Keep it balanced</span>
-                        <h3>Essentials first. You still get to live.</h3>
-                        <p>Your budget is here to help you make choices, not make you feel guilty.</p>
-                    </aside>
-                </section>
-
-                {/* ========== QUICK ADD ========== */}
-                <section className="dash-section dash-quickadd-section">
-                    <QuickAdd onAdd={addExpense} />
-                    <HotTopics expenses={data.expenses} onAdd={addExpense} />
-                </section>
-
-                {/* ========== LEDGER ========== */}
-                <section className="dash-section dash-ledger-section">
-                    <Ledger
-                        data={data}
-                        monthKey={monthKey}
-                        onMonthChange={setMonthKey}
-                        onEdit={(id) => setModal({ type: "expense", id })}
-                        onDelete={deleteExpense}
-                        onExport={exportCsv}
-                    />
-                </section>
+                </div>
             </main>
 
             {modals}

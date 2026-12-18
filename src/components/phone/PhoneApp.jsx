@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import Modal from "../Modal.jsx";
 import EditProfileModal from "../EditProfileModal.jsx";
 import ChangePasswordModal from "../ChangePasswordModal.jsx";
+import GoalsCard from "../goals/GoalsCard.jsx";
+import SplitView from "../split/SplitView.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
@@ -35,9 +37,10 @@ const TABS = [
     { id: "home", label: "Home", icon: "fa-house" },
     { id: "spends", label: "Spends", icon: "fa-receipt" },
     { id: "add", label: "Add", icon: "fa-plus" },
+    { id: "split", label: "Split", icon: "fa-people-arrows" },
     { id: "insights", label: "Insights", icon: "fa-chart-simple" },
-    { id: "profile", label: "Profile", icon: "fa-user" },
 ];
+const PAGES = [...TABS.map((t) => t.id), "profile"];
 
 /** Most-bought items first (ties: most recent first). */
 function getQuickPicks(expenses, limit = 10) {
@@ -115,7 +118,7 @@ function pickGreeting() {
     return { icon: slot.icon, text: slot.lines[Math.floor(Math.random() * slot.lines.length)] };
 }
 
-function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudget, onManageFixed, onAddFixed, onTogglePaid, onOpenSpend, goTo }) {
+function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudget, onManageFixed, onAddFixed, onTogglePaid, onOpenSpend, goTo, goalHandlers }) {
     const picks = getQuickPicks(data.expenses);
     const monthKey = getCurrentMonthKey();
     const monthExpenses = getMonthExpenses(data.expenses);
@@ -234,6 +237,8 @@ function HomeTab({ data, stats, greetingName, onQuickAdd, onOpenAdd, onEditBudge
                     })
                 )}
             </section>
+
+            <GoalsCard goals={data.goals} checkins={data.checkins} {...goalHandlers} />
 
             {/* Month-over-month insight */}
             <section className={`pa-card pa-insight pa-insight-${insight.trend}`}>
@@ -617,12 +622,12 @@ function AddSheet({ expenses, onAdd, onClose }) {
 /* ---------------- SHELL ---------------- */
 
 export default function PhoneApp(props) {
-    const { data, stats, monthKey, onMonthChange, greetingName, onAdd, onEditSpend, onEditBudget, onAddFixed, onManageFixed, onTogglePaid, onExport } = props;
+    const { data, stats, monthKey, onMonthChange, greetingName, onAdd, onEditSpend, onEditBudget, onAddFixed, onManageFixed, onTogglePaid, onExport, goalHandlers, onLogSplitShare, userId } = props;
     const { getMenuName } = useAuth();
     const { theme, toggleTheme } = useTheme();
     const [tab, setTab] = useState(() => {
         const fromHash = window.location.hash.slice(1);
-        return TABS.some((t) => t.id === fromHash && t.id !== "add") ? fromHash : "home";
+        return PAGES.includes(fromHash) && fromHash !== "add" ? fromHash : "home";
     });
     const [adding, setAdding] = useState(false);
 
@@ -643,7 +648,7 @@ export default function PhoneApp(props) {
                     <button type="button" className="pa-icon-btn" onClick={toggleTheme} aria-label="Switch light or dark mode">
                         <i className={`fa-solid ${theme === "dark" ? "fa-sun" : "fa-moon"}`}></i>
                     </button>
-                    <button type="button" className="pa-avatar" onClick={() => goTo("profile")} aria-label="Open profile">
+                    <button type="button" className={`pa-avatar${tab === "profile" ? " active" : ""}`} onClick={() => goTo("profile")} aria-label="Open profile">
                         {getInitials(getMenuName())}
                     </button>
                 </div>
@@ -663,11 +668,13 @@ export default function PhoneApp(props) {
                         onTogglePaid={onTogglePaid}
                         onOpenSpend={onEditSpend}
                         goTo={goTo}
+                        goalHandlers={goalHandlers}
                     />
                 )}
                 {tab === "spends" && (
                     <SpendsTab data={data} monthKey={monthKey} onMonthChange={onMonthChange} onOpenSpend={onEditSpend} onExport={onExport} />
                 )}
+                {tab === "split" && <SplitView userId={userId} onLogShare={onLogSplitShare} />}
                 {tab === "insights" && <InsightsTab data={data} monthKey={getCurrentMonthKey()} />}
                 {tab === "profile" && (
                     <ProfileTab

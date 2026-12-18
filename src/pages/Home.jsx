@@ -69,7 +69,7 @@ export default function Home() {
                         <div className="wallet-card">
                             <div className="wallet-card-top">
                                 <span>Monthly Budget</span>
-                                <span className="wallet-pill">March</span>
+                                <span className="wallet-pill">{new Date().toLocaleDateString("en-IN", { month: "long" })}</span>
                             </div>
 
                             <div className="wallet-balance">

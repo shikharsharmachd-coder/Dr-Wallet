@@ -8,6 +8,7 @@ import "./styles/variables.css";
 import "./styles/navbar.css";
 import "./styles/footer.css";
 import "./styles/components.css";
+import "./styles/money.css";
 
 import App from "./App.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
