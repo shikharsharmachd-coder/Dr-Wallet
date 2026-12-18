@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import Layout from "../components/Layout.jsx";
+import AppShell from "../components/AppShell.jsx";
 import SplitView from "../components/split/SplitView.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
@@ -7,11 +7,11 @@ import { useDashData } from "../hooks/useDashData.js";
 import { useIsPhone } from "../hooks/useIsPhone.js";
 import { usePageStyles, usePageTitle } from "../hooks/usePageStyles.js";
 import { buildExpense, inr } from "../utils/dashboard.js";
-import deskCss from "../styles/dash-desk.css?inline";
+import appCss from "../styles/app-shell.css?inline";
 
 /** Split with friends on laptops. Phones use the Split tab in the app. */
 export default function Split() {
-    usePageStyles(deskCss);
+    usePageStyles(appCss);
     usePageTitle("Split with friends | Dr. Wallet");
     const isPhone = useIsPhone();
     const { session } = useAuth();
@@ -26,10 +26,10 @@ export default function Split() {
     };
 
     return (
-        <Layout>
-            <main className="dx dx-split">
+        <AppShell>
+            <main className="ax-split">
                 <SplitView userId={session?.id} onLogShare={logShare} />
             </main>
-        </Layout>
+        </AppShell>
     );
 }

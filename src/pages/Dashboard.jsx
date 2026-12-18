@@ -1,11 +1,9 @@
 import { useState } from "react";
-import Layout from "../components/Layout.jsx";
 import BudgetModal from "../components/dashboard/BudgetModal.jsx";
 import { FixedCostManager, FixedCostModal } from "../components/dashboard/FixedCosts.jsx";
-import { DashHero, EssentialsCard, SplitPeek, SpendingCharts } from "../components/dashboard/DeskWidgets.jsx";
+import { BudgetCard, EssentialsCard, QuickBar, RecentSpends, SpendCalendar, SplitCard, WeekCard } from "../components/dashboard/Bento.jsx";
+import AppShell from "../components/AppShell.jsx";
 import { CheckInModal, GoalModal, GoalMoneyModal } from "../components/goals/GoalModals.jsx";
-import QuickAdd from "../components/dashboard/QuickAdd.jsx";
-import HotTopics from "../components/dashboard/HotTopics.jsx";
 import Ledger from "../components/dashboard/Ledger.jsx";
 import ExpenseEditModal from "../components/dashboard/ExpenseEditModal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -28,13 +26,13 @@ import {
 import dashboardCss from "../styles/dashboard.css?inline";
 import responsiveCss from "../styles/responsive.css?inline";
 import phoneAppCss from "../styles/phone-app.css?inline";
-import deskCss from "../styles/dash-desk.css?inline";
+import appCss from "../styles/app-shell.css?inline";
 
 /** Everything committed this month: everyday spending + fixed essentials. */
 const committedThisMonth = (data) => sumAmounts(getMonthExpenses(data.expenses)) + sumAmounts(data.fixedCosts);
 
 export default function Dashboard() {
-    usePageStyles(dashboardCss, responsiveCss, phoneAppCss, deskCss);
+    usePageStyles(dashboardCss, responsiveCss, phoneAppCss, appCss);
     const isPhone = useIsPhone();
     usePageTitle("Dashboard | Dr. Wallet");
 
@@ -53,7 +51,6 @@ export default function Dashboard() {
 
     const displayName = getDisplayName();
     const greetingName = (session?.displayPreference || "name") === "name" ? displayName.split(" ")[0] : displayName;
-    const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
     /* ---------- budget alerts ---------- */
 
@@ -73,12 +70,12 @@ export default function Dashboard() {
 
     /* ---------- expenses ---------- */
 
-    const addExpense = (itemRaw, amount, { quiet = false } = {}) => {
+    const addExpense = (itemRaw, amount, { quiet = false, category = null } = {}) => {
         let expense;
         let before = 0;
         const next = update((d) => {
             before = committedThisMonth(d);
-            expense = buildExpense(itemRaw, amount, d.expenses);
+            expense = buildExpense(itemRaw, amount, d.expenses, category);
             return { ...d, expenses: [expense, ...d.expenses] };
         });
         notifyBudgetThreshold(before, before + expense.amount, next.budget?.amount || 0);
@@ -323,61 +320,63 @@ export default function Dashboard() {
 
     const hour = new Date().getHours();
     const hello = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const todaySpent = sumAmounts(data.expenses.filter((e) => new Date(e.date).toDateString() === new Date().toDateString()));
+    const dueSoon = data.fixedCosts.filter((c) => c.paidMonth !== getCurrentMonthKey()).length;
+    const exportThisMonth = () => exportCsv(getMonthExpenses(data.expenses, getCurrentMonthKey()));
+    const summary = data.budget
+        ? `You can safely spend ₹${inr(Math.floor(stats.avgPerDayRemaining))} today${todaySpent ? `, and you've spent ₹${inr(todaySpent)} so far` : ""}.${dueSoon ? ` ${dueSoon} essential${dueSoon === 1 ? " is" : "s are"} still due this month.` : ""}`
+        : "Set your monthly budget and Dr. Wallet will tell you what's safe to spend each day.";
 
     return (
-        <Layout>
-            <main className="dx">
-                <header className="dx-head">
-                    <div>
-                        <span className="dx-eyebrow">{today}</span>
+        <AppShell>
+            <div className="ax-main">
+                <div className="ax-center">
+                    <QuickBar expenses={data.expenses} onAdd={addExpense} />
+
+                    <header className="ax-hello">
                         <h1>{hello}, {greetingName}</h1>
-                    </div>
-                    <div className="dx-head-actions">
-                        <button type="button" className="mw-btn mw-btn-ghost" onClick={() => exportCsv(getMonthExpenses(data.expenses, getCurrentMonthKey()))}>
-                            <i className="fa-solid fa-file-arrow-down"></i> Export month
-                        </button>
-                        <a href="#quickadd" className="mw-btn mw-btn-primary" onClick={(e) => { e.preventDefault(); document.getElementById("itemInput")?.focus(); }}>
-                            <i className="fa-solid fa-plus"></i> Add a spend
-                        </a>
-                    </div>
-                </header>
+                        <p>{summary}</p>
+                    </header>
 
-                <div className="dx-grid">
-                    <div className="dx-main">
-                        <DashHero data={data} stats={stats} onEditBudget={(prefill) => setModal({ type: "budget", prefill })} savings={goalHandlers} />
-
-                        <section className="mw-card dx-quickadd" id="quickadd">
-                            <QuickAdd onAdd={addExpense} />
-                            <HotTopics expenses={data.expenses} onAdd={addExpense} />
-                        </section>
-
-                        <SpendingCharts expenses={data.expenses} monthKey={getCurrentMonthKey()} />
-
-                        <section className="dx-ledger">
-                            <Ledger
-                                data={data}
-                                monthKey={monthKey}
-                                onMonthChange={setMonthKey}
-                                onEdit={(id) => setModal({ type: "expense", id })}
-                                onDelete={deleteExpense}
-                                onExport={exportCsv}
-                            />
-                        </section>
-                    </div>
-
-                    <aside className="dx-side">
+                    <div className="bx-grid">
+                        <BudgetCard data={data} stats={stats} onEditBudget={(prefill) => setModal({ type: "budget", prefill })} savings={goalHandlers} />
+                        <WeekCard expenses={data.expenses} />
                         <EssentialsCard
                             fixedCosts={data.fixedCosts}
                             onAdd={() => setModal({ type: "fixedCost", cost: null })}
                             onManage={() => setModal({ type: "manager" })}
                             onTogglePaid={toggleFixedPaid}
                         />
-                        <SplitPeek userId={session?.id} />
-                    </aside>
+                        <SplitCard userId={session?.id} />
+                    </div>
+
+                    <RecentSpends
+                        expenses={data.expenses}
+                        onEdit={(id) => setModal({ type: "expense", id })}
+                        onDelete={deleteExpense}
+                        onAgain={(item, amount) => addExpense(item, amount)}
+                    />
+
+                    <section className="ax-ledger" id="spends">
+                        <Ledger
+                            data={data}
+                            monthKey={monthKey}
+                            onMonthChange={setMonthKey}
+                            onEdit={(id) => setModal({ type: "expense", id })}
+                            onDelete={deleteExpense}
+                            onExport={exportCsv}
+                        />
+                    </section>
                 </div>
-            </main>
+
+                <SpendCalendar
+                    expenses={data.expenses}
+                    onAddClick={() => document.getElementById("itemInput")?.focus()}
+                    onExport={exportThisMonth}
+                />
+            </div>
 
             {modals}
-        </Layout>
+        </AppShell>
     );
 }

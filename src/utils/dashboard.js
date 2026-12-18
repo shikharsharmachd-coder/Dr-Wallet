@@ -86,8 +86,8 @@ export function getCanonicalKey(text, existingKeys) {
 }
 
 /** A new expense object, with category and Hot Topics key worked out. */
-export function buildExpense(itemRaw, amount, existingExpenses = []) {
-    const cat = detectCategory(itemRaw);
+export function buildExpense(itemRaw, amount, existingExpenses = [], categoryOverride = null) {
+    const cat = categoryOverride || detectCategory(itemRaw);
     const existingKeys = [...new Set(existingExpenses.map((e) => e.canonicalKey).filter(Boolean))];
     return {
         id: `e${Date.now()}${Math.random().toString(16).slice(2, 6)}`,
